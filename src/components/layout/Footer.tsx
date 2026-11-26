@@ -2,6 +2,7 @@ import Link from "next/link";
 import { companyInfo, googleMapsUrl } from "@/lib/data";
 import { MapPin, Phone, Mail, ArrowUp } from "lucide-react";
 import GeoforteLogo from "@/components/ui/GeoforteLogo";
+import CookiePreferencesButton from "@/components/analytics/CookiePreferencesButton";
 import { mark } from "@/lib/brand";
 
 function LinkedinIcon() {
@@ -204,6 +205,7 @@ export default function Footer() {
             >
               Política de privacidade
             </Link>
+            <CookiePreferencesButton className="text-ink-3 hover:text-brand text-xs font-display font-medium transition-colors" />
             <Link
               href="/#inicio"
               className="text-ink-3 hover:text-brand transition-colors"

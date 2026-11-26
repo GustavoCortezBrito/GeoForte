@@ -16,3 +16,6 @@ export const SITE_URL = (
   fromVercel ??
   "https://www.geoforte.com.br"
 ).replace(/\/$/, "");
+
+/** Etiqueta Google do Analytics (ID público; ver components/analytics). */
+export const GOOGLE_TAG_ID = "GTM-M8LDQ83T";

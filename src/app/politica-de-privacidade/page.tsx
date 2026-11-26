@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/legal/LegalPage";
+import CookiePreferencesButton from "@/components/analytics/CookiePreferencesButton";
 import { companyInfo } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export default function PoliticaDePrivacidadePage() {
     <LegalPage
       eyebrow="Documento legal"
       title="Política de Privacidade"
-      updatedAt="19 de outubro de 2026"
+      updatedAt="26 de novembro de 2026"
       intro="Esta Política explica quais dados pessoais a Geoforte Fundações e Engenharia Ltda coleta através deste site, para que finalidade, com quem os compartilha e quais direitos você tem sobre eles, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD)."
     >
       <section>
@@ -51,16 +52,24 @@ export default function PoliticaDePrivacidadePage() {
             segurança e o funcionamento do site.
           </li>
           <li>
-            <strong>Preferência de tema:</strong> se você escolher o tema escuro,
-            essa escolha é guardada no próprio navegador (armazenamento local),
-            apenas para lembrá-la na próxima visita. Não é um dado pessoal e não
-            é enviada a nós.
+            <strong>Medição de audiência (somente se você aceitar):</strong> com o
+            Google Analytics, registramos as páginas visitadas e interações como
+            rolagem, cliques em links externos, downloads, vídeos e o uso do
+            formulário, além de informações do navegador e do dispositivo e a
+            localização aproximada. A ferramenta usa cookies para distinguir
+            visitantes e visitas.
+          </li>
+          <li>
+            <strong>Preferências:</strong> o tema (claro ou escuro) e a sua escolha
+            sobre os cookies de análise são guardados no próprio navegador
+            (armazenamento local), apenas para lembrá-los na próxima visita.
           </li>
         </ul>
         <p>
           Não pedimos dados pessoais sensíveis. Pedimos que você também não os
           inclua no campo livre do formulário. A leitura do blog não exige
-          cadastro nem coleta dados além dos de navegação descritos acima.
+          cadastro nem coleta dados além dos de navegação e, se você aceitar, dos
+          de medição de audiência descritos acima.
         </p>
       </section>
 
@@ -72,6 +81,7 @@ export default function PoliticaDePrivacidadePage() {
           <li>Manter contato comercial e técnico durante a avaliação da sua obra;</li>
           <li>Proteger o site contra spam, abuso e uso automatizado indevido;</li>
           <li>Cumprir obrigações legais e regulatórias aplicáveis;</li>
+          <li>Medir a audiência do site e entender o que melhorar, quando você aceita os cookies de análise;</li>
           <li>Melhorar a segurança, a estabilidade e a experiência de navegação no site.</li>
         </ul>
         <p>
@@ -89,7 +99,9 @@ export default function PoliticaDePrivacidadePage() {
           preliminares</strong> a um eventual contrato de prestação de serviços, e
           no <strong>legítimo interesse</strong> da Geoforte em responder a
           solicitações comerciais recebidas por seus canais oficiais e em manter a
-          segurança do site.
+          segurança do site. A medição de audiência com cookies se baseia
+          exclusivamente no seu <strong>consentimento</strong>, que pode ser
+          retirado a qualquer momento.
         </p>
       </section>
 
@@ -129,6 +141,10 @@ export default function PoliticaDePrivacidadePage() {
             esse canal — sujeita à política de privacidade própria da Meta;
           </li>
           <li>
+            <strong>Google</strong> (Google Analytics), que processa os dados de
+            medição de audiência, somente se você aceitar os cookies de análise;
+          </li>
+          <li>
             Autoridades públicas, quando exigido por lei, ordem judicial ou
             requisição regulatória.
           </li>
@@ -162,15 +178,25 @@ export default function PoliticaDePrivacidadePage() {
         </p>
       </section>
 
-      <section>
+      <section id="cookies">
         <h2>9. Cookies e tecnologias semelhantes</h2>
         <p>
-          Este site <strong>não utiliza cookies de análise de audiência nem de
-          publicidade</strong>. O único dado guardado no seu navegador é a
-          preferência de tema (claro ou escuro), descrita na seção 2, que é
-          estritamente funcional. Se vierem a ser adotadas ferramentas de
-          análise ou publicidade, esta Política será atualizada antes disso, com
-          as opções de gerenciamento disponíveis a você.
+          Este site guarda no seu navegador duas preferências estritamente
+          funcionais: o tema (claro ou escuro) e a sua escolha sobre os cookies de
+          análise.
+        </p>
+        <p>
+          Os <strong>cookies de análise do Google Analytics</strong> (com nomes
+          iniciados por <strong>_ga</strong>) só são criados se você clicar em{" "}
+          <strong>Aceitar</strong> no aviso de cookies. Se você recusar, a
+          ferramenta não é carregada. Não usamos cookies de publicidade.
+        </p>
+        <p>
+          Você pode rever a escolha a qualquer momento em{" "}
+          <CookiePreferencesButton className="text-brand-ink underline underline-offset-2" />,
+          aqui ou no rodapé do site. Ao recusar depois de ter aceitado, os
+          cookies do Google Analytics deste site são apagados. Você também pode
+          apagá-los nas configurações do navegador.
         </p>
       </section>
 
