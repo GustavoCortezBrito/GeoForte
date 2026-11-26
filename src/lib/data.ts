@@ -143,6 +143,8 @@ export interface Project {
   alt?: string;
   /** Ponto da foto que não pode sair do recorte (CSS object-position). */
   focus?: string;
+  /** Foto em pé (3:4): aparece inteira, sem recorte, numa fileira de retratos. */
+  portrait?: boolean;
   /** Foto de terceiros: autor, licença e link da fonte, exibidos sob a foto. */
   credit?: { text: string; href: string };
 }
@@ -156,9 +158,9 @@ export const projects: Project[] = [
     title: "Mana Kai",
     location: "Salvador, BA",
     type: "Contenção em cortina de estacas justapostas",
-    image: "/images/obras/mana-kai.jpg",
-    alt: "Perfuratriz executando as estacas da cortina, junto à orla marítima",
-    focus: "68% 45%",
+    image: "/images/obras/mana-kai-cortina.jpg",
+    alt: "Cortina de estacas com vigas de concreto ao longo da escavação, sob céu azul",
+    focus: "50% 48%",
   },
   {
     title: "Nouvelle Blues",
@@ -181,28 +183,28 @@ export const projects: Project[] = [
     type: "Fundações",
     image: "/images/obras/villaggio-jardins.jpg",
     alt: "Equipamentos com torre e perfis metálicos cravados na frente de trabalho",
-    focus: "50% 70%",
+    portrait: true,
   },
   {
     title: "Poços Carmópolis",
     type: "Fundações",
     image: "/images/obras/pocos-carmopolis.jpg",
     alt: "Estaca metálica tubular no bate-estacas, com marcações de comprimento ao longo do fuste",
-    focus: "50% 38%",
+    portrait: true,
   },
   {
     title: "Beach Class Jagauribe",
     type: "Fundações",
     image: "/images/obras/beach-class-jagauribe.jpg",
     alt: "Bate-estacas e perfis metálicos na frente de trabalho, com edifícios em construção ao fundo",
-    focus: "50% 65%",
+    portrait: true,
   },
   {
     title: "Adorato Cabula",
     type: "Fundações",
     image: "/images/obras/adorato-cabula.jpg",
     alt: "Perfuratriz com trado helicoidal em operação, junto à contenção em concreto",
-    focus: "50% 60%",
+    portrait: true,
   },
   // Foto de terceiros (Wikimedia Commons, licença livre), não da Geoforte: por isso
   // o crédito sob a foto. O Parque Shopping Bahia fica em Lauro de Freitas; como o

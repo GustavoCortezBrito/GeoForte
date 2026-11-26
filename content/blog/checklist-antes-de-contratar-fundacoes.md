@@ -4,6 +4,9 @@ description: Sondagem, projeto, acesso, entorno e escopo: a lista do que reunir 
 category: Obra
 date: 2026-10-19
 seoTitle: Checklist antes de contratar a fundação
+image: /images/obras/mana-kai.jpg
+imageAlt: Canteiro com perfuratriz em operação e cortina de estacas, junto à orla
+imageFocus: 60% 45%
 ---
 
 Uma proposta de fundação só é tão precisa quanto as informações em que se baseia. Reunir os itens abaixo antes de pedir orçamentos acelera o processo e reduz o risco de aditivos e atrasos.

@@ -18,7 +18,13 @@ export type { PostMeta } from "./blog-shared";
  *   date: 2026-10-19
  *   featured: true        (opcional: é o destaque do /blog; sem ele, o mais recente)
  *   seoTitle: Título curto   (opcional: título para o Google, até ~49 caracteres)
+ *   image: /images/obras/foto.jpg   (opcional: foto real da capa, em public/)
+ *   imageAlt: O que se vê na foto   (obrigatório quando há image)
+ *   imageFocus: 50% 60%             (opcional: ponto que não sai do recorte)
  *   ---
+ *
+ * Capa com foto só quando ela tem a ver com o assunto; sem foto adequada, o
+ * post fica com a capa desenhada da marca.
  */
 
 const DIR = join(process.cwd(), "content", "blog");
@@ -45,6 +51,9 @@ function parse(slug: string, raw: string): Post {
   if (Number.isNaN(Date.parse(data.date))) {
     throw new Error(`Post "${slug}": data inválida "${data.date}" (use AAAA-MM-DD).`);
   }
+  if (data.image && !data.imageAlt) {
+    throw new Error(`Post "${slug}": "image" precisa de "imageAlt" no cabeçalho.`);
+  }
 
   const body = match[2].trim();
   const words = body.split(/\s+/).length;
@@ -58,6 +67,9 @@ function parse(slug: string, raw: string): Post {
     readingMinutes: Math.max(1, Math.round(words / 200)),
     featured: data.featured === "true",
     seoTitle: data.seoTitle || undefined,
+    cover: data.image
+      ? { src: data.image, alt: data.imageAlt, focus: data.imageFocus || undefined }
+      : undefined,
     body,
   };
 }

@@ -111,6 +111,9 @@ export default async function PostPage({ params }: Props) {
           <PostCover
             category={post.category}
             seed={post.slug}
+            photo={post.cover}
+            sizes="(min-width: 768px) 720px, 100vw"
+            preload
             className="mt-10 aspect-16/7 border border-rule"
           />
 

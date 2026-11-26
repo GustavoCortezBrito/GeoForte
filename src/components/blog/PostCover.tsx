@@ -1,3 +1,5 @@
+import Image from "next/image";
+import type { PostMeta } from "@/lib/blog-shared";
 import { mark } from "@/lib/brand";
 
 // O símbolo muda de posição e escala conforme o post, para a grade de capas
@@ -14,19 +16,49 @@ const pick = (seed: string) =>
   placements[[...seed].reduce((n, c) => n + c.charCodeAt(0), 0) % placements.length];
 
 /**
- * Capa dos posts enquanto não há foto: faixa grafite com a malha técnica da
- * marca e o símbolo cravado no canto. A categoria é o único texto.
+ * Capa dos posts. Com `photo`, mostra a foto real e a categoria numa etiqueta
+ * grafite. Sem foto, desenha a faixa grafite com a malha técnica da marca e o
+ * símbolo cravado no canto. A categoria é o único texto.
  */
 export default function PostCover({
   category,
   seed = category,
   className = "",
+  photo,
+  sizes = "100vw",
+  preload = false,
 }: {
   category: string;
   /** Qualquer texto estável (use o slug) que escolhe a posição do símbolo. */
   seed?: string;
   className?: string;
+  photo?: PostMeta["cover"];
+  sizes?: string;
+  /** Só para a capa que aparece na primeira tela (a do artigo). */
+  preload?: boolean;
 }) {
+  if (photo) {
+    return (
+      <div className={`on-graphite relative overflow-hidden bg-graphite ${className}`}>
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes={sizes}
+          preload={preload}
+          className="object-cover"
+          style={{ objectPosition: photo.focus }}
+        />
+        <span
+          aria-hidden
+          className="absolute bottom-0 left-0 bg-graphite px-4 py-2.5 font-display font-bold text-[11px] uppercase tracking-[0.16em] text-brand"
+        >
+          {category}
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`on-graphite relative overflow-hidden bg-graphite ${className}`}

@@ -22,6 +22,8 @@ function PostCard({ post }: { post: PostMeta }) {
       <PostCover
         category={post.category}
         seed={post.slug}
+        photo={post.cover}
+        sizes="(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw"
         className="aspect-16/9 border border-rule"
       />
       <div className="mt-5">
@@ -287,6 +289,8 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                 <PostCover
                   category={featuredPost.category}
                   seed={featuredPost.slug}
+                  photo={featuredPost.cover}
+                  sizes="(min-width: 1024px) 600px, 100vw"
                   className="aspect-16/9 lg:aspect-4/3 border border-rule"
                 />
                 <span className="absolute top-5 left-5 px-3 py-1.5 bg-brand text-graphite font-display font-bold text-[11px] uppercase tracking-[0.14em]">

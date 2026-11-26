@@ -4,6 +4,9 @@ description: Sondagem, cargas, vizinhança e acesso: os critérios que definem s
 category: Fundações
 date: 2026-09-15
 featured: true
+image: /images/obras/villaggio-jardins.jpg
+imageAlt: Equipamentos com torre e perfis metálicos cravados na frente de trabalho
+imageFocus: 50% 66%
 ---
 
 Não existe a "melhor estaca" em termos absolutos. Existe a estaca mais adequada para um solo, uma carga, um terreno e um prazo específicos. Escolher bem logo no início costuma ser o que separa uma fundação econômica e sem surpresas de uma obra com aditivos e atrasos.

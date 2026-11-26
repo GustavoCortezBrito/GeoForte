@@ -203,12 +203,10 @@ Long documents (the proposal) widen to 90rem with a 14rem sticky chapter index o
 
 ## Elevation & Depth
 
-The system is flat. Depth is conveyed by tonal bands (paper, sunk paper, graphite, raised graphite), by full-bleed media under a graphite gradient scrim, and by hairlines. The fixed top bar is paper at 95% with a background blur and a bottom hairline. Two shadows exist in the build and both are situational: a long, soft drop under the contact form card where it sits on a graphite band, and a soft hover shadow on timeline cards. Neither is a general elevation scale.
+The system is flat. Depth is conveyed by tonal bands (paper, sunk paper, graphite, raised graphite), by full-bleed media under a graphite gradient scrim, and by hairlines. The fixed top bar is paper at 95% with a background blur and a bottom hairline. One shadow exists in the build and it is situational: a long, soft drop under the contact form card where it sits on a graphite band. It is not a general elevation scale.
 
 ### Shadow Vocabulary
 - **Form on band** (`box-shadow: 0 30px 60px -24px rgba(0,0,0,0.35)`): the white form card floating on the graphite contact band.
-- **Card hover** (`box-shadow: 0 8px 28px -12px rgba(34,37,42,0.22)`): hover response on timeline cards, paired with the border moving to Strong Hairline.
-
 ### Named Rules
 **The Flat-By-Default Rule.** Surfaces are flat at rest. Separate with a hairline or a tonal band before reaching for a shadow; a shadow only answers hover or a card lifted off a dark band.
 
