@@ -41,6 +41,7 @@ export default function BlogPage() {
     date: p.date,
     readingMinutes: p.readingMinutes,
     featured: p.featured,
+    cover: p.cover,
   }));
 
   return (

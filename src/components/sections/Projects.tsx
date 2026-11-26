@@ -1,13 +1,120 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { projects } from "@/lib/data";
 import { MapPin } from "lucide-react";
+import { projects, type Project } from "@/lib/data";
 import SectionHead from "@/components/ui/SectionHead";
 
-// Só entram as obras que já têm foto (ver `image` em lib/data.ts).
-const withPhoto = projects.filter((p) => p.image);
+// Só entram as obras que já têm foto (ver `image` em lib/data.ts), agrupadas
+// pelo tipo, na ordem em que cada tipo aparece pela primeira vez.
+const groups = Object.entries(
+  projects
+    .filter((p) => p.image)
+    .reduce<Record<string, Project[]>>((acc, p) => {
+      (acc[p.type] ??= []).push(p);
+      return acc;
+    }, {})
+);
+
+function Photo({ p, sizes, className }: { p: Project; sizes: string; className: string }) {
+  return (
+    <div className={`relative w-full overflow-hidden bg-canvas-sunk ${className}`}>
+      <Image
+        src={p.image!}
+        alt={p.alt ?? ""}
+        fill
+        sizes={sizes}
+        className="object-cover"
+        style={{ objectPosition: p.focus }}
+      />
+    </div>
+  );
+}
+
+function Caption({ p, large = false }: { p: Project; large?: boolean }) {
+  return (
+    <>
+      <p
+        className={`font-display font-bold leading-snug text-ink ${
+          large ? "text-2xl" : "text-[17px]"
+        }`}
+      >
+        {p.title}
+      </p>
+      {p.location && (
+        <p className="flex items-center gap-1.5 text-ink-2 text-sm">
+          <MapPin size={14} strokeWidth={1.75} aria-hidden className="shrink-0" />
+          {p.location}
+        </p>
+      )}
+      {p.credit && (
+        <p className="w-full text-[12px] leading-snug text-ink-3">
+          Foto:{" "}
+          <a
+            href={p.credit.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-ink-2"
+          >
+            {p.credit.text}
+          </a>
+        </p>
+      )}
+    </>
+  );
+}
+
+/** Retratos: fotos em pé mostradas inteiras (torre e equipamento sem corte). */
+function PortraitRow({ items }: { items: Project[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+      {items.map((p) => (
+        <figure key={p.title}>
+          <Photo p={p} sizes="(min-width: 1024px) 270px, 50vw" className="aspect-3/4" />
+          <figcaption className="mt-3.5 flex flex-col gap-1">
+            <Caption p={p} />
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+/** Paisagens: a primeira na largura toda, as demais em pares. */
+function LandscapeGrid({ items }: { items: Project[] }) {
+  return (
+    <div className="grid gap-x-6 gap-y-9 md:grid-cols-2">
+      {items.map((p, i) => {
+        // Um item sozinho na última fileira também ocupa a largura toda.
+        const wide = i === 0 || (i === items.length - 1 && i % 2 === 1);
+        return (
+          <figure key={p.title} className={wide ? "md:col-span-2" : ""}>
+            <Photo
+              p={p}
+              sizes={
+                wide ? "(min-width: 1152px) 1112px, 100vw" : "(min-width: 768px) 550px, 100vw"
+              }
+              className={wide ? "aspect-4/3 md:aspect-21/9" : "aspect-4/3"}
+            />
+            <figcaption className="mt-3.5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <Caption p={p} large={wide} />
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Tipo com uma só obra: foto menor ao lado do texto, sem virar destaque. */
+function SingleRow({ p }: { p: Project }) {
+  return (
+    <figure className="grid items-end gap-x-6 gap-y-3.5 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <Photo p={p} sizes="(min-width: 640px) 460px, 100vw" className="aspect-4/3" />
+      <figcaption className="flex flex-col gap-1.5">
+        <Caption p={p} />
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function Projects() {
   return (
@@ -18,79 +125,21 @@ export default function Projects() {
           lead="Alguns dos mais de 1.500 projetos executados em obras comerciais, industriais e residenciais em todo o Brasil."
         />
 
-        {/* Primeiro projeto em destaque na largura toda, os demais lado a lado;
-            se sobrar um sozinho na última fileira, ele também ocupa a largura toda. */}
-        <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2">
-          {withPhoto.map((p, i) => {
-            const wide = i === 0 || (i === withPhoto.length - 1 && i % 2 === 1);
-            return (
-              <motion.figure
-                key={p.title}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  delay: (i % 2) * 0.1,
-                  duration: 0.6,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className={`group flex flex-col ${wide ? "md:col-span-2" : ""}`}
-              >
-                <div
-                  className={`relative w-full overflow-hidden bg-canvas-sunk border border-rule transition-colors group-hover:border-rule-strong ${
-                    wide ? "aspect-4/3 md:aspect-21/9" : "aspect-4/3"
-                  }`}
-                >
-                  <Image
-                    src={p.image!}
-                    alt={p.alt ?? ""}
-                    fill
-                    sizes={
-                      wide
-                        ? "(min-width: 1200px) 1152px, 100vw"
-                        : "(min-width: 768px) 50vw, 100vw"
-                    }
-                    className="object-cover"
-                    style={{ objectPosition: p.focus }}
-                  />
-                </div>
-                <figcaption className="mt-5 pt-4 border-t-2 border-ink flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
-                  <p
-                    className={`font-display font-bold leading-snug text-ink ${
-                      wide ? "text-2xl" : "text-lg"
-                    }`}
-                  >
-                    {p.title}
-                  </p>
-                  <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-ink-2 text-sm">
-                    {p.location && (
-                      <>
-                        <MapPin size={14} strokeWidth={1.75} aria-hidden className="shrink-0" />
-                        <span className="whitespace-nowrap">{p.location}</span>
-                        <span aria-hidden className="text-ink-3">
-                          ·
-                        </span>
-                      </>
-                    )}
-                    <span className="text-brand-ink font-medium">{p.type}</span>
-                  </p>
-                </figcaption>
-                {p.credit && (
-                  <p className="mt-2 text-[12px] leading-snug text-ink-3">
-                    Foto:{" "}
-                    <a
-                      href={p.credit.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-2 hover:text-ink-2"
-                    >
-                      {p.credit.text}
-                    </a>
-                  </p>
-                )}
-              </motion.figure>
-            );
-          })}
+        <div className="mt-14 space-y-16 sm:space-y-20">
+          {groups.map(([type, items]) => (
+            <div key={type}>
+              <h3 className="mb-7 border-t-2 border-ink pt-4 font-display font-bold text-[19px] leading-snug text-ink">
+                {type}
+              </h3>
+              {items.length === 1 ? (
+                <SingleRow p={items[0]} />
+              ) : items.every((p) => p.portrait) ? (
+                <PortraitRow items={items} />
+              ) : (
+                <LandscapeGrid items={items} />
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </section>

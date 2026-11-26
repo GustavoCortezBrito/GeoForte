@@ -4,6 +4,9 @@ description: Em áreas urbanas, a execução da fundação precisa respeitar o e
 category: Obra
 date: 2026-10-10
 seoTitle: Fundações e vizinhança: vibração e ruído na obra
+image: /images/obras/nouvelle-blues.jpg
+imageAlt: Execução da cortina de estacas junto a edificações vizinhas
+imageFocus: 50% 45%
 ---
 
 A fase de fundação é, em geral, a mais barulhenta e a que mais mexe no solo de uma obra. Em áreas urbanas, com prédios e casas ao lado, isso exige planejamento: vibração e ruído mal geridos geram reclamações, paralisações e, no pior caso, danos a construções vizinhas.

@@ -3,6 +3,9 @@ title: Estacas metálicas: quando considerar essa solução
 description: Perfis e tubos de aço cravados no solo: como funcionam, onde se destacam, o cuidado com a corrosão e como se controla a execução.
 category: Técnicas
 date: 2026-09-19
+image: /images/obras/pocos-carmopolis.jpg
+imageAlt: Estaca metálica tubular no bate-estacas, com marcações de comprimento ao longo do fuste
+imageFocus: 50% 50%
 ---
 
 A estaca metálica é formada por perfis ou tubos de aço cravados no solo até a profundidade em que há resistência suficiente. É uma solução versátil, comum em locais de acesso difícil e em situações em que a obra precisa de flexibilidade no comprimento das estacas.
