@@ -4,6 +4,8 @@ description: Resistência, consistência, volume e rastreabilidade: como o concr
 category: Qualidade
 date: 2026-10-14
 seoTitle: Controle do concreto em estacas: o que verificar
+image: /images/blog/controle-do-concreto-em-estacas.svg
+imageAlt: Desenho esquemático: ensaio de abatimento do concreto e corpos de prova rompidos na prensa
 ---
 
 Nas estacas moldadas no local, o concreto é lançado dentro do furo e não pode ser inspecionado depois de pronto. Por isso, a qualidade precisa ser **garantida durante a execução**, com controles que se registram estaca por estaca.

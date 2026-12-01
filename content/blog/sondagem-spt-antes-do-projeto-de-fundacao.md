@@ -4,6 +4,8 @@ description: Entenda o que a sondagem à percussão revela sobre o solo e como e
 category: Projeto
 date: 2026-09-08
 seoTitle: Sondagem SPT: por que vem antes da fundação
+image: /images/blog/sondagem-spt-antes-do-projeto-de-fundacao.svg
+imageAlt: Desenho esquemático: tripé de sondagem à percussão cravando o amostrador, com a resistência do solo por profundidade
 ---
 
 Antes de decidir qualquer coisa sobre estacas, é preciso saber o que existe debaixo do terreno. A sondagem SPT é a forma mais comum de obter essa informação no Brasil, e o seu resultado orienta praticamente todas as decisões da fundação.

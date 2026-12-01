@@ -4,6 +4,8 @@ description: Em solos muito resistentes, na presença de rocha ou de matacões, 
 category: Projeto
 date: 2026-09-26
 seoTitle: Sondagem rotativa e mista: quando a SPT não basta
+image: /images/blog/sondagem-rotativa-e-mista.svg
+imageAlt: Desenho esquemático: perfuração rotativa até a rocha, um matacão no solo e a caixa de testemunhos
 ---
 
 A [sondagem SPT](/blog/sondagem-spt-antes-do-projeto-de-fundacao) é a mais comum no Brasil e resolve a grande maioria dos casos. Mas ela tem um limite: quando o amostrador não consegue mais avançar, o furo é interrompido. Para continuar investigando, usam-se outros métodos.

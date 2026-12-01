@@ -4,6 +4,9 @@ description: Perfuratrizes, guindastes, concreto e escavações: os principais r
 category: Obra
 date: 2026-10-17
 seoTitle: Segurança no canteiro de fundações
+image: /images/obras/perfuratriz-geoforte.jpg
+imageAlt: Equipe com capacete trabalhando junto à perfuratriz da Geoforte
+imageFocus: 50% 70%
 ---
 
 Uma obra de fundação reúne equipamentos pesados em movimento, peças altas, concreto e solo exposto. Por isso, a segurança não é um detalhe: ela faz parte do planejamento da obra desde o início, e é regida por normas, como a **NR-18** (segurança e saúde no trabalho na indústria da construção).

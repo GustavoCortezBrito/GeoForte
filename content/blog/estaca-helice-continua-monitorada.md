@@ -4,9 +4,9 @@ description: Entenda as etapas de execução, o que o monitoramento eletrônico 
 category: Técnicas
 date: 2026-09-22
 seoTitle: Hélice contínua monitorada: como funciona
-image: /images/obras/adorato-cabula.jpg
-imageAlt: Perfuratriz com trado helicoidal em operação, junto à contenção em concreto
-imageFocus: 50% 70%
+image: /images/obras/trado-helicoidal.jpg
+imageAlt: Trado helicoidal contínuo de uma perfuratriz em operação
+imageFocus: 50% 42%
 ---
 
 A estaca hélice contínua monitorada é uma das técnicas mais usadas em fundações profundas urbanas no Brasil. A combinação de produtividade, baixo nível de ruído e controle de execução explica boa parte dessa popularidade.

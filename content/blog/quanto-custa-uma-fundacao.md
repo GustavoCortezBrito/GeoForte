@@ -4,6 +4,8 @@ description: Não existe preço único por metro de estaca. Veja os fatores que 
 category: Obra
 date: 2026-10-06
 seoTitle: Quanto custa uma fundação? O que pesa no preço
+image: /images/blog/quanto-custa-uma-fundacao.svg
+imageAlt: Desenho esquemático: planta de blocos e estacas e corte de uma estaca com as cotas de diâmetro e comprimento
 ---
 
 "Quanto custa a fundação?" é a primeira pergunta de quase toda obra, e a resposta honesta é: depende. Não existe um valor por metro de estaca que sirva para qualquer terreno. O preço final nasce da combinação de vários fatores, e entendê-los ajuda a comparar propostas com mais segurança.
