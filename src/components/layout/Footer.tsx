@@ -30,12 +30,14 @@ function FacebookIcon() {
 }
 
 // Rótulos curtos para o rodapé — os títulos completos vivem em Services.
+// `href` leva à página própria do serviço, quando existe; sem ela, à lista na home.
 const footerServices = [
-  { id: "helice-continua", label: "Hélice Contínua Monitorada" },
-  { id: "escavadas", label: "Estacas Escavadas" },
-  { id: "franki", label: "Estacas Franki" },
-  { id: "metalicas", label: "Estacas Metálicas" },
-  { id: "pre-moldadas", label: "Estacas Pré-Moldadas" },
+  { id: "helice-continua", label: "Hélice Contínua Monitorada", href: "/servicos/estaca-helice-continua" },
+  { id: "contencao", label: "Contenção em Cortina de Estacas", href: "/servicos/contencao-cortina-de-estacas" },
+  { id: "escavadas", label: "Estacas Escavadas", href: "/#servicos" },
+  { id: "franki", label: "Estacas Franki", href: "/#servicos" },
+  { id: "metalicas", label: "Estacas Metálicas", href: "/servicos/estacas-metalicas" },
+  { id: "pre-moldadas", label: "Estacas Pré-Moldadas", href: "/#servicos" },
 ];
 
 // Textos próprios do rodapé: os mesmos rótulos do menu, repetidos, diluem o
@@ -132,7 +134,7 @@ export default function Footer() {
               {footerServices.map((s) => (
                 <li key={s.id}>
                   <Link
-                    href="/#servicos"
+                    href={s.href}
                     className="text-ink-2 text-sm leading-snug hover:text-ink transition-colors"
                   >
                     {s.label}

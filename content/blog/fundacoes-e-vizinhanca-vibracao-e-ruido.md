@@ -40,4 +40,4 @@ Em casos mais sensíveis, instalam-se equipamentos que medem a vibração durant
 
 ## Em resumo
 
-Reduzir o impacto no entorno é uma combinação de boa escolha de técnica, documentação prévia e relacionamento. Isso começa no projeto: informe à engenharia como é a vizinhança da obra, no [pedido de diagnóstico técnico](/#contato) ou em [o que ter em mãos antes de contratar](/blog/checklist-antes-de-contratar-fundacoes).
+Reduzir o impacto no entorno é uma combinação de boa escolha de técnica, documentação prévia e relacionamento. Em escavações junto a vizinhos, a [contenção em cortina de estacas](/servicos/contencao-cortina-de-estacas) é uma das soluções usadas. Isso começa no projeto: informe à engenharia como é a vizinhança da obra, no [pedido de diagnóstico técnico](/#contato) ou em [o que ter em mãos antes de contratar](/blog/checklist-antes-de-contratar-fundacoes).

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Phone } from "lucide-react";
 import { companyInfo, services } from "@/lib/data";
@@ -85,6 +86,15 @@ export default function Services() {
                     <p className="mt-2 text-ink-2 text-[15px] leading-relaxed max-w-[62ch]">
                       {s.description}
                     </p>
+                    {s.page && (
+                      <Link
+                        href={s.page}
+                        className="mt-3 inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
+                      >
+                        Como executamos
+                        <ArrowRight size={14} aria-hidden />
+                      </Link>
+                    )}
                   </div>
                 </motion.li>
               );

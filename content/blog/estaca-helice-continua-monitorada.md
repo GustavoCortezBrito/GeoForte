@@ -46,4 +46,4 @@ Esses dados formam um registro individual de cada estaca. Com ele, a equipe conf
 
 Ela costuma ser uma boa candidata em obras urbanas, em solos sem obstruções e com camadas resistentes em profundidades que o equipamento alcança, especialmente quando prazo, ruído e controle de qualidade são prioridades. A confirmação, porém, vem da sondagem e do projeto. Veja também [como escolher o tipo de estaca para a sua obra](/blog/como-escolher-o-tipo-de-estaca).
 
-Saiba mais sobre essa e outras soluções na seção [Serviços e tecnologias](/#servicos).
+Veja como a Geoforte executa essa técnica na página de [hélice contínua monitorada](/servicos/estaca-helice-continua) e conheça as demais em [Serviços e tecnologias](/#servicos).

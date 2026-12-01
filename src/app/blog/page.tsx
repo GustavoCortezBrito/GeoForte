@@ -58,7 +58,7 @@ export default function BlogPage() {
         <section className="on-graphite relative overflow-hidden bg-graphite pt-40 pb-24 sm:pt-44 sm:pb-32">
           <Image
             src="/images/blog-hero-estacas.jpg"
-            alt=""
+            alt="Fileira de estacas de concreto com os ferros de espera à mostra"
             fill
             priority
             sizes="100vw"

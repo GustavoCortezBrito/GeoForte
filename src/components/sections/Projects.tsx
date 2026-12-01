@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { MapPin } from "lucide-react";
-import { projects, type Project } from "@/lib/data";
+import { projects, workPhotos, type Project } from "@/lib/data";
 import SectionHead from "@/components/ui/SectionHead";
 
 // Só entram as obras que já têm foto (ver `image` em lib/data.ts), agrupadas
@@ -128,8 +129,16 @@ export default function Projects() {
         <div className="mt-14 space-y-16 sm:space-y-20">
           {groups.map(([type, items]) => (
             <div key={type}>
-              <h3 className="mb-7 border-t-2 border-ink pt-4 font-display font-bold text-[19px] leading-snug text-ink">
+              <h3 className="mb-7 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t-2 border-ink pt-4 font-display font-bold text-[19px] leading-snug text-ink">
                 {type}
+                {type.startsWith("Contenção") && (
+                  <Link
+                    href="/servicos/contencao-cortina-de-estacas"
+                    className="font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
+                  >
+                    Como executamos
+                  </Link>
+                )}
               </h3>
               {items.length === 1 ? (
                 <SingleRow p={items[0]} />
@@ -140,6 +149,26 @@ export default function Projects() {
               )}
             </div>
           ))}
+
+          {/* Fotos de obras ainda sem nome informado (ver workPhotos). */}
+          <div>
+            <h3 className="mb-7 border-t-2 border-ink pt-4 font-display font-bold text-[19px] leading-snug text-ink">
+              Registros de obra
+            </h3>
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+              {workPhotos.map((p) => (
+                <div key={p.src} className="relative aspect-9/16 overflow-hidden bg-canvas-sunk">
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    fill
+                    sizes="(min-width: 1024px) 270px, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

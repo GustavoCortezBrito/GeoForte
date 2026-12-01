@@ -16,6 +16,8 @@ export interface Service {
   title: string;
   description: string;
   icon: LucideIcon;
+  /** Página própria do serviço (lib/servicos.ts), quando existe. */
+  page?: string;
 }
 
 export const services: Service[] = [
@@ -25,6 +27,7 @@ export const services: Service[] = [
     description:
       "Técnica de alta produtividade com monitoramento eletrônico em tempo real, ideal para obras urbanas com controle de vibração e ruído.",
     icon: Drill,
+    page: "/servicos/estaca-helice-continua",
   },
   {
     id: "escavadas",
@@ -44,8 +47,9 @@ export const services: Service[] = [
     id: "metalicas",
     title: "Estacas Metálicas",
     description:
-      "Perfis de aço cravados para fundações profundas em locais com difícil acesso ou solos com obstruções.",
+      "Perfis de aço cravados para fundações profundas em locais com difícil acesso ou onde é preciso atravessar camadas resistentes.",
     icon: Component,
+    page: "/servicos/estacas-metalicas",
   },
   {
     id: "pre-moldadas",
@@ -231,6 +235,41 @@ export const projects: Project[] = [
     title: "Centro de Distribuição Correios",
     location: "Simões Filho, BA",
     type: "Industrial / Logístico",
+  },
+];
+
+// Registros de obras executadas ainda sem o nome informado: aparecem como
+// galeria, sem legenda que afirme obra ou local. Quando a equipe disser de qual
+// obra é cada uma, ela passa para a lista acima.
+export const workPhotos = [
+  {
+    src: "/images/obras/registro-cortina-1.jpg",
+    alt: "Cortina de estacas com viga de concreto no topo e armação montada a meia altura",
+  },
+  {
+    src: "/images/obras/registro-perfuratriz-cortina.jpg",
+    alt: "Perfuratriz com trado helicoidal diante de uma cortina de estacas, junto a uma encosta",
+  },
+  {
+    src: "/images/obras/registro-cortina-2.jpg",
+    alt: "Cortina de estacas vista de frente, com viga de concreto no topo",
+  },
+  {
+    src: "/images/obras/registro-perfuratriz-torre.jpg",
+    alt: "Torre de perfuratriz com trado helicoidal em canteiro de obra, sob céu nublado",
+  },
+];
+
+// ─── Escritório ───
+// Fotos do complexo Hangar Business Park, enviadas pela equipe.
+export const officePhotos = [
+  {
+    src: "/images/obras/hangar-jardim.jpg",
+    alt: "Prédios envidraçados e jardim do Hangar Business Park",
+  },
+  {
+    src: "/images/obras/hangar-espelho-dagua.jpg",
+    alt: "Espelho d'água com palmeiras no Hangar Business Park",
   },
 ];
 

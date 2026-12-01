@@ -40,7 +40,7 @@ A estaca mais barata por metro nem sempre é a mais econômica para a obra. Prod
 - **Hélice contínua monitorada:** perfurada com trado helicoidal e concretada à medida que o trado é retirado, com registro eletrônico dos parâmetros de execução. Alta produtividade e baixo nível de ruído e vibração, o que a torna comum em obras urbanas. Pode ter limitações em solos com matacões ou rocha muito próxima da superfície.
 - **Escavada:** perfurada com trado ou caçamba, usando lama ou camisa metálica quando é preciso estabilizar o furo. Permite grandes diâmetros e cargas elevadas, e é indicada quando as camadas resistentes estão mais profundas ou o solo exige maior capacidade.
 - **Franki:** cravada por um pilão dentro de um tubo de aço, com base alargada de concreto. Entrega alta capacidade de carga, mas gera vibração e ruído na execução.
-- **Metálica:** perfis ou tubos de aço cravados. Funciona bem em locais de acesso difícil e em solos com obstruções, e pede atenção à proteção contra corrosão.
+- **Metálica:** perfis ou tubos de aço cravados. Funciona bem em locais de acesso difícil e consegue atravessar camadas resistentes, mas matacões podem desviar ou danificar a estaca. Pede atenção à proteção contra corrosão.
 - **Pré-moldada:** peças de concreto fabricadas em usina, com controle de qualidade de fábrica, cravadas no terreno. O comprimento depende da logística de transporte e das emendas.
 
 Conheça as soluções que a Geoforte executa na seção [Serviços e tecnologias](/#servicos).

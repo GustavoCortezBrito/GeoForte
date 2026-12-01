@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useForm, useWatch, type RegisterOptions } from "react-hook-form";
 import { motion, AnimatePresence } from "framer-motion";
 import * as RadioGroup from "@radix-ui/react-radio-group";
-import { companyInfo, googleMapsUrl } from "@/lib/data";
+import Image from "next/image";
+import { companyInfo, googleMapsUrl, officePhotos } from "@/lib/data";
 import { track } from "@/lib/analytics";
 import { Send, MapPin, Phone, Mail, MessageCircle, Check, Clock, AlertCircle } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
@@ -158,14 +159,33 @@ export default function Contact() {
               Falar agora no WhatsApp
             </a>
 
-            <dl className="mt-8">
-              <div className="py-5 border-t border-rule flex gap-3.5">
-                <MapPin size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0 mt-0.5" />
-                <div>
-                  <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3">
-                    Sede administrativa
-                  </dt>
-                  <dd className="mt-1.5">
+            {/* Fotos reais do complexo onde fica o escritório (não de um bloco específico). */}
+            <figure className="mt-8">
+              <div className="grid grid-cols-2 gap-3">
+                {officePhotos.map((p) => (
+                  <div key={p.src} className="relative aspect-3/4 overflow-hidden bg-card">
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      fill
+                      sizes="(min-width: 1024px) 164px, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+              <figcaption className="mt-3 text-ink-3 text-[13px] leading-snug">
+                Hangar Business Park, onde fica o nosso escritório
+              </figcaption>
+            </figure>
+
+            <dl className="mt-6">
+              <div className="py-5 border-t border-rule">
+                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
+                  <MapPin size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
+                  Sede administrativa
+                </dt>
+                <dd className="mt-1.5 pl-[31px]">
                     <a
                       href={googleMapsUrl()}
                       target="_blank"
@@ -180,16 +200,14 @@ export default function Contact() {
                       {companyInfo.address.state}
                     </a>
                   </dd>
-                </div>
               </div>
 
-              <div className="py-5 border-t border-rule flex gap-3.5">
-                <Phone size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0 mt-0.5" />
-                <div>
-                  <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3">
-                    Central telefônica
-                  </dt>
-                  <dd className="mt-1.5">
+              <div className="py-5 border-t border-rule">
+                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
+                  <Phone size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
+                  Central telefônica
+                </dt>
+                <dd className="mt-1.5 pl-[31px]">
                     <a
                       href={`tel:+55${companyInfo.phone.replace(/\D/g, "")}`}
                       className="text-ink text-[15px] font-display font-medium hover:text-brand transition-colors tabular-nums"
@@ -197,16 +215,14 @@ export default function Contact() {
                       {companyInfo.phone}
                     </a>
                   </dd>
-                </div>
               </div>
 
-              <div className="py-5 border-t border-b border-rule flex gap-3.5">
-                <Mail size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0 mt-0.5" />
-                <div className="min-w-0">
-                  <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3">
-                    E-mail comercial
-                  </dt>
-                  <dd className="mt-1.5">
+              <div className="py-5 border-t border-b border-rule">
+                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
+                  <Mail size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
+                  E-mail comercial
+                </dt>
+                <dd className="mt-1.5 pl-[31px]">
                     <a
                       href={`mailto:${companyInfo.email}`}
                       className="text-ink text-[15px] font-display font-medium hover:text-brand transition-colors break-words"
@@ -214,7 +230,6 @@ export default function Contact() {
                       {companyInfo.email}
                     </a>
                   </dd>
-                </div>
               </div>
             </dl>
           </motion.aside>

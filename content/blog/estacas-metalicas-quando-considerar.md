@@ -36,4 +36,4 @@ Durante a cravação, registra-se a penetração da estaca por golpe do martelo,
 
 ## Em resumo
 
-A estaca metálica é uma boa candidata quando o acesso é difícil ou o comprimento é incerto, desde que a corrosão e a vibração estejam equacionadas. Para comparar com as demais opções, veja [como escolher o tipo de estaca](/blog/como-escolher-o-tipo-de-estaca).
+A estaca metálica é uma boa candidata quando o acesso é difícil ou o comprimento é incerto, desde que a corrosão e a vibração estejam equacionadas. Para comparar com as demais opções, veja [como escolher o tipo de estaca](/blog/como-escolher-o-tipo-de-estaca). Conheça também a página de [estacas metálicas](/servicos/estacas-metalicas) da Geoforte.

@@ -10,10 +10,11 @@ const drive = [0.16, 1, 0.3, 1] as const;
 
 // A abertura (LoadingScreen) cobre os primeiros ~1,6 s; o hero começa a
 // entrar já por baixo dela para que, quando a íris abre, ele esteja pronto.
+// Só o deslocamento anima: o texto não começa transparente, para o maior
+// elemento da tela (LCP) aparecer no primeiro quadro, sem esperar o JavaScript.
 const rise = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { y: 20 },
   show: (i: number) => ({
-    opacity: 1,
     y: 0,
     transition: { duration: 0.8, delay: 0.15 + i * 0.1, ease: drive },
   }),
@@ -31,8 +32,8 @@ const statsParent = {
   show: { transition: { delayChildren: 0.55, staggerChildren: 0.12 } },
 };
 const statItem = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: drive } },
+  hidden: { y: 14 },
+  show: { y: 0, transition: { duration: 0.55, ease: drive } },
 };
 
 /** Conta de 0 até `value` assim que entra na tela — o único número que se
@@ -227,13 +228,13 @@ export default function Hero() {
         </div>
       </div>
 
-      <motion.dl
-        variants={statsParent}
-        initial="hidden"
-        animate="show"
-        className="relative z-10 w-full max-w-6xl mx-auto px-5 pb-10"
-      >
-        <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-rule-strong">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-5 pb-10">
+        <motion.dl
+          variants={statsParent}
+          initial="hidden"
+          animate="show"
+          className="grid grid-cols-2 sm:grid-cols-4 border-t border-rule-strong"
+        >
           {heroStats.map((s, i) => (
             <motion.div
               key={s.label}
@@ -256,8 +257,8 @@ export default function Hero() {
               </dd>
             </motion.div>
           ))}
-        </div>
-      </motion.dl>
+        </motion.dl>
+      </div>
     </section>
   );
 }

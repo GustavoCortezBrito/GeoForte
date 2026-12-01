@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 1080, 1920, 3840],
     imageSizes: [384],
   },
+  // O site antigo era uma página única: quem ainda aponta para /index.html vai para a home.
+  async redirects() {
+    return [{ source: "/index.html", destination: "/", permanent: true }];
+  },
   // Propostas comerciais são links privados: fora do Google, inclusive o PDF
   // e os vídeos servidos de public/propostas (que não têm <meta robots>) e as
   // versões geradas das fotos delas em /_img/<largura>/propostas.
