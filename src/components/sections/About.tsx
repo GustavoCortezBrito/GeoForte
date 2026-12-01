@@ -17,15 +17,15 @@ export default function About() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="relative lg:sticky lg:top-28"
         >
-          {/* Foto real da obra Mana Kai (Salvador), sem tratamento: só recorte. */}
-          <div className="relative w-full h-[420px] sm:h-[480px] overflow-hidden bg-canvas border border-rule">
+          {/* Foto real enviada pela equipe, sem tratamento: só recorte. */}
+          <div className="relative w-full h-[480px] sm:h-[600px] overflow-hidden bg-canvas border border-rule">
             <Image
-              src="/images/obras/mana-kai-perfuratriz.jpg"
-              alt="Perfuratriz e escavadeira na frente de trabalho da obra Mana Kai, em Salvador"
+              src="/images/obras/perfuratriz-geoforte.jpg"
+              alt="Perfuratriz com a marca Geoforte e trado helicoidal, com a equipe de capacete em volta"
               fill
               sizes="(min-width: 1024px) 560px, 100vw"
               className="object-cover"
-              style={{ objectPosition: "50% 60%" }}
+              style={{ objectPosition: "50% 66%" }}
             />
           </div>
           {/* Placa de obra: tinta sólida, numeral laranja — sempre no

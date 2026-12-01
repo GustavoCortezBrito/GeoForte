@@ -163,7 +163,7 @@ export default function BlogPage() {
                   Resposta da engenharia em até 1 dia útil
                 </p>
                 <a
-                  href={`tel:+55${companyInfo.phone.replace(/D/g, "")}`}
+                  href={`tel:+55${companyInfo.phone.replace(/\D/g, "")}`}
                   className="flex items-center gap-2 font-display font-medium text-ink hover:text-brand transition-colors tabular-nums"
                 >
                   <Phone size={15} strokeWidth={1.75} aria-hidden className="text-brand" />

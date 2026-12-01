@@ -119,7 +119,7 @@ export default function Hero() {
           o arquivo faltar, o erro dispara no <source>, não no <video>. */}
       <Image
         src="/videos/hero-poster.jpg"
-        alt=""
+        alt="Canteiro de fundações com perfuratrizes ao entardecer"
         fill
         priority
         sizes="100vw"
