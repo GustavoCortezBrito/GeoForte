@@ -6,10 +6,10 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { contactEvent, track } from "@/lib/analytics";
 import { setConsent, useConsent, useConsentPanel } from "@/lib/consent";
-import { GOOGLE_TAG_ID } from "@/lib/site";
+import { GA_MEASUREMENT_ID } from "@/lib/site";
 
-// Etiqueta Google como o Analytics entrega, precedida do Consent Mode: tudo
-// negado por padrão e só a medição liberada (publicidade continua negada).
+// Etiqueta do Google Analytics 4, precedida do Consent Mode: tudo negado por
+// padrão e só a medição liberada (publicidade continua negada).
 const SETUP = `
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -21,6 +21,7 @@ const SETUP = `
   });
   gtag('consent', 'update', { analytics_storage: 'granted' });
   gtag('js', new Date());
+  gtag('config', '${GA_MEASUREMENT_ID}');
 `;
 
 /** Apaga os cookies do Google Analytics deste domínio e dos domínios acima. */
@@ -91,7 +92,7 @@ export default function Analytics() {
           <Script
             id="google-tag"
             strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`}
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           />
         </>
       )}

@@ -17,5 +17,5 @@ export const SITE_URL = (
   "https://www.geoforte.com.br"
 ).replace(/\/$/, "");
 
-/** Etiqueta Google do Analytics (ID público; ver components/analytics). */
-export const GOOGLE_TAG_ID = "GTM-M8LDQ83T";
+/** ID de medição do Google Analytics 4 (público; ver components/analytics). */
+export const GA_MEASUREMENT_ID = "G-W9ZXH7X0R9";
