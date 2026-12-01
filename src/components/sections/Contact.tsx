@@ -5,6 +5,7 @@ import { useForm, useWatch, type RegisterOptions } from "react-hook-form";
 import { motion, AnimatePresence } from "framer-motion";
 import * as RadioGroup from "@radix-ui/react-radio-group";
 import { companyInfo, googleMapsUrl } from "@/lib/data";
+import { track } from "@/lib/analytics";
 import { Send, MapPin, Phone, Mail, MessageCircle, Check, Clock, AlertCircle } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
 
@@ -112,6 +113,8 @@ export default function Contact() {
         const data = (await res.json().catch(() => null)) as { error?: string } | null;
         throw new Error(data?.error ?? "Não foi possível enviar agora.");
       }
+      // Conversão medida só no sucesso real, sem nenhum dado do formulário.
+      track("generate_lead", { lead_source: "formulario" });
       setSent(true);
       setTimeout(() => setSent(false), 8000);
       reset();

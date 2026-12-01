@@ -4,15 +4,9 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
+import { contactEvent, track } from "@/lib/analytics";
 import { setConsent, useConsent, useConsentPanel } from "@/lib/consent";
 import { GOOGLE_TAG_ID } from "@/lib/site";
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-  }
-}
 
 // Etiqueta Google como o Analytics entrega, precedida do Consent Mode: tudo
 // negado por padrão e só a medição liberada (publicidade continua negada).
@@ -65,6 +59,18 @@ export default function Analytics() {
     clearAnalyticsCookies();
     window.location.reload();
   }, [consent]);
+
+  // Cliques em links de contato (WhatsApp, telefone, e-mail) viram eventos.
+  // Um ouvinte só no documento cobre todos os links do site.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.("a[href]");
+      const event = link && contactEvent(link.getAttribute("href") ?? "");
+      if (event) track(event, { pagina: window.location.pathname });
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   // Quando o visitante reabre o aviso pelo rodapé, o foco vai até ele.
   useEffect(() => {

@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { FloatingWhatsApp } from "react-floating-whatsapp";
 import { companyInfo } from "@/lib/data";
+import { track } from "@/lib/analytics";
 import { useTheme } from "@/lib/theme";
 
 export default function WhatsAppButton() {
@@ -25,6 +26,8 @@ export default function WhatsAppButton() {
       chatMessage="Olá! Como podemos ajudar com sua fundação?"
       placeholder="Digite sua mensagem para nossa equipe..."
       darkMode={theme === "dark"}
+      // O widget abre o WhatsApp sozinho; aqui só contamos o contato (sem o texto).
+      onSubmit={() => track("clique_whatsapp", { pagina: window.location.pathname })}
       allowClickAway={false}
       allowEsc={true}
       notification={true}

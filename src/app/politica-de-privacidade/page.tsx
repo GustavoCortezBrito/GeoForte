@@ -16,7 +16,7 @@ export default function PoliticaDePrivacidadePage() {
     <LegalPage
       eyebrow="Documento legal"
       title="Política de Privacidade"
-      updatedAt="26 de novembro de 2026"
+      updatedAt="1º de dezembro de 2026"
       intro="Esta Política explica quais dados pessoais a Geoforte Fundações e Engenharia Ltda coleta através deste site, para que finalidade, com quem os compartilha e quais direitos você tem sobre eles, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD)."
     >
       <section>
@@ -54,8 +54,9 @@ export default function PoliticaDePrivacidadePage() {
           <li>
             <strong>Medição de audiência (somente se você aceitar):</strong> com o
             Google Analytics, registramos as páginas visitadas e interações como
-            rolagem, cliques em links externos, downloads, vídeos e o uso do
-            formulário, além de informações do navegador e do dispositivo e a
+            rolagem, cliques em links externos e de contato (WhatsApp, telefone e
+            e-mail), downloads, vídeos e o uso e o envio do formulário (sem o que
+            foi digitado), além de informações do navegador e do dispositivo e a
             localização aproximada. A ferramenta usa cookies para distinguir
             visitantes e visitas.
           </li>
