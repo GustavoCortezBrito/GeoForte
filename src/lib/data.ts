@@ -156,6 +156,11 @@ export interface Project {
   /** Foto em pé (3:4): aparece inteira, sem recorte, numa fileira de retratos. */
   portrait?: boolean;
   /**
+   * Página de serviço da técnica vista na foto (slug de lib/servicos). Mesma
+   * associação que as páginas de serviço já mostram nas fotos de obra.
+   */
+  service?: "estaca-helice-continua" | "contencao-cortina-de-estacas" | "estacas-metalicas";
+  /**
    * Foto de terceiros com licença livre. O crédito completo (autor, título,
    * licença e alterações) fica em Termos de Uso › Créditos de imagens, não sob a foto.
    */
@@ -178,6 +183,7 @@ export const projects: Project[] = [
     title: "Mana Kai",
     location: "Salvador, BA",
     type: "Contenção em cortina de estacas justapostas",
+    service: "contencao-cortina-de-estacas",
     image: "/images/obras/mana-kai-cortina.jpg",
     alt: "Cortina de estacas com vigas de concreto ao longo da escavação, sob céu azul",
     focus: "50% 48%",
@@ -186,6 +192,7 @@ export const projects: Project[] = [
     title: "Nouvelle Blues",
     location: "Salvador, BA",
     type: "Contenção em cortina de estacas justapostas",
+    service: "contencao-cortina-de-estacas",
     image: "/images/obras/nouvelle-blues.jpg",
     alt: "Execução da cortina de estacas junto a edificações vizinhas",
     focus: "50% 50%",
@@ -194,6 +201,7 @@ export const projects: Project[] = [
     title: "Imbuí Class",
     location: "Salvador, BA",
     type: "Contenção em cortina de estacas justapostas",
+    service: "contencao-cortina-de-estacas",
     image: "/images/obras/imbui-class.jpg",
     alt: "Cortina de estacas concluída em planta curva",
     focus: "50% 40%",
@@ -201,6 +209,7 @@ export const projects: Project[] = [
   {
     title: "Villaggio Jardins",
     type: "Fundações",
+    service: "estacas-metalicas",
     image: "/images/obras/villaggio-jardins.jpg",
     alt: "Equipamentos com torre e perfis metálicos cravados na frente de trabalho",
     portrait: true,
@@ -208,6 +217,7 @@ export const projects: Project[] = [
   {
     title: "Poços Carmópolis",
     type: "Fundações",
+    service: "estacas-metalicas",
     image: "/images/obras/pocos-carmopolis.jpg",
     alt: "Estaca metálica tubular no bate-estacas, com marcações de comprimento ao longo do fuste",
     portrait: true,
@@ -215,6 +225,7 @@ export const projects: Project[] = [
   {
     title: "Beach Class Jagauribe",
     type: "Fundações",
+    service: "estacas-metalicas",
     image: "/images/obras/beach-class-jagauribe.jpg",
     alt: "Bate-estacas e perfis metálicos na frente de trabalho, com edifícios em construção ao fundo",
     portrait: true,
@@ -222,6 +233,7 @@ export const projects: Project[] = [
   {
     title: "Adorato Cabula",
     type: "Fundações",
+    service: "estaca-helice-continua",
     image: "/images/obras/adorato-cabula.jpg",
     alt: "Perfuratriz com trado helicoidal em operação, junto à contenção em concreto",
     portrait: true,
