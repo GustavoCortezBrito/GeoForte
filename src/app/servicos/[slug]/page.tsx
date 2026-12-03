@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
+import HeroActions from "@/components/ui/HeroActions";
+import SectionTitle from "@/components/ui/SectionTitle";
+import ScopeSplit from "@/components/ui/ScopeSplit";
+import Gallery from "@/components/ui/Gallery";
+import FaqList from "@/components/ui/FaqList";
+import CtaBand from "@/components/ui/CtaBand";
 import { companyInfo } from "@/lib/data";
 import { getPost } from "@/lib/blog";
 import { getServicePage, servicePages } from "@/lib/servicos";
@@ -44,16 +49,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const h2 =
-  "font-display font-bold text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.1] tracking-[-0.025em] text-ink text-balance";
+// Trecho do título em laranja no topo de cada página.
+const accents: Record<string, string> = {
+  "estaca-helice-continua": "hélice contínua",
+  "contencao-cortina-de-estacas": "cortina de estacas",
+  "estacas-metalicas": "metálicas",
+};
 
 function SquareList({ items }: { items: string[] }) {
   return (
-    <ul className="mt-5">
+    <ul className="mt-6 border-t-2 border-ink">
       {items.map((item) => (
         <li
           key={item}
-          className="relative border-t border-rule py-3.5 pl-6 text-[16px] leading-relaxed text-ink-2 before:absolute before:left-0 before:top-[1.55em] before:h-2 before:w-2 before:bg-brand"
+          className="relative border-b border-rule py-3.5 pl-6 text-[16px] leading-relaxed text-ink-2 before:absolute before:left-0 before:top-[1.55em] before:h-2 before:w-2 before:bg-brand"
         >
           {item}
         </li>
@@ -67,9 +76,7 @@ export default async function ServicoPage({ params }: Props) {
   if (!service) notFound();
 
   const posts = service.posts.map(getPost).filter((p) => p !== undefined);
-  const whatsapp = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(
-    `Olá! Gostaria de falar sobre ${service.name.toLowerCase()} para a minha obra.`,
-  )}`;
+  const whatsappText = `Olá! Gostaria de falar sobre ${service.name.toLowerCase()} para a minha obra.`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -99,81 +106,34 @@ export default async function ServicoPage({ params }: Props) {
         }}
       />
       <Navbar />
-      <main className="pt-28 sm:pt-32">
-        {/* Abertura: texto e ação ao lado da foto da técnica */}
-        <section className="max-w-6xl mx-auto px-5 pb-20">
-          <Breadcrumbs
-            items={[
-              { name: "Início", href: "/" },
-              { name: "Serviços", href: "/servicos" },
-              { name: service.name },
-            ]}
-          />
-          <div className="mt-8 grid gap-x-14 gap-y-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-            <div>
-              <div className="rule-driven max-w-64" aria-hidden />
-              <h1 className="mt-7 font-display font-bold text-[clamp(2.1rem,4.8vw,3.5rem)] leading-[1.04] tracking-[-0.032em] text-ink text-balance">
-                {service.title}
-              </h1>
-              <p className="mt-6 text-ink-2 text-[18px] leading-relaxed max-w-[58ch]">
-                {service.intro}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/#contato"
-                  className="group inline-flex items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
-                >
-                  Solicitar diagnóstico técnico
-                  <ArrowRight
-                    size={17}
-                    aria-hidden
-                    className="transition-transform group-hover:translate-x-1"
-                  />
-                </Link>
-                <a
-                  href={whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-4 text-ink text-[15px] font-display font-medium border border-rule-strong hover:border-ink transition-colors"
-                >
-                  <MessageCircle size={17} aria-hidden />
-                  Conversar no WhatsApp
-                </a>
-              </div>
-            </div>
-            <figure>
-              <div className="relative aspect-4/5 overflow-hidden bg-canvas-sunk">
-                <Image
-                  src={service.cover.src}
-                  alt={service.cover.alt}
-                  fill
-                  preload
-                  sizes="(min-width: 1024px) 500px, 100vw"
-                  className="object-cover"
-                  style={{ objectPosition: service.cover.focus }}
-                />
-              </div>
-              {service.cover.caption && (
-                <figcaption className="mt-3 text-[13px] text-ink-3">
-                  {service.cover.caption}
-                </figcaption>
-              )}
-            </figure>
-          </div>
-        </section>
+      <main>
+        <PageHero
+          crumbs={[
+            { name: "Início", href: "/" },
+            { name: "Serviços", href: "/servicos" },
+            { name: service.name },
+          ]}
+          title={service.title}
+          accent={accents[service.slug]}
+          lead={service.intro}
+          images={[service.cover]}
+          caption={service.cover.caption}
+          facts={service.facts}
+          actions={<HeroActions whatsappText={whatsappText} />}
+        />
 
         {/* Execução: a sequência é informação, por isso numerada */}
-        <section className="bg-canvas-sunk py-20 sm:py-24">
+        <section aria-labelledby="execucao" className="bg-canvas-sunk py-20 sm:py-24">
           <div className="max-w-6xl mx-auto px-5">
-            <h2 className={h2}>Como é executada</h2>
-            <ol className="mt-8 border-t-2 border-ink">
+            <SectionTitle id="execucao" title="Como é executada" />
+            <ol className="mt-10 border-t-2 border-ink">
               {service.steps.map((step, i) => (
                 <li
                   key={step.title}
                   className="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-rule py-6 md:grid-cols-[4rem_minmax(0,4fr)_minmax(0,7fr)] md:gap-x-8"
                 >
                   <span className="font-display font-bold text-2xl leading-none tabular-nums text-brand-ink">
-                    {i + 1}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="font-display font-bold text-[19px] leading-snug text-ink">
                     {step.title}
@@ -189,73 +149,62 @@ export default async function ServicoPage({ params }: Props) {
 
         <section className="max-w-6xl mx-auto px-5 py-20 sm:py-24 grid gap-x-14 gap-y-14 md:grid-cols-2">
           <div>
-            <h2 className={h2}>Quando considerar</h2>
+            <SectionTitle title="Quando considerar" />
             <SquareList items={service.when} />
           </div>
           <div>
-            <h2 className={h2}>Pontos de atenção</h2>
+            <SectionTitle title="Pontos de atenção" />
             <SquareList items={service.care} />
           </div>
         </section>
 
-        <section className="on-graphite bg-graphite py-20 sm:py-24">
-          <div className="max-w-6xl mx-auto px-5 grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <h2 className={h2}>O que a Geoforte entrega</h2>
-            <SquareList items={service.delivers} />
+        {/* Quem faz o quê */}
+        <section aria-labelledby="escopo" className="on-graphite bg-graphite py-20 sm:py-24">
+          <div className="max-w-6xl mx-auto px-5">
+            <SectionTitle
+              id="escopo"
+              title="Quem faz o quê"
+              lead="Numa contratação de projeto e execução, o que fica com a Geoforte e o que a obra prepara."
+            />
+            <div className="mt-12">
+              <ScopeSplit
+                geoforte={service.delivers}
+                obra={service.site}
+                geoforteTitle="A Geoforte fornece"
+              />
+            </div>
           </div>
         </section>
 
-        <section className="max-w-6xl mx-auto px-5 py-20 sm:py-24">
-          <h2 className={h2}>Em obra</h2>
-          <div
-            className={`mt-8 grid grid-cols-2 gap-4 sm:gap-6 ${
-              service.photos.length > 2 ? "lg:grid-cols-3" : ""
-            }`}
-          >
-            {service.photos.map((p) => (
-              <figure key={p.src}>
-                <div className="relative aspect-3/4 overflow-hidden bg-canvas-sunk">
-                  <Image
-                    src={p.src}
-                    alt={p.alt}
-                    fill
-                    sizes="(min-width: 1024px) 370px, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-                {p.caption && (
-                  <figcaption className="mt-3 font-display font-bold text-[15px] text-ink">
-                    {p.caption}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
+        <section aria-labelledby="em-obra" className="max-w-6xl mx-auto px-5 py-20 sm:py-24">
+          <SectionTitle
+            id="em-obra"
+            title="Em obra"
+            lead="Fotos reais de obras executadas pela Geoforte. Toque numa foto para ampliar."
+          />
+          <div className="mt-10">
+            <Gallery
+              label={`Fotos de obra: ${service.name}`}
+              aspect="aspect-3/4"
+              columns={service.photos.length > 2 ? "grid-cols-2 lg:grid-cols-3" : "grid-cols-2"}
+              sizes="(min-width: 1024px) 370px, 50vw"
+              photos={service.photos}
+            />
           </div>
         </section>
 
-        <section className="bg-canvas-sunk py-20 sm:py-24">
-          <div className="max-w-6xl mx-auto px-5 grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <h2 className={h2}>Perguntas frequentes</h2>
-            <dl className="border-t-2 border-ink">
-              {service.faq.map((f) => (
-                <div key={f.q} className="border-b border-rule py-6">
-                  <dt className="font-display font-bold text-[18px] leading-snug text-ink">
-                    {f.q}
-                  </dt>
-                  <dd className="mt-2.5 text-[16px] leading-relaxed text-ink-2 max-w-[62ch]">
-                    {f.a}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+        <section aria-labelledby="perguntas" className="bg-canvas-sunk border-t border-rule py-20 sm:py-24">
+          <div className="max-w-6xl mx-auto px-5 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+            <SectionTitle id="perguntas" title="Perguntas frequentes" className="lg:sticky lg:top-28 lg:self-start" />
+            <FaqList items={service.faq} />
           </div>
         </section>
 
         <section className="max-w-6xl mx-auto px-5 py-20 sm:py-24">
           <div className="grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <div>
-              <h2 className={h2}>Leia também</h2>
-              <ul className="mt-6 border-t-2 border-ink">
+              <SectionTitle title="Leia também" />
+              <ul className="mt-8 border-t-2 border-ink">
                 {posts.map((p) => (
                   <li key={p.slug} className="border-b border-rule">
                     <Link
@@ -274,8 +223,8 @@ export default async function ServicoPage({ params }: Props) {
               </ul>
             </div>
             <div>
-              <h2 className={h2}>Outros serviços</h2>
-              <ul className="mt-6 border-t-2 border-ink">
+              <SectionTitle title="Outros serviços" />
+              <ul className="mt-8 border-t-2 border-ink">
                 {servicePages
                   .filter((s) => s.slug !== service.slug)
                   .map((s) => (
@@ -300,6 +249,11 @@ export default async function ServicoPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        <CtaBand
+          title={`Vai usar ${service.name.toLowerCase()} na sua obra?`}
+          whatsappText={whatsappText}
+        />
       </main>
       <Footer />
     </>

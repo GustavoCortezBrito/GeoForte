@@ -3,13 +3,18 @@ import Image from "next/image";
 import { Check, MapPin, Phone, Mail } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import PageHeader from "@/components/ui/PageHeader";
+import PageHero from "@/components/ui/PageHero";
+import HeroActions from "@/components/ui/HeroActions";
+import SectionTitle from "@/components/ui/SectionTitle";
+import FeatureGrid from "@/components/ui/FeatureGrid";
+import SealPanel from "@/components/ui/SealPanel";
 import CtaBand from "@/components/ui/CtaBand";
 import Gallery from "@/components/ui/Gallery";
 import ServiceIndex from "@/components/ui/ServiceIndex";
 import IntegratedSolution from "@/components/sections/IntegratedSolution";
 import Timeline from "@/components/sections/Timeline";
 import { companyInfo, googleMapsUrl, officePhotos, workPhotos } from "@/lib/data";
+import { geoforteAssume, seguranca } from "@/lib/escopo";
 
 const description =
   "Conheça a Geoforte Fundações: fundações profundas e contenções do projeto à execução, com equipe e equipamentos próprios e sede em Salvador.";
@@ -65,25 +70,28 @@ export default function EmpresaPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-28 sm:pt-32">
-        <div className="pb-20 sm:pb-24">
-          <PageHeader
-            crumbs={[{ name: "Início", href: "/" }, { name: "Empresa" }]}
-            title="Sobre a Geoforte"
-            lead="Solução completa em fundações profundas e contenções, do projeto à execução, com sede em Salvador."
-            media={{
+      <main>
+        <PageHero
+          crumbs={[{ name: "Início", href: "/" }, { name: "Empresa" }]}
+          title="Sobre a Geoforte"
+          accent="Geoforte"
+          lead="Fundações profundas e contenções do projeto à execução, com equipe e equipamentos próprios. A mesma engenharia que define a solução acompanha a obra até a entrega."
+          images={[
+            {
               src: "/images/obras/perfuratriz-geoforte.jpg",
               alt: "Perfuratriz com a marca Geoforte e trado helicoidal, com a equipe de capacete em volta",
               focus: "50% 66%",
-            }}
-            facts={[
-              { term: "Sede", value: `${a.city}, ${a.state}` },
-              { term: "Escritório", value: "Hangar Business Park" },
-              { term: "Atuação", value: "Fundações profundas e contenções" },
-              { term: "Escopo", value: "Projeto e execução, com equipe e equipamentos próprios" },
-            ]}
-          />
-        </div>
+            },
+          ]}
+          caption="Perfuratriz da Geoforte em obra."
+          facts={[
+            { term: "Sede", value: `${a.city}, ${a.state}` },
+            { term: "Escopo", value: "Projeto e execução" },
+            { term: "Equipe e equipamentos", value: "Próprios" },
+            { term: "Capacitação", value: "Selo GeoSelos" },
+          ]}
+          actions={<HeroActions />}
+        />
 
         {/* Quem somos: texto à esquerda, missão e princípios à direita */}
         <section
@@ -142,7 +150,36 @@ export default function EmpresaPage() {
           </div>
         </section>
 
+        <section aria-labelledby="selo-titulo" id="selo" className="scroll-mt-20 py-20 sm:py-24">
+          <div className="max-w-6xl mx-auto px-5">
+            <SectionTitle
+              id="selo-titulo"
+              title="Capacitação técnica reconhecida"
+              lead="O selo GeoSelos reconhece a capacitação técnica da Geoforte em sete modalidades de fundações especiais e contenções."
+            />
+            <div className="mt-12">
+              <SealPanel />
+            </div>
+          </div>
+        </section>
+
         <IntegratedSolution />
+
+        <section aria-labelledby="seguranca" className="bg-canvas-sunk py-20 sm:py-24">
+          <div className="max-w-6xl mx-auto px-5">
+            <SectionTitle
+              id="seguranca"
+              title="Segurança e responsabilidade técnica"
+              lead="O que acompanha cada obra, segundo o escopo das propostas da Geoforte."
+            />
+            <div className="mt-12">
+              <FeatureGrid
+                items={[...seguranca, geoforteAssume[4], geoforteAssume[5]]}
+                columns="sm:grid-cols-2 lg:grid-cols-3"
+              />
+            </div>
+          </div>
+        </section>
 
         {/* Em campo */}
         <section aria-labelledby="em-campo" className="py-20 sm:py-24">

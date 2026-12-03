@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import PageHeader from "@/components/ui/PageHeader";
+import PageHero from "@/components/ui/PageHero";
+import HeroActions from "@/components/ui/HeroActions";
 import CtaBand from "@/components/ui/CtaBand";
 import Gallery from "@/components/ui/Gallery";
 import ServiceIndex from "@/components/ui/ServiceIndex";
@@ -42,10 +43,11 @@ const anchor = (type: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")}`;
 
-// Uma linha sobre cada grupo, tirada das páginas de serviço (nada novo).
+// Uma linha sobre cada grupo. Contenções: texto do Anexo B (obras executadas) da
+// proposta GEO 2701A/25; o resto, das páginas de serviço.
 const typeNotes: Record<string, string> = {
   "Contenção em cortina de estacas justapostas":
-    "Paredes de estacas executadas lado a lado antes da escavação, para conter o terreno em subsolos e divisas.",
+    "Cortinas de estacas justapostas, com vigas de coroamento, em terrenos litorâneos e junto a edificações existentes: estacas executadas lado a lado antes da escavação, para conter o terreno dos subsolos.",
   Fundações: "Fundações profundas em estacas metálicas cravadas e em hélice contínua monitorada.",
   Comercial: "Empreendimento comercial na lista de obras de referência da empresa.",
 };
@@ -70,45 +72,56 @@ export default function ProjetosPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-28 sm:pt-32">
-        <div className="pb-20 sm:pb-24">
-          <PageHeader
-            crumbs={[{ name: "Início", href: "/" }, { name: "Projetos" }]}
-            title="Projetos de referência"
-            lead="Alguns dos mais de 1.500 projetos executados em obras comerciais, industriais e residenciais em todo o Brasil. Fotos reais das obras, apenas recortadas: toque em uma para ampliar."
-            media={{
-              src: "/images/obras/escavacao-urbana.jpg",
-              alt: "Perfuratriz em escavação cercada por edifícios vizinhos",
-              focus: "50% 50%",
-            }}
-            facts={[
-              ...groups.map(([type, items]) => ({
-                term: type === "Contenção em cortina de estacas justapostas" ? "Contenções" : type,
-                value: (
-                  <a
-                    href={`#${anchor(type)}`}
-                    className="inline-flex items-center gap-1.5 hover:text-brand-ink transition-colors"
-                  >
-                    {items.length} {items.length === 1 ? "obra" : "obras"}
-                    <ArrowDown size={14} aria-hidden className="text-brand-ink" />
-                  </a>
-                ),
-              })),
-              {
-                term: "Registros de obra",
-                value: (
-                  <a
-                    href="#registros"
-                    className="inline-flex items-center gap-1.5 hover:text-brand-ink transition-colors"
-                  >
-                    {workPhotos.length} fotos
-                    <ArrowDown size={14} aria-hidden className="text-brand-ink" />
-                  </a>
-                ),
-              },
-            ]}
-          />
-        </div>
+      <main>
+        <PageHero
+          crumbs={[{ name: "Início", href: "/" }, { name: "Projetos" }]}
+          title="Projetos de referência"
+          accent="referência"
+          lead="Alguns dos mais de 1.500 projetos executados em obras comerciais, industriais e residenciais em todo o Brasil. Fotos reais das obras, apenas recortadas."
+          images={[
+            {
+              src: "/images/obras/mana-kai-cortina.jpg",
+              alt: "Cortina de estacas com vigas de concreto ao longo da escavação, sob céu azul",
+              focus: "40% 48%",
+            },
+            {
+              src: "/images/obras/beach-class-jagauribe.jpg",
+              alt: "Bate-estacas e perfis metálicos na frente de trabalho, com edifícios em construção ao fundo",
+              focus: "50% 40%",
+            },
+            {
+              src: "/images/obras/adorato-cabula.jpg",
+              alt: "Perfuratriz com trado helicoidal em operação, junto à contenção em concreto",
+              focus: "60% 50%",
+            },
+          ]}
+          facts={[
+            ...groups.map(([type, items]) => ({
+              term: type === "Contenção em cortina de estacas justapostas" ? "Contenções" : type,
+              value: (
+                <a
+                  href={`#${anchor(type)}`}
+                  className="inline-flex items-center gap-1.5 hover:text-brand transition-colors"
+                >
+                  {items.length} {items.length === 1 ? "obra" : "obras"}
+                  <ArrowDown size={14} aria-hidden className="text-brand" />
+                </a>
+              ),
+            })),
+            {
+              term: "Registros de obra",
+              value: (
+                <a href="#registros" className="inline-flex items-center gap-1.5 hover:text-brand transition-colors">
+                  {workPhotos.length} fotos
+                  <ArrowDown size={14} aria-hidden className="text-brand" />
+                </a>
+              ),
+            },
+          ]}
+          actions={
+            <HeroActions whatsappText="Olá! Vi os projetos da Geoforte e gostaria de falar sobre a minha obra." />
+          }
+        />
 
         {groups.map(([type, items], gi) => {
           const techniques = [...new Set(items.map((p) => p.service).filter(Boolean))] as string[];

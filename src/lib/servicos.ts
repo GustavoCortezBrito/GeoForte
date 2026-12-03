@@ -1,7 +1,8 @@
 /**
  * Páginas de serviço (/servicos/<slug>): uma por serviço, para quem busca a
  * técnica pelo nome. O texto técnico vem dos artigos do blog e das propostas da
- * empresa; nada de número, prazo ou obra sem registro. Conteúdo de engenharia:
+ * empresa (GEO 2701A/25, contenção, e GEO 2993A/26, fundações: cláusulas 2 e 3 e
+ * regras de engenharia); nada de número, prazo ou obra sem registro. Conteúdo de engenharia:
  * pedir revisão da equipe ao alterar.
  */
 export interface ServicePhoto {
@@ -21,11 +22,16 @@ export interface ServicePage {
   seoTitle: string;
   description: string;
   intro: string;
+  /** Ficha curta do topo da página (termo e valor), tirada do próprio conteúdo. */
+  facts: { term: string; value: string }[];
   cover: ServicePhoto & { focus?: string };
   steps: { title: string; text: string }[];
   when: string[];
   care: string[];
+  /** O que a Geoforte fornece (escopo das propostas de projeto e execução). */
   delivers: string[];
+  /** O que, em geral, fica a cargo da obra (cláusula 3 das propostas). */
+  site: string[];
   photos: ServicePhoto[];
   faq: { q: string; a: string }[];
   /** Slugs de artigos do blog relacionados. */
@@ -42,6 +48,12 @@ export const servicePages: ServicePage[] = [
       "Estaca hélice contínua monitorada em Salvador e em todo o Brasil: como é executada, quando usar, cuidados e como pedir um diagnóstico à Geoforte.",
     intro:
       "A Geoforte executa estacas hélice contínua com monitoramento eletrônico em tempo real, uma técnica de alta produtividade, indicada para obras urbanas pelo controle de vibração e ruído. Com sede em Salvador, a empresa atua em fundações desde 1995.",
+    facts: [
+      { term: "Execução", value: "Trado contínuo e concreto bombeado" },
+      { term: "Registro", value: "Monitoramento eletrônico de cada estaca" },
+      { term: "Vibração", value: "Baixa, sem cravação por impacto" },
+      { term: "Lençol freático", value: "Funciona com nível d'água alto" },
+    ],
     cover: {
       src: "/images/obras/trado-helicoidal.jpg",
       alt: "Trado helicoidal contínuo de uma perfuratriz em operação",
@@ -78,10 +90,21 @@ export const servicePages: ServicePage[] = [
       "A perfuração gera material escavado, que precisa de local de descarte previsto.",
     ],
     delivers: [
-      "Análise do projeto e do subsolo antes da execução.",
-      "Perfuratrizes com monitoramento eletrônico computadorizado.",
-      "Logística de execução, pessoal técnico, equipamentos e insumos, conforme o escopo contratado.",
-      "Relatórios diários de produtividade.",
+      "Projeto executivo das fundações, a partir do projeto estrutural e da sondagem.",
+      "ART no CREA referente ao projeto e à execução das estacas.",
+      "Perfuratrizes com monitoramento eletrônico computadorizado, mobilizadas, operadas e mantidas pela Geoforte.",
+      "Armaduras montadas (aço CA-50), içadas e instaladas logo após a concretagem.",
+      "Concreto usinado bombeado por tubulação até a base da torre do equipamento, como exige o monitoramento.",
+      "Controle tecnológico do concreto.",
+      "Informe técnico dos serviços executados e das ocorrências de obra.",
+    ],
+    site: [
+      "Área plana e desimpedida, com acesso livre para as perfuratrizes.",
+      "Sondagens que caracterizem o solo no local.",
+      "Água e energia elétrica trifásica perto da frente de trabalho.",
+      "Locação das estacas com referências de nível.",
+      "Remoção do material escavado (lameiro) das pistas e bota-fora.",
+      "Blocos de coroamento, arrasamento das estacas e vigas de fundação.",
     ],
     photos: [
       {
@@ -112,6 +135,14 @@ export const servicePages: ServicePage[] = [
         a: "Profundidade, velocidade de retirada do trado, pressão e volume de concreto injetado e esforços de perfuração, como rotação e torque.",
       },
       {
+        q: "Por que não se usa caminhão com bomba-lança na concretagem?",
+        a: "Por exigência do sistema de monitoramento computadorizado: o concreto chega por tubulação ou mangotes até a base da torre do equipamento, e não por bomba-lança articulada.",
+      },
+      {
+        q: "Como é medido o concreto de cada estaca?",
+        a: "Pelo volume registrado nos relatórios de injeção computadorizados da perfuratriz. Vazios no solo podem aumentar esse consumo.",
+      },
+      {
         q: "O que preciso enviar para receber uma proposta?",
         a: "A sondagem do terreno, o projeto estrutural com as cargas e informações sobre o acesso e as construções vizinhas.",
       },
@@ -131,6 +162,12 @@ export const servicePages: ServicePage[] = [
       "Projeto executivo e execução de contenção em cortina de estacas justapostas em Salvador: etapas, quando usar, obras executadas e diagnóstico.",
     intro:
       "A cortina de estacas justapostas é uma parede de estacas executadas lado a lado antes da escavação, para conter o terreno em subsolos e divisas. A Geoforte desenvolve o projeto executivo geotécnico e executa a contenção, com obras realizadas em Salvador.",
+    facts: [
+      { term: "Quando", value: "Antes de escavar o subsolo" },
+      { term: "Estacas", value: "Lado a lado, em geral hélice contínua" },
+      { term: "Topo", value: "Unido por viga de coroamento" },
+      { term: "Projeto", value: "Executivo geotécnico pela Geoforte" },
+    ],
     cover: {
       src: "/images/obras/mana-kai-cortina.jpg",
       alt: "Cortina de estacas com vigas de concreto ao longo da escavação, sob céu azul",
@@ -172,10 +209,21 @@ export const servicePages: ServicePage[] = [
       "As construções vizinhas devem ser vistoriadas e, quando preciso, monitoradas.",
     ],
     delivers: [
-      "Projeto executivo geotécnico da cortina.",
-      "Mão de obra especializada e equipamento para perfuração e concretagem das estacas.",
-      "Instalação das armaduras.",
-      "Vigas de coroamento e arrasamento das estacas, conforme o escopo de cada proposta.",
+      "Projeto executivo geotécnico das cortinas de contenção.",
+      "ART no CREA.",
+      "Perfuratrizes de hélice contínua com monitoramento eletrônico computadorizado.",
+      "Mão de obra especializada para perfuração e concretagem das estacas.",
+      "Armaduras montadas (aço CA-50), içadas e instaladas após a concretagem.",
+      "Concreto usinado e bombeamento, com controle tecnológico.",
+      "Informe técnico dos serviços executados e das ocorrências de obra.",
+    ],
+    site: [
+      "Área plana e desimpedida ao longo da cortina.",
+      "Sondagens e o mapeamento das redes enterradas (cadastro atualizado).",
+      "Água e energia elétrica trifásica perto da frente de trabalho.",
+      "Locação das cortinas com referências de nível.",
+      "Bota-fora do solo escavado.",
+      "Vigas de coroamento no topo das cortinas e arrasamento das estacas.",
     ],
     photos: [
       {
@@ -207,6 +255,14 @@ export const servicePages: ServicePage[] = [
         a: "Não. Depende da altura escavada, do solo e das cargas vizinhas. Quem define é o projeto geotécnico.",
       },
       {
+        q: "Dá para executar junto a prédios vizinhos e perto do mar?",
+        a: "Sim. As cortinas que a Geoforte executou em Salvador incluem obras em terrenos litorâneos e junto a edificações existentes. A vistoria e, quando preciso, o monitoramento dos vizinhos fazem parte do planejamento.",
+      },
+      {
+        q: "Quem faz o projeto da cortina?",
+        a: "A Geoforte desenvolve o projeto executivo geotécnico das cortinas e executa a contenção, a partir da sondagem, das cotas de escavação e do levantamento da vizinhança.",
+      },
+      {
         q: "O que preciso enviar para receber uma proposta?",
         a: "Sondagem, levantamento topográfico, projeto com as cotas de escavação e informações sobre as edificações vizinhas.",
       },
@@ -226,6 +282,12 @@ export const servicePages: ServicePage[] = [
       "Estacas metálicas cravadas em Salvador, em perfis e tubos de aço: como são executadas, quando usar, cuidados com corrosão e vibração e como pedir um diagnóstico.",
     intro:
       "Perfis e tubos de aço cravados até a profundidade em que o solo oferece resistência. É uma solução versátil para locais de acesso difícil e para quando o comprimento precisa ser ajustado em campo. A Geoforte atende a partir de Salvador.",
+    facts: [
+      { term: "Material", value: "Perfis e tubos de aço" },
+      { term: "Execução", value: "Cravação por martelo" },
+      { term: "Controle", value: "Nega e repique em cada estaca" },
+      { term: "Comprimento", value: "Ajustado em campo, com emendas" },
+    ],
     cover: {
       src: "/images/obras/pocos-carmopolis.jpg",
       alt: "Estaca metálica tubular no bate-estacas, com marcações de comprimento ao longo do fuste",
@@ -267,10 +329,21 @@ export const servicePages: ServicePage[] = [
       "O custo do aço entra na comparação junto com prazo e logística.",
     ],
     delivers: [
-      "Análise do projeto e do subsolo antes da execução.",
-      "Equipamento de cravação e equipe técnica.",
-      "Logística de execução e insumos, conforme o escopo contratado.",
-      "Relatórios diários de produtividade.",
+      "Projeto executivo das fundações, a partir do projeto estrutural e da sondagem.",
+      "ART no CREA referente ao projeto e à execução das estacas.",
+      "Equipamento de cravação (bate-estacas) e equipe técnica.",
+      "Fornecimento e descarga do material das estacas metálicas na obra.",
+      "Máquina de solda e conjunto de oxicorte em campo.",
+      "Talas de aço para as emendas e execução das emendas.",
+      "Informe técnico dos serviços executados e das ocorrências de obra.",
+    ],
+    site: [
+      "Área plana e desimpedida, com acesso livre para o equipamento.",
+      "Sondagens que caracterizem o solo no local.",
+      "Água e energia elétrica trifásica perto da frente de trabalho.",
+      "Locação das estacas com referências de nível.",
+      "Empresa de instrumentação para o ensaio dinâmico (PDA), quando previsto.",
+      "Blocos de coroamento, arrasamento das estacas e vigas de fundação.",
     ],
     photos: [
       {
@@ -300,6 +373,10 @@ export const servicePages: ServicePage[] = [
       {
         q: "Há vibração na execução?",
         a: "Sim, como em toda cravação por impacto. Perto de construções sensíveis, isso precisa ser avaliado.",
+      },
+      {
+        q: "Como são feitas as emendas?",
+        a: "Com talas de aço soldadas em campo. A equipe da Geoforte leva a máquina de solda e o conjunto de oxicorte para cortar e emendar os segmentos.",
       },
     ],
     posts: [

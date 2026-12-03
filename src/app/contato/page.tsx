@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Phone, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import PageHeader from "@/components/ui/PageHeader";
+import PageHero from "@/components/ui/PageHero";
+import HeroActions from "@/components/ui/HeroActions";
+import SectionTitle from "@/components/ui/SectionTitle";
 import ProcessSteps from "@/components/ui/ProcessSteps";
 import ChecklistGroups from "@/components/ui/ChecklistGroups";
 import FaqList from "@/components/ui/FaqList";
@@ -36,10 +38,6 @@ export const metadata: Metadata = {
 
 const h2 =
   "font-display font-bold text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.1] tracking-[-0.025em] text-ink text-balance";
-
-const whatsapp = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(
-  "Olá! Gostaria de solicitar um diagnóstico técnico com a Geoforte.",
-)}`;
 
 // O que enviar: o mesmo roteiro do artigo "Checklist: o que ter em mãos antes de
 // contratar a fundação" (content/blog/checklist-antes-de-contratar-fundacoes.md).
@@ -82,7 +80,15 @@ const checklist = [
         label: "Acesso",
         text: "ruas, rampas e entradas para equipamentos pesados e caminhões de concreto.",
       },
-      { label: "Área de trabalho", text: "espaço para a perfuratriz, o aço e a circulação." },
+      {
+        label: "Área de trabalho",
+        text: "terreno plano e desimpedido, com espaço para a perfuratriz, o aço e a circulação.",
+      },
+      {
+        label: "Água e energia",
+        text: "água e energia elétrica trifásica perto dos pontos de trabalho.",
+      },
+      { label: "Bota-fora", text: "para onde vai o solo retirado nas escavações." },
       {
         label: "Vizinhança",
         text: "a situação das construções ao lado e as restrições de horário, ruído e vibração.",
@@ -158,6 +164,26 @@ const faq = [
     ),
   },
   {
+    q: "A Geoforte emite ART?",
+    a: (
+      <>
+        Sim. Nas contratações de projeto e execução, a Anotação de Responsabilidade Técnica no CREA,
+        referente ao projeto e à execução, faz parte do escopo da Geoforte.
+      </>
+    ),
+  },
+  {
+    q: "O que fica a cargo da obra?",
+    a: (
+      <>
+        Em geral: área plana e desimpedida, sondagens, água e energia, locação das estacas, bota-fora
+        e os blocos de coroamento. Veja a lista completa em{" "}
+        <Link href="/servicos#escopo">o que fica a cargo da obra</Link>; o escopo de cada obra é
+        definido na proposta.
+      </>
+    ),
+  },
+  {
     q: "O que acontece com os dados que eu envio?",
     a: (
       <>
@@ -169,83 +195,82 @@ const faq = [
   },
 ];
 
-const channel =
-  "group flex items-center gap-4 border-b border-rule py-4 transition-colors hover:bg-card sm:px-3 sm:-mx-3";
-
 export default function ContatoPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-28 sm:pt-32">
-        <div className="pb-20 sm:pb-24">
-          <PageHeader
-            crumbs={[{ name: "Início", href: "/" }, { name: "Contato" }]}
-            title="Fale com a engenharia"
-            lead="Conte o que você vai construir. A engenharia da Geoforte analisa o projeto e o subsolo e indica a solução de fundação mais adequada."
+      <main>
+        <PageHero
+          crumbs={[{ name: "Início", href: "/" }, { name: "Contato" }]}
+          title="Fale com a engenharia"
+          accent="engenharia"
+          lead="Conte o que você vai construir. A engenharia da Geoforte analisa o projeto e o subsolo e indica a solução de fundação mais adequada."
+          images={[
+            {
+              src: "/images/obras/hangar-jardim.jpg",
+              alt: "Prédios envidraçados e jardim do Hangar Business Park",
+              focus: "50% 45%",
+            },
+          ]}
+          caption="Hangar Business Park, o complexo onde fica o escritório."
+          facts={[
+            {
+              term: "Telefone",
+              value: (
+                <a
+                  href={`tel:+55${companyInfo.phone.replace(/\D/g, "")}`}
+                  className="tabular-nums hover:text-brand transition-colors"
+                >
+                  {companyInfo.phone}
+                </a>
+              ),
+            },
+            {
+              term: "E-mail",
+              value: (
+                <a href={`mailto:${companyInfo.email}`} className="break-all hover:text-brand transition-colors">
+                  {companyInfo.email}
+                </a>
+              ),
+            },
+            { term: "Escritório", value: `Hangar Business Park, ${companyInfo.address.city}` },
+            { term: "Quem responde", value: "A engenharia da Geoforte" },
+          ]}
+          actions={
+            <HeroActions
+              primaryHref="#contato"
+              primaryLabel="Enviar os dados da obra"
+              whatsappText="Olá! Gostaria de solicitar um diagnóstico técnico com a Geoforte."
+            />
+          }
+        />
+
+        {/* Etapas do diagnóstico */}
+        <section aria-labelledby="como-funciona" className="max-w-6xl mx-auto px-5 py-20 sm:py-24">
+          <SectionTitle
+            id="como-funciona"
+            title="Como funciona o diagnóstico"
+            lead="Três passos entre o primeiro contato e a indicação da solução."
           />
-
-          {/* Canais diretos + etapas do diagnóstico */}
-          <div className="max-w-6xl mx-auto px-5 mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-            <div>
-              <h2 className="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3">
-                Canais diretos
-              </h2>
-              <ul className="mt-3 border-t-2 border-ink">
-                <li>
-                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={channel}>
-                    <MessageCircle size={19} strokeWidth={1.75} aria-hidden className="text-brand-ink" />
-                    <span className="flex-1 font-display font-bold text-[15.5px] text-ink group-hover:text-brand-ink transition-colors">
-                      WhatsApp
-                    </span>
-                    <ArrowRight size={16} aria-hidden className="text-ink-3 transition-transform group-hover:translate-x-1" />
-                  </a>
-                </li>
-                <li>
-                  <a href={`tel:+55${companyInfo.phone.replace(/\D/g, "")}`} className={channel}>
-                    <Phone size={19} strokeWidth={1.75} aria-hidden className="text-brand-ink" />
-                    <span className="flex-1 font-display font-bold text-[15.5px] text-ink tabular-nums group-hover:text-brand-ink transition-colors">
-                      {companyInfo.phone}
-                    </span>
-                    <ArrowRight size={16} aria-hidden className="text-ink-3 transition-transform group-hover:translate-x-1" />
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${companyInfo.email}`} className={channel}>
-                    <Mail size={19} strokeWidth={1.75} aria-hidden className="text-brand-ink" />
-                    <span className="flex-1 font-display font-bold text-[15.5px] text-ink break-all group-hover:text-brand-ink transition-colors">
-                      {companyInfo.email}
-                    </span>
-                    <ArrowRight size={16} aria-hidden className="text-ink-3 transition-transform group-hover:translate-x-1" />
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3">
-                Como funciona o diagnóstico
-              </h2>
-              <div className="mt-3">
-                <ProcessSteps
-                  steps={[
-                    {
-                      title: "Você envia os dados",
-                      text: "Pelo formulário abaixo ou pelo WhatsApp: a obra, a sondagem e o que mais já tiver.",
-                    },
-                    {
-                      title: "A engenharia analisa",
-                      text: "Projeto, cargas e subsolo, para definir a técnica e a abordagem de execução.",
-                    },
-                    {
-                      title: "Você recebe a indicação",
-                      text: "A solução recomendada e, se fizer sentido, a proposta comercial, formalizada à parte.",
-                    },
-                  ]}
-                />
-              </div>
-            </div>
+          <div className="mt-12">
+            <ProcessSteps
+              steps={[
+                {
+                  title: "Você envia os dados",
+                  text: "Pelo formulário abaixo ou pelo WhatsApp: a obra, a sondagem e o que mais já tiver.",
+                },
+                {
+                  title: "A engenharia analisa",
+                  text: "Projeto, cargas e subsolo, para definir a técnica e a abordagem de execução.",
+                },
+                {
+                  title: "Você recebe a indicação",
+                  text: "A solução recomendada e, se fizer sentido, a proposta comercial, formalizada à parte.",
+                },
+              ]}
+            />
           </div>
-        </div>
+        </section>
 
         <Contact />
 

@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import PageHero from "@/components/ui/PageHero";
+import HeroActions from "@/components/ui/HeroActions";
+import SectionTitle from "@/components/ui/SectionTitle";
+import FeatureGrid from "@/components/ui/FeatureGrid";
+import SealPanel from "@/components/ui/SealPanel";
+import CtaBand from "@/components/ui/CtaBand";
 import { companyInfo, services } from "@/lib/data";
+import { geoforteAssume, obraAssume } from "@/lib/escopo";
 import { servicePages } from "@/lib/servicos";
 import { SITE_URL } from "@/lib/site";
 
@@ -33,19 +39,12 @@ export const metadata: Metadata = {
   },
 };
 
-const h2 =
-  "font-display font-bold text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.1] tracking-[-0.025em] text-ink text-balance";
-
 /**
- * Índice dos serviços: as páginas próprias primeiro (com foto) e, abaixo, a
- * lista completa da home, com o link para a página ou para o artigo que
- * explica cada técnica. Só textos já publicados: nada técnico novo aqui.
+ * Índice dos serviços: as páginas próprias (com foto), o que vem incluído numa
+ * contratação de projeto e execução (escopo das propostas da empresa), quem faz
+ * o quê, o selo de capacitação e a lista completa das soluções.
  */
 export default function ServicosPage() {
-  const whatsapp = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(
-    "Olá! Gostaria de falar sobre a fundação da minha obra.",
-  )}`;
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -67,27 +66,30 @@ export default function ServicosPage() {
         }}
       />
       <Navbar />
-      <main className="pt-28 sm:pt-32">
-        <section className="max-w-6xl mx-auto px-5 pb-16 sm:pb-20">
-          <Breadcrumbs
-            items={[
-              { name: "Início", href: "/" },
-              { name: "Serviços" },
-            ]}
-          />
-          <div className="mt-8 max-w-[52rem]">
-            <div className="rule-driven max-w-64" aria-hidden />
-            <h1 className="mt-7 font-display font-bold text-[clamp(2.1rem,4.8vw,3.5rem)] leading-[1.04] tracking-[-0.032em] text-ink text-balance">
-              Fundações profundas e contenções em Salvador
-            </h1>
-            <p className="mt-6 text-ink-2 text-[18px] leading-relaxed max-w-[60ch]">
-              Do projeto à execução. Escolha a técnica para ver como a Geoforte executa ou, se
-              ainda não sabe qual é a ideal para o seu solo, peça um diagnóstico à engenharia.
-            </p>
-          </div>
+      <main>
+        <PageHero
+          crumbs={[{ name: "Início", href: "/" }, { name: "Serviços" }]}
+          title="Fundações profundas e contenções em Salvador"
+          accent="contenções"
+          lead="Do projeto à execução, numa contratação só: a Geoforte desenvolve o projeto executivo e executa a fundação ou a contenção com equipe e equipamentos próprios."
+          images={servicePages.map((s) => ({ src: s.cover.src, alt: s.cover.alt, focus: s.cover.focus }))}
+          facts={[
+            { term: "Soluções", value: `${services.length} em fundações profundas` },
+            { term: "Escopo", value: "Projeto executivo e execução" },
+            { term: "Responsabilidade", value: "ART no CREA" },
+            { term: "Capacitação", value: "Selo GeoSelos" },
+          ]}
+          actions={<HeroActions />}
+        />
 
-          {/* Páginas próprias de serviço, com a foto da técnica */}
-          <ul className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-3">
+        {/* Páginas próprias de serviço, com a foto da técnica */}
+        <section aria-labelledby="principais" className="max-w-6xl mx-auto px-5 py-20 sm:py-24">
+          <SectionTitle
+            id="principais"
+            title="Como executamos cada técnica"
+            lead="Etapas, quando usar, cuidados, quem faz o quê e fotos de obra, técnica por técnica."
+          />
+          <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3">
             {servicePages.map((s) => (
               <li key={s.slug} className="group relative flex flex-col">
                 <div className="relative aspect-4/3 overflow-hidden bg-canvas-sunk">
@@ -104,17 +106,24 @@ export default function ServicosPage() {
                     className="absolute inset-x-0 bottom-0 h-[3px] bg-brand origin-left scale-x-0 group-hover:scale-x-100 group-focus-within:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   />
                 </div>
-                <h2 className="mt-5 font-display font-bold text-[1.35rem] leading-snug tracking-[-0.015em] text-ink text-balance">
+                <h3 className="mt-5 font-display font-bold text-[1.35rem] leading-snug tracking-[-0.015em] text-ink text-balance">
                   <Link
                     href={`/servicos/${s.slug}`}
                     className="after:absolute after:inset-0 transition-colors group-hover:text-brand-ink"
                   >
                     {s.name}
                   </Link>
-                </h2>
-                <p className="mt-2.5 text-ink-2 text-[15px] leading-relaxed">{s.intro.split(". ")[0]}.</p>
-                <div className="mt-auto pt-5">
-                  <p className="flex items-center justify-between border-t border-rule pt-3.5 font-display font-semibold text-[13.5px] text-ink">
+                </h3>
+                <dl className="mt-3">
+                  {s.facts.slice(0, 2).map((f) => (
+                    <div key={f.term} className="flex gap-2 border-t border-rule py-2 text-[14px] leading-snug">
+                      <dt className="shrink-0 font-display font-bold text-ink">{f.term}:</dt>
+                      <dd className="text-ink-2">{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-auto pt-4">
+                  <p className="flex items-center justify-between border-t-2 border-ink pt-3.5 font-display font-semibold text-[13.5px] text-ink">
                     Como executamos
                     <ArrowRight
                       size={16}
@@ -128,16 +137,69 @@ export default function ServicosPage() {
           </ul>
         </section>
 
+        {/* O que vem incluído */}
+        <section aria-labelledby="incluido" className="bg-canvas-sunk border-t border-rule py-20 sm:py-24">
+          <div className="max-w-6xl mx-auto px-5">
+            <SectionTitle
+              id="incluido"
+              title="O que vem incluído"
+              lead="Numa contratação de projeto e execução, a Geoforte assume a engenharia e a frente de trabalho, com responsabilidade técnica registrada."
+            />
+            <div className="mt-12">
+              <FeatureGrid items={geoforteAssume} />
+            </div>
+          </div>
+        </section>
+
+        {/* O que a obra prepara: o outro lado da divisão de responsabilidades */}
+        <section aria-labelledby="escopo" className="on-graphite bg-graphite py-20 sm:py-24">
+          <div className="max-w-6xl mx-auto px-5 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+            <SectionTitle
+              id="escopo"
+              title="O que fica a cargo da obra"
+              lead="O outro lado da divisão de responsabilidades nas propostas da Geoforte. Ter isso claro desde o orçamento evita aditivos e paradas."
+            />
+            <div>
+              <ul className="grid gap-x-10 border-t-2 border-ink sm:grid-cols-2">
+                {obraAssume.map((it) => (
+                  <li
+                    key={it.title}
+                    className="relative border-b border-rule py-4 pl-6 text-[15.5px] leading-relaxed text-ink-2"
+                  >
+                    <span aria-hidden className="absolute left-0 top-[1.45em] h-2 w-2 border border-ink-3" />
+                    <strong className="font-semibold text-ink">{it.title}: </strong>
+                    {it.text}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-[13px] leading-relaxed text-ink-3">
+                Em geral, nas propostas de projeto e execução. O escopo de cada obra é definido na
+                proposta.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Selo de capacitação */}
+        <section aria-labelledby="selo" className="max-w-6xl mx-auto px-5 py-20 sm:py-24">
+          <SectionTitle
+            id="selo"
+            title="Capacitação técnica reconhecida"
+            lead="O selo GeoSelos reconhece a capacitação técnica da Geoforte em sete modalidades de fundações e contenções."
+          />
+          <div className="mt-12">
+            <SealPanel />
+          </div>
+        </section>
+
         {/* Todas as soluções: a mesma lista da home, com o link de cada uma */}
         <section className="bg-canvas-sunk border-t border-rule py-20 sm:py-24">
           <div className="max-w-6xl mx-auto px-5 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <div className="rule-driven max-w-64" aria-hidden />
-              <h2 className={`mt-7 ${h2}`}>Todas as soluções</h2>
-              <p className="mt-4 text-ink-2 text-[17px] leading-relaxed">
-                As técnicas sem página própria têm um artigo no blog que explica como funcionam.
-              </p>
-            </div>
+            <SectionTitle
+              title="Todas as soluções"
+              lead="As técnicas sem página própria têm um artigo no blog que explica como funcionam."
+              className="lg:sticky lg:top-28 lg:self-start"
+            />
 
             <ul className="border-t-2 border-ink">
               {services.map((s) => {
@@ -175,41 +237,10 @@ export default function ServicosPage() {
           </div>
         </section>
 
-        {/* Pedido de diagnóstico */}
-        <section className="on-graphite bg-graphite py-20 sm:py-24">
-          <div className="max-w-6xl mx-auto px-5">
-            <div className="rule-driven max-w-64" aria-hidden />
-            <h2 className={`mt-7 ${h2} max-w-[22ch]`}>
-              Não sabe qual técnica é a ideal para o seu solo?
-            </h2>
-            <p className="mt-5 text-ink-2 text-lg leading-relaxed max-w-[52ch]">
-              A escolha certa da fundação começa na análise do projeto e do subsolo. Envie os
-              dados da obra e a engenharia da Geoforte indica a solução.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link
-                href="/#contato"
-                className="group inline-flex items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
-              >
-                Solicitar diagnóstico técnico
-                <ArrowRight
-                  size={17}
-                  aria-hidden
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-7 py-4 text-ink text-[15px] font-display font-medium border border-white/25 hover:border-white/60 hover:bg-white/5 transition-colors"
-              >
-                <MessageCircle size={17} aria-hidden />
-                Conversar no WhatsApp
-              </a>
-            </div>
-          </div>
-        </section>
+        <CtaBand
+          title="Não sabe qual técnica é a ideal para o seu solo?"
+          lead="A escolha certa da fundação começa na análise do projeto e do subsolo. Envie os dados da obra e a engenharia da Geoforte indica a solução."
+        />
       </main>
       <Footer />
     </>

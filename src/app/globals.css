@@ -216,11 +216,27 @@ a {
   animation: geoforte-drive 0.75s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
 }
 
+/* Fio de abertura que nasce da esquerda, uma vez (topo das páginas internas). */
+@keyframes geoforte-rule-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.geoforte-rule-in {
+  transform-origin: left;
+  animation: geoforte-rule-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.05s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .geoforte-drive {
+  .geoforte-drive,
+  .geoforte-rule-in {
     animation: none;
   }
   *,
