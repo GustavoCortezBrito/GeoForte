@@ -36,13 +36,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       locale: "pt_BR",
       siteName: companyInfo.name,
-      images: ["/opengraph-image.png"],
     },
     twitter: {
       card: "summary_large_image",
       title: service.title,
       description: service.description,
-      images: ["/opengraph-image.png"],
     },
   };
 }
@@ -86,7 +84,8 @@ export default async function ServicoPage({ params }: Props) {
     provider: {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#empresa`,
-      name: companyInfo.fullName,
+      name: companyInfo.name,
+      legalName: companyInfo.fullName,
       url: SITE_URL,
       telephone: companyInfo.phone,
     },
@@ -107,7 +106,7 @@ export default async function ServicoPage({ params }: Props) {
           <Breadcrumbs
             items={[
               { name: "Início", href: "/" },
-              { name: "Serviços", href: "/#servicos" },
+              { name: "Serviços", href: "/servicos" },
               { name: service.name },
             ]}
           />
@@ -292,7 +291,7 @@ export default async function ServicoPage({ params }: Props) {
                   ))}
                 <li className="border-b border-rule">
                   <Link
-                    href="/#servicos"
+                    href="/servicos"
                     className="block py-4 text-[15px] text-ink-2 hover:text-ink transition-colors"
                   >
                     Ver todas as soluções

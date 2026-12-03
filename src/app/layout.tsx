@@ -21,12 +21,15 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Título e descrição da home: o serviço e a cidade logo no começo (quem busca
+  // "fundações em Salvador" os vê no resultado) e nenhum número que ainda não
+  // foi confirmado pela empresa. O nome "Geoforte Fundações" vem primeiro.
   title: {
-    default: "Geoforte Fundações — Qualidade do projeto à execução",
+    default: "Geoforte Fundações: fundações profundas em Salvador",
     template: "%s | Geoforte",
   },
   description:
-    "Há 30 anos executando fundações profundas em todo o Brasil. +1500 obras, 26 equipamentos, 8 soluções técnicas. Solicite um diagnóstico.",
+    "Fundações profundas e contenções em Salvador, do projeto à execução: hélice contínua, estacas metálicas e cortina de estacas. Peça um diagnóstico técnico.",
   applicationName: "Geoforte Fundações",
   keywords: [
     "fundações profundas",
@@ -36,9 +39,9 @@ export const metadata: Metadata = {
     "engenharia geotécnica",
   ],
   openGraph: {
-    title: "Geoforte Fundações — Qualidade do projeto à execução",
+    title: "Geoforte Fundações: fundações profundas em Salvador",
     description:
-      "+1500 obras executadas. Solução completa em fundações profundas há 30 anos.",
+      "Solução completa em fundações profundas e contenções, do projeto à execução. Peça um diagnóstico técnico.",
     type: "website",
     locale: "pt_BR",
     url: SITE_URL,
@@ -46,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Geoforte Fundações — Qualidade do projeto à execução",
+    title: "Geoforte Fundações: fundações profundas em Salvador",
     description:
-      "+1500 obras executadas. Solução completa em fundações profundas há 30 anos.",
+      "Solução completa em fundações profundas e contenções, do projeto à execução. Peça um diagnóstico técnico.",
   },
 };
 

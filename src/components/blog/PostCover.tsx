@@ -16,9 +16,13 @@ const pick = (seed: string) =>
   placements[[...seed].reduce((n, c) => n + c.charCodeAt(0), 0) % placements.length];
 
 /**
- * Capa dos posts. Com `photo`, mostra a foto real e a categoria numa etiqueta
- * grafite. Sem foto, desenha a faixa grafite com a malha técnica da marca e o
- * símbolo cravado no canto. A categoria é o único texto.
+ * Capa dos posts. Com `photo`, mostra a imagem e a categoria numa etiqueta
+ * grafite no canto. Sem imagem, desenha a faixa grafite com a malha técnica da
+ * marca e o símbolo cravado no canto. A categoria é o único texto.
+ *
+ * `interactive`: dentro de um cartão com `group`, a imagem aproxima de leve e o
+ * fio laranja cresce na base ao passar o mouse — o mesmo gesto das linhas de
+ * Serviços na home.
  */
 export default function PostCover({
   category,
@@ -27,6 +31,8 @@ export default function PostCover({
   photo,
   sizes = "100vw",
   preload = false,
+  interactive = false,
+  showCategory = true,
 }: {
   category: string;
   /** Qualquer texto estável (use o slug) que escolhe a posição do símbolo. */
@@ -34,9 +40,19 @@ export default function PostCover({
   className?: string;
   photo?: PostMeta["cover"];
   sizes?: string;
-  /** Só para a capa que aparece na primeira tela (a do artigo). */
+  /** Só para a capa que aparece na primeira tela (a do artigo): carrega já, com prioridade alta. */
   preload?: boolean;
+  interactive?: boolean;
+  /** A página do artigo já diz o tema no cabeçalho; ali a etiqueta sai. */
+  showCategory?: boolean;
 }) {
+  const rule = interactive && (
+    <span
+      aria-hidden
+      className="absolute inset-x-0 bottom-0 h-[3px] bg-brand origin-left scale-x-0 group-hover:scale-x-100 group-focus-within:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+    />
+  );
+
   if (photo) {
     return (
       <div className={`on-graphite relative overflow-hidden bg-graphite ${className}`}>
@@ -45,16 +61,24 @@ export default function PostCover({
           alt={photo.alt}
           fill
           sizes={sizes}
-          preload={preload}
-          className="object-cover"
+          loading={preload ? "eager" : undefined}
+          fetchPriority={preload ? "high" : undefined}
+          className={`object-cover ${
+            interactive
+              ? "transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+              : ""
+          }`}
           style={{ objectPosition: photo.focus }}
         />
-        <span
-          aria-hidden
-          className="absolute bottom-0 left-0 bg-graphite px-4 py-2.5 font-display font-bold text-[11px] uppercase tracking-[0.16em] text-brand"
-        >
-          {category}
-        </span>
+        {showCategory && (
+          <span
+            aria-hidden
+            className="absolute bottom-0 left-0 bg-graphite px-3.5 py-2 font-display font-bold text-[11px] uppercase tracking-[0.16em] text-brand"
+          >
+            {category}
+          </span>
+        )}
+        {rule}
       </div>
     );
   }
@@ -82,9 +106,12 @@ export default function PostCover({
         <rect {...mark.bar} />
         <path d={mark.pile} />
       </svg>
-      <span className="absolute bottom-5 left-5 font-display font-bold text-[11px] uppercase tracking-[0.16em] text-brand">
-        {category}
-      </span>
+      {showCategory && (
+        <span className="absolute bottom-5 left-5 font-display font-bold text-[11px] uppercase tracking-[0.16em] text-brand">
+          {category}
+        </span>
+      )}
+      {rule}
     </div>
   );
 }

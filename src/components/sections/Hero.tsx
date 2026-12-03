@@ -122,7 +122,8 @@ export default function Hero() {
         src="/videos/hero-poster.jpg"
         alt="Canteiro de fundações com perfuratrizes ao entardecer"
         fill
-        priority
+        loading="eager"
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover"
       />
@@ -186,8 +187,9 @@ export default function Hero() {
               animate="show"
               className="mt-7 text-ink-2 text-lg leading-relaxed max-w-[44ch]"
             >
-              Solução ponta a ponta em fundações profundas. Mais de 1.500 obras
-              executadas e 30 anos de excelência técnica em todo o Brasil.
+              Solução ponta a ponta em fundações profundas, com sede em Salvador.
+              Mais de 1.500 obras executadas e 30 anos de excelência técnica em
+              todo o Brasil.
             </motion.p>
 
             <motion.div

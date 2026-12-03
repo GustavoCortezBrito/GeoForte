@@ -4,8 +4,11 @@ description: O que são os ensaios de carregamento estático e dinâmico, por qu
 category: Qualidade
 date: 2026-10-12
 seoTitle: Prova de carga em estacas: o que é e para quê
-image: /images/blog/prova-de-carga-em-estacas.svg
-imageAlt: Desenho esquemático: prova de carga estática com viga de reação, macaco hidráulico, relógios medidores e curva carga x recalque
+updated: 2026-12-01
+related: controle-do-concreto-em-estacas, estaca-helice-continua-monitorada, checklist-antes-de-contratar-fundacoes
+image: /images/blog/prova-de-carga-em-estacas.jpg
+imageAlt: Macaco hidráulico com manômetro sobre a cabeça de uma estaca, sob uma viga de reação, com relógios comparadores ao redor
+imageKind: ilustrativa
 ---
 
 O projeto de fundação estima a capacidade das estacas a partir de métodos de cálculo e da sondagem. A prova de carga é o passo que confere, na prática, se a estaca executada se comporta como o esperado.

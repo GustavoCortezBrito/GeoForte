@@ -4,6 +4,8 @@ description: Sondagem, cargas, vizinhança e acesso: os critérios que definem s
 category: Fundações
 date: 2026-09-15
 featured: true
+updated: 2026-12-01
+related: fundacao-rasa-ou-profunda, estaca-helice-continua-monitorada, quanto-custa-uma-fundacao
 image: /images/obras/villaggio-jardins.jpg
 imageAlt: Equipamentos com torre e perfis metálicos cravados na frente de trabalho
 imageFocus: 50% 66%
@@ -43,7 +45,7 @@ A estaca mais barata por metro nem sempre é a mais econômica para a obra. Prod
 - **Metálica:** perfis ou tubos de aço cravados. Funciona bem em locais de acesso difícil e consegue atravessar camadas resistentes, mas matacões podem desviar ou danificar a estaca. Pede atenção à proteção contra corrosão.
 - **Pré-moldada:** peças de concreto fabricadas em usina, com controle de qualidade de fábrica, cravadas no terreno. O comprimento depende da logística de transporte e das emendas.
 
-Conheça as soluções que a Geoforte executa na seção [Serviços e tecnologias](/#servicos).
+Cada técnica tem um artigo próprio: [hélice contínua](/blog/estaca-helice-continua-monitorada), [escavada](/blog/estaca-escavada-quando-usar), [Franki](/blog/estaca-franki-base-alargada), [metálica](/blog/estacas-metalicas-quando-considerar) e [pré-moldada](/blog/estacas-pre-moldadas-de-concreto). A Geoforte descreve como executa a [hélice contínua monitorada](/servicos/estaca-helice-continua) e as [estacas metálicas](/servicos/estacas-metalicas) nas páginas de serviço, e as demais soluções em [Serviços e tecnologias](/#servicos).
 
 ## Em resumo
 

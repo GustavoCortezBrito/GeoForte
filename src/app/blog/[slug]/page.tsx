@@ -7,8 +7,11 @@ import Footer from "@/components/layout/Footer";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Markdown from "@/components/blog/Markdown";
 import PostCover from "@/components/blog/PostCover";
+import PostCard from "@/components/blog/PostCard";
+import ArticleToc from "@/components/blog/ArticleToc";
 import { companyInfo } from "@/lib/data";
-import { formatDate, getAllPosts, getPost } from "@/lib/blog";
+import { formatDate, getAllPosts, getPost, getRelated } from "@/lib/blog";
+import { outline } from "@/lib/blog-shared";
 import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.description,
       publishedTime: post.date,
+      ...(post.updated ? { modifiedTime: post.updated } : {}),
       locale: "pt_BR",
       siteName: companyInfo.name,
       url: `/blog/${post.slug}`,
@@ -44,16 +48,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const articleBody =
-  "mt-12 [&_h2]:mt-14 [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-[1.65rem] [&_h2]:leading-tight [&_h2]:tracking-[-0.025em] [&_h2]:text-ink [&_h2]:text-balance [&_h3]:mt-9 [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-[1.15rem] [&_h3]:text-ink [&_p]:mt-5 [&_p]:text-ink-2 [&_p]:text-[17px] [&_p]:leading-[1.75] [&_ul]:mt-5 [&_ul]:space-y-3 [&_ol]:mt-5 [&_ol]:space-y-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:marker:text-brand-ink [&_ol]:marker:font-bold [&_li]:text-ink-2 [&_li]:text-[17px] [&_li]:leading-[1.7] [&_ul>li]:relative [&_ul>li]:pl-6 [&_ul>li]:before:content-[''] [&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:top-[0.7em] [&_ul>li]:before:w-2 [&_ul>li]:before:h-2 [&_ul>li]:before:bg-brand [&_a]:text-brand-ink [&_a]:underline [&_a]:underline-offset-[3px] [&_a:hover]:text-ink [&_strong]:text-ink [&_strong]:font-semibold [&_blockquote]:mt-8 [&_blockquote]:border-t-2 [&_blockquote]:border-ink [&_blockquote]:pt-5 [&_blockquote]:font-display [&_blockquote]:text-xl [&_blockquote]:text-ink";
+  "[&>p:first-child]:mt-0 [&_h2]:scroll-mt-28 [&_h3]:scroll-mt-28 [&_h2]:mt-14 [&_h2]:pt-6 [&_h2]:border-t [&_h2]:border-rule [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-[1.65rem] [&_h2]:leading-tight [&_h2]:tracking-[-0.025em] [&_h2]:text-ink [&_h2]:text-balance [&_h3]:mt-9 [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-[1.15rem] [&_h3]:text-ink [&_p]:mt-5 [&_p]:text-ink-2 [&_p]:text-[17px] [&_p]:leading-[1.75] [&_ul]:mt-5 [&_ul]:space-y-3 [&_ol]:mt-5 [&_ol]:space-y-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:marker:text-brand-ink [&_ol]:marker:font-bold [&_li]:text-ink-2 [&_li]:text-[17px] [&_li]:leading-[1.7] [&_ul>li]:relative [&_ul>li]:pl-6 [&_ul>li]:before:content-[''] [&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:top-[0.7em] [&_ul>li]:before:w-2 [&_ul>li]:before:h-2 [&_ul>li]:before:bg-brand [&_a]:text-brand-ink [&_a]:underline [&_a]:underline-offset-[3px] [&_a:hover]:text-ink [&_strong]:text-ink [&_strong]:font-semibold [&_blockquote]:mt-8 [&_blockquote]:border-t-2 [&_blockquote]:border-ink [&_blockquote]:pt-5 [&_blockquote]:font-display [&_blockquote]:text-xl [&_blockquote]:text-ink";
 
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
 
-  const more = getAllPosts()
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 2);
+  // Artigos do mesmo assunto (campo `related` do post), não os mais recentes.
+  const more = getRelated(post, 3);
+  const toc = outline(post.body);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -61,15 +65,21 @@ export default async function PostPage({ params }: Props) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     inLanguage: "pt-BR",
     articleSection: post.category,
-    image: `${SITE_URL}/blog/${post.slug}/opengraph-image`,
+    // A capa (1920 px, boa para o Google Discover) e o cartão social do post.
+    image: [
+      ...(post.cover ? [`${SITE_URL}${post.cover.src}`] : []),
+      `${SITE_URL}/blog/${post.slug}/opengraph-image`,
+    ],
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    author: { "@type": "Organization", name: companyInfo.name, url: SITE_URL },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#empresa`, name: companyInfo.name, url: SITE_URL },
     publisher: {
       "@type": "Organization",
-      name: companyInfo.fullName,
+      "@id": `${SITE_URL}/#empresa`,
+      name: companyInfo.name,
+      legalName: companyInfo.fullName,
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/marca/geoforte-simbolo.png` },
     },
@@ -84,89 +94,132 @@ export default async function PostPage({ params }: Props) {
         }}
       />
       <Navbar />
-      <main className="pt-32 pb-28">
-        <article className="max-w-[68ch] mx-auto px-5">
-          <Breadcrumbs
-            items={[
-              { name: "Início", href: "/" },
-              { name: "Blog", href: "/blog" },
-              { name: post.seoTitle ?? post.title },
-            ]}
-          />
+      <main className="pt-28 sm:pt-32">
+        <article>
+          {/* Abertura: o mesmo desenho das páginas de serviço (fio cravado, título, resumo) */}
+          <header className="max-w-6xl mx-auto px-5">
+            <Breadcrumbs
+              items={[
+                { name: "Início", href: "/" },
+                { name: "Blog", href: "/blog" },
+                { name: post.seoTitle ?? post.title },
+              ]}
+            />
+            <div className="mt-8 max-w-[52rem]">
+              <div className="rule-driven max-w-64" aria-hidden />
+              <h1 className="mt-7 font-display font-bold text-[clamp(2.1rem,4.8vw,3.5rem)] leading-[1.04] tracking-[-0.032em] text-ink text-balance">
+                {post.title}
+              </h1>
+              <p className="mt-6 text-ink-2 text-[18px] sm:text-[19px] leading-relaxed max-w-[60ch]">
+                {post.description}
+              </p>
+              <p className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1 font-display font-medium text-[13px] text-ink-3 tabular-nums">
+                <Link
+                  href={`/blog?tema=${encodeURIComponent(post.category)}#artigos`}
+                  className="font-semibold text-brand-ink hover:underline underline-offset-4"
+                >
+                  {post.category}
+                </Link>
+                <span aria-hidden>·</span>
+                <span>Por {companyInfo.name}</span>
+                <span aria-hidden>·</span>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                {post.updated && post.updated !== post.date && (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span>
+                      Atualizado em <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                    </span>
+                  </>
+                )}
+                <span aria-hidden>·</span>
+                <span>{post.readingMinutes} min de leitura</span>
+              </p>
+            </div>
+          </header>
 
-          <h1 className="mt-8 font-display font-bold text-[clamp(2rem,4.8vw,3.1rem)] leading-[1.06] tracking-[-0.03em] text-ink text-balance">
-            {post.title}
-          </h1>
-          <p className="mt-5 text-ink-2 text-[19px] leading-relaxed">{post.description}</p>
-          <p className="mt-6 pt-5 border-t border-rule text-ink-3 text-[13px]">
-            {post.category}
-            <span aria-hidden> · </span>
-            Por {companyInfo.name}
-            <span aria-hidden> · </span>
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            <span aria-hidden> · </span>
-            {post.readingMinutes} min de leitura
-          </p>
+          <figure className="max-w-6xl mx-auto px-5 mt-11">
+            <PostCover
+              category={post.category}
+              seed={post.slug}
+              photo={post.cover}
+              sizes="(min-width: 1152px) 1112px, 100vw"
+              preload
+              showCategory={false}
+              className="aspect-16/9 lg:aspect-[2/1]"
+            />
+            {post.cover?.illustrative && (
+              <figcaption className="mt-3 text-[12.5px] leading-snug text-ink-3">
+                Imagem ilustrativa, gerada por inteligência artificial: não retrata uma obra da
+                Geoforte.
+              </figcaption>
+            )}
+          </figure>
 
-          <PostCover
-            category={post.category}
-            seed={post.slug}
-            photo={post.cover}
-            sizes="(min-width: 768px) 720px, 100vw"
-            preload
-            className="mt-10 aspect-16/7 border border-rule"
-          />
+          <div className="max-w-6xl mx-auto px-5 mt-12 sm:mt-14 pb-24 grid gap-x-16 lg:grid-cols-[13rem_minmax(0,1fr)]">
+            <aside className="hidden lg:block">
+              <ArticleToc items={toc} />
+            </aside>
 
-          <div className={articleBody}>
-            <Markdown source={post.body} />
+            <div className="max-w-[68ch]">
+              <div className={articleBody}>
+                <Markdown source={post.body} />
+              </div>
+
+              <aside className="on-graphite mt-16 bg-graphite p-7 sm:p-9">
+                <div className="rule-driven max-w-40" aria-hidden />
+                <p className="mt-6 font-display font-bold text-2xl leading-snug text-ink text-balance">
+                  Quer uma recomendação para a sua obra?
+                </p>
+                <p className="mt-3 text-ink-2 text-[15.5px] leading-relaxed">
+                  Envie os dados do projeto e a sondagem. A engenharia da Geoforte indica a solução
+                  de fundação mais adequada.
+                </p>
+                <Link
+                  href="/#contato"
+                  className="group mt-6 inline-flex items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
+                >
+                  Solicitar diagnóstico técnico
+                  <ArrowRight
+                    size={17}
+                    aria-hidden
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                </Link>
+              </aside>
+            </div>
           </div>
-
-          <aside className="on-graphite mt-16 bg-graphite p-7 sm:p-9">
-            <p className="font-display font-bold text-2xl leading-snug text-ink text-balance">
-              Quer uma recomendação para a sua obra?
-            </p>
-            <p className="mt-3 text-ink-2 text-[15.5px] leading-relaxed">
-              Envie os dados do projeto e a sondagem. A engenharia da Geoforte indica a solução de
-              fundação mais adequada.
-            </p>
-            <Link
-              href="/#contato"
-              className="group mt-6 inline-flex items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
-            >
-              Solicitar diagnóstico técnico
-              <ArrowRight
-                size={17}
-                aria-hidden
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </Link>
-          </aside>
         </article>
 
         {more.length > 0 && (
-          <section className="max-w-6xl mx-auto px-5 mt-24" aria-labelledby="mais-artigos">
-            <p id="mais-artigos" className="font-display font-bold text-xl text-ink">
-              Continue lendo
-            </p>
-            <div className="mt-6 grid gap-x-8 gap-y-10 border-t-2 border-ink pt-8 md:grid-cols-2">
-              {more.map((p) => (
-                <article key={p.slug} className="group relative">
-                  <p className="text-ink-3 text-[13px]">
-                    {p.category}
-                    <span aria-hidden> · </span>
-                    {p.readingMinutes} min de leitura
-                  </p>
-                  <h2 className="mt-2 font-display font-bold text-xl leading-snug text-ink text-balance">
-                    <Link
-                      href={`/blog/${p.slug}`}
-                      className="after:absolute after:inset-0 hover:text-brand-ink transition-colors"
-                    >
-                      {p.title}
-                    </Link>
+          <section
+            aria-labelledby="mais-artigos"
+            className="bg-canvas-sunk border-t border-rule py-20 sm:py-24"
+          >
+            <div className="max-w-6xl mx-auto px-5">
+              <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+                <div>
+                  <div className="rule-driven max-w-64" aria-hidden />
+                  <h2
+                    id="mais-artigos"
+                    className="mt-7 font-display font-bold text-[clamp(1.8rem,3.4vw,2.5rem)] leading-[1.06] tracking-[-0.03em] text-ink"
+                  >
+                    Continue lendo
                   </h2>
-                  <p className="mt-2.5 text-ink-2 text-[15px] leading-relaxed">{p.description}</p>
-                </article>
-              ))}
+                </div>
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
+                >
+                  Todos os artigos
+                  <ArrowRight size={15} aria-hidden />
+                </Link>
+              </div>
+              <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+                {more.map((p) => (
+                  <PostCard key={p.slug} post={p} />
+                ))}
+              </div>
             </div>
           </section>
         )}

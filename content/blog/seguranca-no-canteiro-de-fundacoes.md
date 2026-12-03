@@ -4,6 +4,7 @@ description: Perfuratrizes, guindastes, concreto e escavações: os principais r
 category: Obra
 date: 2026-10-17
 seoTitle: Segurança no canteiro de fundações
+related: checklist-antes-de-contratar-fundacoes, fundacoes-e-vizinhanca-vibracao-e-ruido, cortina-de-estacas-justapostas
 image: /images/obras/perfuratriz-geoforte.jpg
 imageAlt: Equipe com capacete trabalhando junto à perfuratriz da Geoforte
 imageFocus: 50% 70%
@@ -17,7 +18,7 @@ Uma obra de fundação reúne equipamentos pesados em movimento, peças altas, c
 - **Circulação de pessoas e veículos:** caminhões de concreto, de aço e de material disputam espaço com a equipe.
 - **Furos abertos e escavações:** estacas recém-perfuradas e valas são pontos de queda.
 - **Peças suspensas:** armaduras e tubos içados exigem manuseio coordenado.
-- **Solo e taludes:** escavações podem desmoronar se não forem contidas ou sinalizadas.
+- **Solo e taludes:** escavações podem desmoronar se não forem contidas ou sinalizadas. Junto a divisas, a contenção é projetada, como a [cortina de estacas justapostas](/blog/cortina-de-estacas-justapostas).
 - **Trabalho em altura e elétrico:** montagem de equipamentos e proximidade de redes aéreas.
 
 ## Práticas que reduzem o risco

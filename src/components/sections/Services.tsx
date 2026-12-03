@@ -80,18 +80,19 @@ export default function Services() {
                   </span>
 
                   <div className="pr-2">
-                    <p className="font-display font-bold text-[17px] leading-snug text-ink">
+                    <h3 className="font-display font-bold text-[17px] leading-snug text-ink">
                       {s.title}
-                    </p>
+                    </h3>
                     <p className="mt-2 text-ink-2 text-[15px] leading-relaxed max-w-[62ch]">
                       {s.description}
                     </p>
-                    {s.page && (
+                    {/* Página própria quando existe; senão, o artigo que explica a técnica. */}
+                    {(s.page ?? s.article) && (
                       <Link
-                        href={s.page}
+                        href={(s.page ?? s.article) as string}
                         className="mt-3 inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
                       >
-                        Como executamos
+                        {s.page ? "Como executamos" : "Entenda a técnica"}
                         <ArrowRight size={14} aria-hidden />
                       </Link>
                     )}

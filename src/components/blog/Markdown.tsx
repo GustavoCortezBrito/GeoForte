@@ -1,29 +1,25 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
+import { plainText, slugify } from "@/lib/blog-shared";
 
 /**
  * Renderizador de Markdown mínimo para os posts: títulos (## e ###), listas
  * (- e 1.), citações (>), parágrafos, **negrito**, *itálico* e [links](url).
  * Gera elementos React — nunca HTML cru —, então o texto não executa nada.
+ * As âncoras dos títulos são as mesmas do índice "Neste artigo" (outline).
  */
-
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
 
 function inline(text: string): ReactNode[] {
   return text.split(INLINE).map((part, i) => {
+    // Recursivo: um link pode ficar dentro do negrito ou do itálico
+    // (**[texto](/endereço)**) sem aparecer como Markdown cru na página.
     if (part.startsWith("**") && part.endsWith("**")) {
-      return <strong key={i}>{part.slice(2, -2)}</strong>;
+      return <strong key={i}>{inline(part.slice(2, -2))}</strong>;
     }
     if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
-      return <em key={i}>{part.slice(1, -1)}</em>;
+      return <em key={i}>{inline(part.slice(1, -1))}</em>;
     }
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) {
@@ -54,7 +50,7 @@ export default function Markdown({ source }: { source: string }) {
         if (first.startsWith("### ")) {
           const t = first.slice(4);
           return (
-            <h3 key={i} id={slugify(t)}>
+            <h3 key={i} id={slugify(plainText(t))}>
               {inline(t)}
             </h3>
           );
@@ -62,7 +58,7 @@ export default function Markdown({ source }: { source: string }) {
         if (first.startsWith("## ")) {
           const t = first.slice(3);
           return (
-            <h2 key={i} id={slugify(t)}>
+            <h2 key={i} id={slugify(plainText(t))}>
               {inline(t)}
             </h2>
           );

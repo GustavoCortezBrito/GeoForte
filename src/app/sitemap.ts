@@ -4,34 +4,46 @@ import { servicePages } from "@/lib/servicos";
 import { SITE_URL } from "@/lib/site";
 
 // Só entra aqui o que deve ser indexado. `lastModified` só onde a data é real:
-// posts (data do artigo), /blog (post mais recente) e os documentos legais
-// (data de atualização escrita na própria página). A home fica sem data,
-// porque não há uma que seja confiável. /marca é noindex e não entra.
-const LEGAL_UPDATED = "2026-12-01";
+// posts (última atualização, ou a data do artigo), /blog (a mais recente delas)
+// e os documentos legais (data de atualização escrita na própria página). A
+// home fica sem data, porque não há uma que seja confiável. /marca é noindex e
+// não entra.
+const LEGAL_UPDATED = "2026-12-03";
 const SERVICES_UPDATED = "2026-12-01";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
+  const lastChange = (p: (typeof posts)[number]) => p.updated ?? p.date;
+  const newest = posts.map(lastChange).sort().at(-1);
 
   return [
     { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
     {
       url: `${SITE_URL}/blog`,
-      lastModified: posts[0]?.date,
+      lastModified: newest,
       changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/servicos`,
+      lastModified: SERVICES_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     ...servicePages.map((s) => ({
       url: `${SITE_URL}/servicos/${s.slug}`,
       lastModified: SERVICES_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.9,
+      // Fotos reais de obra da página, para o Google Imagens.
+      images: [s.cover.src, ...s.photos.map((p) => p.src)].map((src) => `${SITE_URL}${src}`),
     })),
     ...posts.map((p) => ({
       url: `${SITE_URL}/blog/${p.slug}`,
-      lastModified: p.date,
+      lastModified: lastChange(p),
       changeFrequency: "yearly" as const,
       priority: 0.7,
+      ...(p.cover ? { images: [`${SITE_URL}${p.cover.src}`] } : {}),
     })),
     {
       url: `${SITE_URL}/politica-de-privacidade`,

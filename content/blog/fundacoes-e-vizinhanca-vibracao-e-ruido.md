@@ -4,6 +4,7 @@ description: Em áreas urbanas, a execução da fundação precisa respeitar o e
 category: Obra
 date: 2026-10-10
 seoTitle: Fundações e vizinhança: vibração e ruído na obra
+related: cortina-de-estacas-justapostas, estaca-helice-continua-monitorada, estaca-franki-base-alargada
 image: /images/obras/escavacao-urbana.jpg
 imageAlt: Perfuratriz em escavação cercada por edifícios vizinhos
 imageFocus: 50% 70%
@@ -40,4 +41,4 @@ Em casos mais sensíveis, instalam-se equipamentos que medem a vibração durant
 
 ## Em resumo
 
-Reduzir o impacto no entorno é uma combinação de boa escolha de técnica, documentação prévia e relacionamento. Em escavações junto a vizinhos, a [contenção em cortina de estacas](/servicos/contencao-cortina-de-estacas) é uma das soluções usadas. Isso começa no projeto: informe à engenharia como é a vizinhança da obra, no [pedido de diagnóstico técnico](/#contato) ou em [o que ter em mãos antes de contratar](/blog/checklist-antes-de-contratar-fundacoes).
+Reduzir o impacto no entorno é uma combinação de boa escolha de técnica, documentação prévia e relacionamento. Em escavações junto a vizinhos, a [cortina de estacas justapostas](/blog/cortina-de-estacas-justapostas) é uma das soluções usadas, e a Geoforte descreve como a executa na página de [contenção em cortina de estacas](/servicos/contencao-cortina-de-estacas). Isso começa no projeto: informe à engenharia como é a vizinhança da obra, no [pedido de diagnóstico técnico](/#contato) ou em [o que ter em mãos antes de contratar](/blog/checklist-antes-de-contratar-fundacoes).

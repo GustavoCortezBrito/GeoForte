@@ -5,6 +5,7 @@ import { useForm, useWatch, type RegisterOptions } from "react-hook-form";
 import { motion, AnimatePresence } from "framer-motion";
 import * as RadioGroup from "@radix-ui/react-radio-group";
 import Image from "next/image";
+import Link from "next/link";
 import { companyInfo, googleMapsUrl, officePhotos } from "@/lib/data";
 import { track } from "@/lib/analytics";
 import { Send, MapPin, Phone, Mail, MessageCircle, Check, Clock, AlertCircle } from "lucide-react";
@@ -350,6 +351,17 @@ export default function Contact() {
                 Resposta da engenharia em até 1 dia útil
               </p>
             </div>
+
+            <p className="mt-5 text-ink-3 text-[13px] leading-relaxed">
+              Usamos estes dados só para responder ao seu pedido. Veja a{" "}
+              <Link
+                href="/politica-de-privacidade"
+                className="underline underline-offset-2 hover:text-ink transition-colors"
+              >
+                Política de Privacidade
+              </Link>
+              .
+            </p>
 
             <div aria-live="polite">
               {error && (

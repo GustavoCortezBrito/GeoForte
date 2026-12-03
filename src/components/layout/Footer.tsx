@@ -30,14 +30,16 @@ function FacebookIcon() {
 }
 
 // Rótulos curtos para o rodapé — os títulos completos vivem em Services.
-// `href` leva à página própria do serviço, quando existe; sem ela, à lista na home.
+// `href` leva à página própria do serviço, quando existe; sem ela, ao artigo do blog
+// que explica a técnica.
 const footerServices = [
   { id: "helice-continua", label: "Hélice Contínua Monitorada", href: "/servicos/estaca-helice-continua" },
   { id: "contencao", label: "Contenção em Cortina de Estacas", href: "/servicos/contencao-cortina-de-estacas" },
-  { id: "escavadas", label: "Estacas Escavadas", href: "/#servicos" },
-  { id: "franki", label: "Estacas Franki", href: "/#servicos" },
+  { id: "escavadas", label: "Estacas Escavadas", href: "/blog/estaca-escavada-quando-usar" },
+  { id: "franki", label: "Estacas Franki", href: "/blog/estaca-franki-base-alargada" },
   { id: "metalicas", label: "Estacas Metálicas", href: "/servicos/estacas-metalicas" },
-  { id: "pre-moldadas", label: "Estacas Pré-Moldadas", href: "/#servicos" },
+  { id: "pre-moldadas", label: "Estacas Pré-Moldadas", href: "/blog/estacas-pre-moldadas-de-concreto" },
+  { id: "todos", label: "Todos os serviços", href: "/servicos" },
 ];
 
 // Textos próprios do rodapé: os mesmos rótulos do menu, repetidos, diluem o
@@ -187,6 +189,8 @@ export default function Footer() {
         <div className="max-w-6xl mx-auto px-5 py-6 flex flex-wrap items-center justify-between gap-4">
           <p className="text-ink-3 text-xs">
             © {new Date().getFullYear()} {companyInfo.fullName}
+            <span aria-hidden> · </span>
+            CNPJ {companyInfo.cnpj}
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link

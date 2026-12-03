@@ -18,6 +18,8 @@ export interface Service {
   icon: LucideIcon;
   /** Página própria do serviço (lib/servicos.ts), quando existe. */
   page?: string;
+  /** Artigo do blog que explica a técnica, para os serviços que ainda não têm página própria. */
+  article?: string;
 }
 
 export const services: Service[] = [
@@ -35,6 +37,7 @@ export const services: Service[] = [
     description:
       "Execução de estacas de grande diâmetro para projetos que exigem alta capacidade de carga em solos com camadas resistentes.",
     icon: CircleDot,
+    article: "/blog/estaca-escavada-quando-usar",
   },
   {
     id: "franki",
@@ -42,6 +45,7 @@ export const services: Service[] = [
     description:
       "Estacas cravadas com base alargada, proporcionando elevada capacidade de carga para estruturas de grande porte.",
     icon: Hammer,
+    article: "/blog/estaca-franki-base-alargada",
   },
   {
     id: "metalicas",
@@ -57,6 +61,7 @@ export const services: Service[] = [
     description:
       "Estacas de concreto pré-moldado com alta resistência, fabricadas em usina com rigoroso controle de qualidade.",
     icon: Boxes,
+    article: "/blog/estacas-pre-moldadas-de-concreto",
   },
   {
     id: "melhoramento-solo",
@@ -64,6 +69,7 @@ export const services: Service[] = [
     description:
       "Técnicas especializadas para aumentar a capacidade de suporte do solo e reduzir recalques em terrenos desafiadores.",
     icon: Mountain,
+    article: "/blog/melhoramento-de-solo",
   },
   {
     id: "pre-fabricadas",
@@ -149,8 +155,18 @@ export interface Project {
   focus?: string;
   /** Foto em pé (3:4): aparece inteira, sem recorte, numa fileira de retratos. */
   portrait?: boolean;
-  /** Foto de terceiros: autor, licença e link da fonte, exibidos sob a foto. */
-  credit?: { text: string; href: string };
+  /**
+   * Foto de terceiros com licença livre. O crédito completo (autor, título,
+   * licença e alterações) fica em Termos de Uso › Créditos de imagens, não sob a foto.
+   */
+  credit?: {
+    title: string;
+    author: string;
+    license: string;
+    licenseUrl: string;
+    source: string;
+    changes: string;
+  };
 }
 
 // Obras e fotos são as da proposta GEO 2701A/25 (contenção) e GEO 2993A/26
@@ -210,19 +226,24 @@ export const projects: Project[] = [
     alt: "Perfuratriz com trado helicoidal em operação, junto à contenção em concreto",
     portrait: true,
   },
-  // Foto de terceiros (Wikimedia Commons, licença livre), não da Geoforte: por isso
-  // o crédito sob a foto. O Parque Shopping Bahia fica em Lauro de Freitas; como o
-  // local "Salvador" do cadastro antigo não bate, o local não é exibido até a equipe
-  // confirmar.
+  // Foto de terceiros (Wikimedia Commons, licença livre), não da Geoforte: o crédito
+  // fica em Termos de Uso › Créditos de imagens. É a melhor foto livre da fachada que
+  // existe (só há duas, ambas noturnas, do mesmo autor). O Parque Shopping Bahia fica
+  // em Lauro de Freitas; como o local "Salvador" do cadastro antigo não bate, o local
+  // não é exibido até a equipe confirmar.
   {
     title: "Parque Shopping",
     type: "Comercial",
     image: "/images/obras/parque-shopping-bahia.jpg",
-    alt: "Fachada do Parque Shopping Bahia, com o letreiro iluminado, à noite",
-    focus: "50% 30%",
+    alt: "Fachada do Parque Shopping Bahia à noite, com o letreiro iluminado e as árvores do jardim",
+    focus: "50% 40%",
     credit: {
-      text: "Amancio do Compromisso, CC BY-SA 4.0, via Wikimedia Commons (redimensionada e recortada)",
-      href: "https://commons.wikimedia.org/wiki/File:Parque_Shopping_Bahia_05.jpg",
+      title: "Parque Shopping Bahia 06",
+      author: "Amancio do Compromisso",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
+      source: "https://commons.wikimedia.org/wiki/File:Parque_Shopping_Bahia_06.jpg",
+      changes: "recortada e redimensionada",
     },
   },
   // Sem foto própria ainda: ficam fora da lista até que a equipe mande uma.
@@ -288,10 +309,35 @@ export const navLinks = [
   { href: "/#contato", label: "Contato" },
 ];
 
+// Páginas próprias de serviço (lib/servicos.ts), no submenu "Serviços".
+// Fica aqui, e não importado de lib/servicos, para o menu não levar o texto
+// das páginas para o navegador.
+export const serviceNav = [
+  {
+    href: "/servicos/estaca-helice-continua",
+    label: "Hélice contínua monitorada",
+    note: "Estacas moldadas no local, com monitoramento eletrônico",
+  },
+  {
+    href: "/servicos/contencao-cortina-de-estacas",
+    label: "Contenção em cortina de estacas",
+    note: "Paredes de estacas para escavar subsolos",
+  },
+  {
+    href: "/servicos/estacas-metalicas",
+    label: "Estacas metálicas",
+    note: "Perfis e tubos de aço cravados",
+  },
+];
+
 // ─── Company Info ───
 export const companyInfo = {
   name: "Geoforte Fundações",
-  fullName: "Geoforte Fundações e Engenharia Ltda",
+  // Razão social e CNPJ da proposta comercial da empresa (GEO 2701A/25). O nome
+  // "Geoforte Fundações e Engenharia Ltda", que estava aqui desde o primeiro commit,
+  // não aparece em nenhum documento da empresa. Confirmar com a equipe.
+  fullName: "Geofor Obras de Fundações Ltda",
+  cnpj: "26.214.785/0001-99",
   slogan: "Qualidade do projeto à execução!",
   phone: "(71) 3341-2918",
   whatsapp: "5571970082005",

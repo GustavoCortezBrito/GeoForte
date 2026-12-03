@@ -4,6 +4,7 @@ description: Sondagem, projeto, acesso, entorno e escopo: a lista do que reunir 
 category: Obra
 date: 2026-10-19
 seoTitle: Checklist antes de contratar a fundação
+related: sondagem-spt-antes-do-projeto-de-fundacao, quanto-custa-uma-fundacao, prova-de-carga-em-estacas
 image: /images/obras/mana-kai.jpg
 imageAlt: Canteiro com perfuratriz em operação e cortina de estacas, junto à orla
 imageFocus: 60% 45%
@@ -28,7 +29,7 @@ Uma proposta de fundação só é tão precisa quanto as informações em que se
 - **Acesso:** largura de ruas, rampas e pontos de entrada para equipamentos pesados e caminhões de concreto.
 - **Área de trabalho:** espaço para perfuratriz, armazenamento de aço e circulação.
 - **Utilidades:** energia, água e local para descarte de material escavado.
-- **Restrições do entorno:** horários permitidos, limites de ruído e vibração e a situação das construções vizinhas.
+- **Restrições do entorno:** horários permitidos, limites de ruído e vibração e a situação das construções vizinhas. Veja [como reduzir vibração e ruído na obra](/blog/fundacoes-e-vizinhanca-vibracao-e-ruido).
 
 ## Prazo e escopo
 
@@ -38,4 +39,4 @@ Uma proposta de fundação só é tão precisa quanto as informações em que se
 
 ## Em resumo
 
-Quanto mais completas as informações, mais precisa a proposta. Se faltar algum item, a engenharia pode orientar sobre o que providenciar. [Solicite um diagnóstico técnico](/#contato) enviando o que você já tem.
+Quanto mais completas as informações, mais precisa a proposta. Se faltar algum item, a engenharia pode orientar sobre o que providenciar. As técnicas que a Geoforte executa estão em [serviços](/servicos). [Solicite um diagnóstico técnico](/#contato) enviando o que você já tem.

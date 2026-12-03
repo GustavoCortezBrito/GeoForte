@@ -3,6 +3,8 @@ title: Estacas metálicas: quando considerar essa solução
 description: Perfis e tubos de aço cravados no solo: como funcionam, onde se destacam, o cuidado com a corrosão e como se controla a execução.
 category: Técnicas
 date: 2026-09-19
+updated: 2026-12-01
+related: estacas-pre-moldadas-de-concreto, prova-de-carga-em-estacas, fundacoes-e-vizinhanca-vibracao-e-ruido
 image: /images/obras/pocos-carmopolis.jpg
 imageAlt: Estaca metálica tubular no bate-estacas, com marcações de comprimento ao longo do fuste
 imageFocus: 50% 50%

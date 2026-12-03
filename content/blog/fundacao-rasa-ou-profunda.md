@@ -3,8 +3,10 @@ title: Fundação rasa ou profunda: qual é a diferença?
 description: Sapatas, radier, estacas e tubulões: entenda como cada tipo transmite a carga ao solo e o que decide entre fundação rasa e profunda.
 category: Fundações
 date: 2026-09-29
-image: /images/blog/fundacao-rasa-ou-profunda.svg
-imageAlt: Desenho esquemático: sapata apoiada em solo resistente raso comparada a estaca que leva a carga a uma camada profunda
+related: como-escolher-o-tipo-de-estaca, sondagem-spt-antes-do-projeto-de-fundacao, recalque-o-que-e-e-quando-preocupa
+image: /images/blog/fundacao-rasa-ou-profunda.jpg
+imageAlt: Cava com a armadura de uma sapata e o arranque do pilar; ao fundo, cabeças de estacas com ferros de espera
+imageKind: ilustrativa
 ---
 
 Toda estrutura precisa transmitir seu peso ao terreno de forma segura. A fundação é o elemento que faz isso, e ela se divide em dois grandes grupos: rasas e profundas. Entender a diferença ajuda a conversar com projetistas e a avaliar propostas.
@@ -40,4 +42,4 @@ Quando é tecnicamente viável, a fundação rasa tende a ser mais simples. Mas 
 
 ## Em resumo
 
-Quem decide entre rasa e profunda é o solo, em conjunto com as cargas da obra, e a base dessa análise é a [sondagem SPT](/blog/sondagem-spt-antes-do-projeto-de-fundacao). A norma ABNT NBR 6122 reúne os critérios de projeto e execução de fundações.
+Quem decide entre rasa e profunda é o solo, em conjunto com as cargas da obra, e a base dessa análise é a [sondagem SPT](/blog/sondagem-spt-antes-do-projeto-de-fundacao). A norma ABNT NBR 6122 reúne os critérios de projeto e execução de fundações. As fundações profundas que a Geoforte executa estão em [serviços](/servicos).

@@ -4,6 +4,7 @@ description: Entenda as etapas de execução, o que o monitoramento eletrônico 
 category: Técnicas
 date: 2026-09-22
 seoTitle: Hélice contínua monitorada: como funciona
+related: controle-do-concreto-em-estacas, estaca-escavada-quando-usar, fundacoes-e-vizinhanca-vibracao-e-ruido
 image: /images/obras/trado-helicoidal.jpg
 imageAlt: Trado helicoidal contínuo de uma perfuratriz em operação
 imageFocus: 50% 42%

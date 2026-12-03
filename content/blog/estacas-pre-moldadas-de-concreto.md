@@ -4,8 +4,10 @@ description: Peças fabricadas em usina e cravadas no terreno: vantagens do cont
 category: Técnicas
 date: 2026-10-01
 seoTitle: Estacas pré-moldadas de concreto: como funcionam
-image: /images/blog/estacas-pre-moldadas-de-concreto.svg
-imageAlt: Desenho esquemático: estaca pré-moldada emendada sendo cravada por martelo, ao lado de peças estocadas
+related: estaca-franki-base-alargada, estacas-metalicas-quando-considerar, prova-de-carga-em-estacas
+image: /images/blog/estacas-pre-moldadas-de-concreto.jpg
+imageAlt: Estacas pré-moldadas de concreto empilhadas sobre dormentes, com o bate-estacas ao fundo
+imageKind: ilustrativa
 ---
 
 A estaca pré-moldada de concreto é uma peça produzida em usina, curada e transportada pronta para a obra, onde é cravada no terreno. Por ser fabricada em ambiente controlado, essa solução costuma ser associada a uma qualidade de material bastante uniforme.

@@ -5,16 +5,35 @@ import { ArrowRight, Clock, MessageCircle, Phone } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BlogExplorer from "@/components/blog/BlogExplorer";
+import AllPosts from "@/components/blog/AllPosts";
 import { companyInfo } from "@/lib/data";
 import { mark } from "@/lib/brand";
 import { getAllPosts, type PostMeta } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
+const description =
+  "Artigos da Geoforte Fundações sobre estacas, sondagem, projeto e execução de fundações profundas, explicados de forma direta.";
+
 export const metadata: Metadata = {
   title: "Blog de fundações: estacas, sondagem e projeto",
-  description:
-    "Artigos da Geoforte Fundações sobre estacas, sondagem, projeto e execução de fundações profundas, explicados de forma direta.",
+  description,
   alternates: { canonical: "/blog" },
+  // Sem isto o /blog herda o og:url e o og:title da home (layout).
+  openGraph: {
+    type: "website",
+    url: "/blog",
+    title: "Blog de fundações: estacas, sondagem e projeto",
+    description,
+    locale: "pt_BR",
+    siteName: companyInfo.name,
+    images: ["/opengraph-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog de fundações: estacas, sondagem e projeto",
+    description,
+    images: ["/opengraph-image.png"],
+  },
 };
 
 const gridBg =
@@ -28,7 +47,7 @@ const blogJsonLd = {
     "Artigos sobre estacas, sondagem, projeto e execução de fundações profundas.",
   url: `${SITE_URL}/blog`,
   inLanguage: "pt-BR",
-  publisher: { "@type": "Organization", name: companyInfo.fullName, url: SITE_URL },
+  publisher: { "@type": "Organization", "@id": `${SITE_URL}/#empresa`, name: companyInfo.name, url: SITE_URL },
 };
 
 export default function BlogPage() {
@@ -49,7 +68,7 @@ export default function BlogPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(blogJsonLd).replace(/</g, "\u003c"),
+          __html: JSON.stringify(blogJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <Navbar />
@@ -60,7 +79,8 @@ export default function BlogPage() {
             src="/images/blog-hero-estacas.jpg"
             alt="Fileira de estacas de concreto com os ferros de espera à mostra"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-[85%_30%] md:object-[70%_14%]"
           />
@@ -101,6 +121,9 @@ export default function BlogPage() {
 
         {/* 2 · Busca e filtros  +  3 · Posts e paginação */}
         <BlogExplorer posts={posts} />
+
+        {/* 3b · Índice de todos os artigos por tema (links no HTML, sem paginação) */}
+        <AllPosts posts={posts} />
 
         {/* 4 · CTA */}
         <section className="on-graphite relative overflow-hidden bg-graphite py-20 sm:py-28">

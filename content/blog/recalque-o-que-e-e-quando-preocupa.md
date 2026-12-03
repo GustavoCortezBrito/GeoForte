@@ -3,8 +3,10 @@ title: Recalque: o que é e quando ele deve preocupar
 description: Todo solo se deforma sob o peso de uma construção. Entenda a diferença entre recalque absoluto e diferencial e quando o acompanhamento se faz necessário.
 category: Projeto
 date: 2026-09-12
-image: /images/blog/recalque-o-que-e-e-quando-preocupa.svg
-imageAlt: Desenho esquemático: prédio com recalque diferencial, inclinado e com fissuras sobre camada compressível mais espessa de um lado
+related: sondagem-spt-antes-do-projeto-de-fundacao, fundacao-rasa-ou-profunda, melhoramento-de-solo
+image: /images/blog/recalque-o-que-e-e-quando-preocupa.jpg
+imageAlt: Fissura diagonal partindo do canto de uma janela, com um medidor de fissura fixado sobre ela
+imageKind: ilustrativa
 ---
 
 Quando uma construção é carregada, o solo sob ela se deforma e a estrutura desce um pouco. Esse movimento é o **recalque**. Em si, ele é normal e esperado, e o projeto de fundação existe, em boa parte, para mantê-lo dentro de limites que a estrutura aguenta.

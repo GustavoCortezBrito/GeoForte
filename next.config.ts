@@ -15,9 +15,35 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 1080, 1920, 3840],
     imageSizes: [384],
   },
-  // O site antigo era uma página única: quem ainda aponta para /index.html vai para a home.
+  // Endereços dos sites antigos (2009–2016, vistos no Wayback Machine em 02/12/2026) que
+  // hoje dariam 404: cada um vai para o trecho equivalente do site novo. Maiúsculas e
+  // minúsculas em separado, porque a comparação de caminhos diferencia as duas.
   async redirects() {
-    return [{ source: "/index.html", destination: "/", permanent: true }];
+    const antigo = (source: string, destination: string) => ({
+      source,
+      destination,
+      permanent: true,
+    });
+    return [
+      antigo("/index.html", "/"),
+      antigo("/index.htm", "/"),
+      antigo("/index.php", "/"),
+      antigo("/interna.php", "/"),
+      antigo("/geofortebkp", "/"),
+      antigo("/geofortebkp/:path*", "/"),
+      antigo("/Aempresa.htm", "/#empresa"),
+      antigo("/aempresa.htm", "/#empresa"),
+      antigo("/missao.htm", "/#empresa"),
+      antigo("/visao.htm", "/#empresa"),
+      antigo("/servicos.htm", "/servicos"),
+      antigo("/empreendimentos.htm", "/#projetos"),
+      antigo("/Contato.htm", "/#contato"),
+      antigo("/contato.htm", "/#contato"),
+      antigo("/contato.php", "/#contato"),
+      antigo("/contato", "/#contato"),
+      antigo("/Localizacao.htm", "/#contato"),
+      antigo("/localizacao.htm", "/#contato"),
+    ];
   },
   // Propostas comerciais são links privados: fora do Google, inclusive o PDF
   // e os vídeos servidos de public/propostas (que não têm <meta robots>) e as

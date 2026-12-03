@@ -4,8 +4,10 @@ description: Quando o solo natural não oferece resistência ou estabilidade suf
 category: Técnicas
 date: 2026-10-15
 seoTitle: Melhoramento de solo: quando reforçar o terreno
-image: /images/blog/melhoramento-de-solo.svg
-imageAlt: Desenho esquemático: colunas granulares em solo mole sob um aterro, drenando a água
+related: recalque-o-que-e-e-quando-preocupa, sondagem-spt-antes-do-projeto-de-fundacao, fundacao-rasa-ou-profunda
+image: /images/blog/melhoramento-de-solo.jpg
+imageAlt: Guindaste com vibrador suspenso, montes de brita e o topo das colunas de brita no terreno nivelado
+imageKind: ilustrativa
 ---
 
 Nem todo terreno recebe uma fundação do jeito que está. Solos moles, fofos ou muito compressíveis podem apresentar capacidade de carga baixa ou recalques acima do tolerável. Nesses casos, uma alternativa é melhorar o próprio solo antes ou junto da fundação.

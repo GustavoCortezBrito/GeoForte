@@ -46,19 +46,6 @@ function Caption({ p, large = false }: { p: Project; large?: boolean }) {
           {p.location}
         </p>
       )}
-      {p.credit && (
-        <p className="w-full text-[12px] leading-snug text-ink-3">
-          Foto:{" "}
-          <a
-            href={p.credit.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-ink-2"
-          >
-            {p.credit.text}
-          </a>
-        </p>
-      )}
     </>
   );
 }

@@ -212,9 +212,9 @@ export const servicePages: ServicePage[] = [
       },
     ],
     posts: [
+      "cortina-de-estacas-justapostas",
       "fundacoes-e-vizinhanca-vibracao-e-ruido",
       "sondagem-spt-antes-do-projeto-de-fundacao",
-      "estaca-helice-continua-monitorada",
     ],
   },
   {
@@ -223,7 +223,7 @@ export const servicePages: ServicePage[] = [
     title: "Estacas metálicas cravadas",
     seoTitle: "Estacas metálicas cravadas em Salvador",
     description:
-      "Estacas metálicas em perfis e tubos de aço cravados: como são executadas, quando usar, cuidados com corrosão e vibração e como pedir um diagnóstico.",
+      "Estacas metálicas cravadas em Salvador, em perfis e tubos de aço: como são executadas, quando usar, cuidados com corrosão e vibração e como pedir um diagnóstico.",
     intro:
       "Perfis e tubos de aço cravados até a profundidade em que o solo oferece resistência. É uma solução versátil para locais de acesso difícil e para quando o comprimento precisa ser ajustado em campo. A Geoforte atende a partir de Salvador.",
     cover: {

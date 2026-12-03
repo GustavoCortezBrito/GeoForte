@@ -4,8 +4,10 @@ description: Resistência, consistência, volume e rastreabilidade: como o concr
 category: Qualidade
 date: 2026-10-14
 seoTitle: Controle do concreto em estacas: o que verificar
-image: /images/blog/controle-do-concreto-em-estacas.svg
-imageAlt: Desenho esquemático: ensaio de abatimento do concreto e corpos de prova rompidos na prensa
+related: prova-de-carga-em-estacas, estaca-helice-continua-monitorada, checklist-antes-de-contratar-fundacoes
+image: /images/blog/controle-do-concreto-em-estacas.jpg
+imageAlt: Ensaio de abatimento junto ao caminhão-betoneira: cone, concreto abatido sobre a placa e moldes de corpos de prova
+imageKind: ilustrativa
 ---
 
 Nas estacas moldadas no local, o concreto é lançado dentro do furo e não pode ser inspecionado depois de pronto. Por isso, a qualidade precisa ser **garantida durante a execução**, com controles que se registram estaca por estaca.
@@ -44,4 +46,4 @@ Ao contratar, pergunte quais controles estão previstos, se há um engenheiro re
 
 ## Em resumo
 
-Em estacas moldadas no local, a qualidade se constrói e se prova durante a execução. Quanto mais completo o controle, maior a segurança de que cada estaca entrega o que o projeto prevê.
+Em estacas moldadas no local, a qualidade se constrói e se prova durante a execução. Quanto mais completo o controle, maior a segurança de que cada estaca entrega o que o projeto prevê. Veja como esse controle entra na execução da [estaca hélice contínua monitorada](/servicos/estaca-helice-continua).

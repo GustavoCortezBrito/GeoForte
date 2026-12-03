@@ -3,30 +3,48 @@ import Link from "next/link";
 import LegalPage from "@/components/legal/LegalPage";
 import CookiePreferencesButton from "@/components/analytics/CookiePreferencesButton";
 import { companyInfo } from "@/lib/data";
+import { GA_MEASUREMENT_ID } from "@/lib/site";
+
+const description =
+  "Como a Geoforte Fundações coleta, usa e protege os dados pessoais enviados pelo site, em conformidade com a LGPD.";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
-  description:
-    "Como a Geoforte Fundações coleta, usa e protege os dados pessoais enviados pelo site, em conformidade com a LGPD.",
+  description,
   alternates: { canonical: "/politica-de-privacidade" },
+  openGraph: {
+    type: "website",
+    url: "/politica-de-privacidade",
+    title: "Política de Privacidade | Geoforte Fundações",
+    description,
+    locale: "pt_BR",
+    siteName: companyInfo.name,
+    images: ["/opengraph-image.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Política de Privacidade | Geoforte Fundações",
+    description,
+    images: ["/opengraph-image.png"],
+  },
 };
+
+const a = companyInfo.address;
 
 export default function PoliticaDePrivacidadePage() {
   return (
     <LegalPage
-      eyebrow="Documento legal"
       title="Política de Privacidade"
-      updatedAt="1º de dezembro de 2026"
-      intro="Esta Política explica quais dados pessoais a Geoforte Fundações e Engenharia Ltda coleta através deste site, para que finalidade, com quem os compartilha e quais direitos você tem sobre eles, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD)."
+      updatedAt="3 de dezembro de 2026"
+      intro={`Esta Política explica quais dados pessoais a ${companyInfo.fullName}, que atua com a marca Geoforte, coleta por meio deste site, para quê, com quem os compartilha e quais direitos você tem sobre eles, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).`}
     >
       <section>
         <h2>1. Quem é o controlador dos dados</h2>
         <p>
-          A <strong>{companyInfo.fullName}</strong>, com sede em{" "}
-          {companyInfo.address.street}, {companyInfo.address.complement},{" "}
-          {companyInfo.address.neighborhood}, {companyInfo.address.city} –{" "}
-          {companyInfo.address.state}, é a controladora dos dados pessoais
-          tratados através deste site.
+          O controlador dos dados pessoais tratados por meio deste site é a{" "}
+          <strong>{companyInfo.fullName}</strong>, que atua com a marca Geoforte, inscrita no
+          CNPJ sob o nº {companyInfo.cnpj}, com sede em {a.street}, {a.complement},{" "}
+          {a.neighborhood}, {a.city} – {a.state}.
         </p>
       </section>
 
@@ -35,227 +53,276 @@ export default function PoliticaDePrivacidadePage() {
         <p>Coletamos dados pessoais nas seguintes situações:</p>
         <ul>
           <li>
-            <strong>Formulário de diagnóstico técnico:</strong> nome, empresa,
-            e-mail, telefone/WhatsApp, tipo de empreendimento e os detalhes do
-            projeto que você opte por informar. Os campos de nome, empresa,
-            e-mail e telefone são necessários para que possamos responder.
+            <strong>Formulário de diagnóstico técnico:</strong> nome, empresa, e-mail,
+            telefone/WhatsApp, tipo de empreendimento e os detalhes do projeto que você optar
+            por informar. Nome, empresa, e-mail e telefone são necessários para que possamos
+            responder.
           </li>
           <li>
-            <strong>Atendimento via WhatsApp:</strong> número de telefone e o
-            conteúdo das mensagens trocadas com nossa equipe.
+            <strong>Atendimento pelo WhatsApp:</strong> número de telefone e o conteúdo das
+            mensagens trocadas com nossa equipe.
           </li>
           <li>
-            <strong>Navegação:</strong> dados técnicos gerados automaticamente
-            quando você acessa o site, como endereço IP, tipo de navegador e
-            dispositivo, data e hora do acesso e páginas visitadas. Eles ficam
-            nos registros (logs) do provedor de hospedagem e servem para a
-            segurança e o funcionamento do site.
+            <strong>Navegação:</strong> dados técnicos gerados automaticamente quando você acessa
+            o site, como endereço IP, tipo de navegador e dispositivo, data e hora do acesso e
+            páginas visitadas. Eles ficam nos registros (logs) do provedor de hospedagem e servem
+            para a segurança e o funcionamento do site.
           </li>
           <li>
-            <strong>Medição de audiência (somente se você aceitar):</strong> com o
-            Google Analytics, registramos as páginas visitadas e interações como
-            rolagem, cliques em links externos e de contato (WhatsApp, telefone e
-            e-mail), downloads, vídeos e o uso e o envio do formulário (sem o que
-            foi digitado), além de informações do navegador e do dispositivo e a
-            localização aproximada. A ferramenta usa cookies para distinguir
-            visitantes e visitas.
+            <strong>Medição de audiência (somente se você aceitar):</strong> com o Google
+            Analytics, registramos as páginas visitadas e interações como rolagem, cliques em
+            links externos e de contato (WhatsApp, telefone e e-mail), downloads e o envio do
+            formulário, além do tipo de navegador e de dispositivo e da localização aproximada.
+            O site não envia ao Google Analytics nada do que você digita no formulário (nome,
+            empresa, e-mail, telefone ou mensagem). Segundo o Google, o endereço IP é usado para
+            estimar a localização e não é guardado no Google Analytics.
           </li>
           <li>
-            <strong>Preferências:</strong> o tema (claro ou escuro) e a sua escolha
-            sobre os cookies de análise são guardados no próprio navegador
-            (armazenamento local), apenas para lembrá-los na próxima visita.
+            <strong>Preferências:</strong> o tema (claro ou escuro) e a sua escolha sobre os
+            cookies de análise ficam guardados no próprio navegador, apenas para lembrá-los na
+            próxima visita.
           </li>
         </ul>
         <p>
-          Não pedimos dados pessoais sensíveis. Pedimos que você também não os
-          inclua no campo livre do formulário. A leitura do blog não exige
-          cadastro nem coleta dados além dos de navegação e, se você aceitar, dos
-          de medição de audiência descritos acima.
+          Não pedimos dados pessoais sensíveis. Pedimos que você também não os inclua no campo
+          livre do formulário. A leitura do blog não exige cadastro nem coleta dados além dos de
+          navegação e, se você aceitar, dos de medição de audiência descritos acima.
         </p>
       </section>
 
       <section>
         <h2>3. Para que usamos seus dados</h2>
-        <p>Os dados coletados são usados para:</p>
         <ul>
           <li>Responder à sua solicitação de diagnóstico técnico e dar retorno sobre o seu projeto;</li>
           <li>Manter contato comercial e técnico durante a avaliação da sua obra;</li>
           <li>Proteger o site contra spam, abuso e uso automatizado indevido;</li>
-          <li>Cumprir obrigações legais e regulatórias aplicáveis;</li>
+          <li>Cumprir obrigações legais e regulatórias;</li>
           <li>Medir a audiência do site e entender o que melhorar, quando você aceita os cookies de análise;</li>
-          <li>Melhorar a segurança, a estabilidade e a experiência de navegação no site.</li>
+          <li>Manter a segurança, a estabilidade e a experiência de navegação no site.</li>
         </ul>
         <p>
-          Não usamos seus dados para decisões automatizadas que produzam efeitos
-          sobre você, nem para perfilamento publicitário.
+          Não usamos seus dados para decisões automatizadas que produzam efeitos sobre você, nem
+          para perfilamento publicitário.
         </p>
       </section>
 
       <section>
         <h2>4. Base legal</h2>
+        <p>Cada uso dos seus dados tem uma base legal do art. 7º da LGPD:</p>
+        <ul>
+          <li>
+            <strong>Responder ao pedido de diagnóstico e conversar sobre a obra:</strong>{" "}
+            procedimentos preliminares de um contrato, a seu pedido (inciso V), quando você
+            contrata em nome próprio; ou legítimo interesse da Geoforte em responder a quem a
+            procura (inciso IX), quando você fala em nome de uma empresa.
+          </li>
+          <li>
+            <strong>Proteger o site contra spam e abuso e manter os registros técnicos de acesso:</strong>{" "}
+            legítimo interesse (inciso IX).
+          </li>
+          <li>
+            <strong>Guardar documentos quando o contato vira contrato:</strong> cumprimento de
+            obrigação legal (inciso II) e exercício regular de direitos (inciso VI).
+          </li>
+          <li>
+            <strong>Medir a audiência com o Google Analytics:</strong> consentimento (inciso I),
+            que você pode retirar a qualquer momento em Preferências de cookies.
+          </li>
+        </ul>
         <p>
-          O tratamento dos seus dados pessoais se fundamenta, conforme o art. 7º
-          da LGPD, no <strong>consentimento</strong> dado ao preencher e enviar o
-          formulário de contato, na execução de <strong>procedimentos
-          preliminares</strong> a um eventual contrato de prestação de serviços, e
-          no <strong>legítimo interesse</strong> da Geoforte em responder a
-          solicitações comerciais recebidas por seus canais oficiais e em manter a
-          segurança do site. A medição de audiência com cookies se baseia
-          exclusivamente no seu <strong>consentimento</strong>, que pode ser
-          retirado a qualquer momento.
+          Quando usamos o legítimo interesse, tratamos só os dados necessários para aquela
+          finalidade, e você pode se opor pelo canal da seção 12.
         </p>
       </section>
 
       <section>
         <h2>5. Como o formulário funciona</h2>
         <p>
-          Ao enviar o formulário de diagnóstico técnico, as informações são
-          transmitidas ao servidor do site e encaminhadas por <strong>e-mail</strong>{" "}
-          à equipe da Geoforte. O site <strong>não mantém um banco de dados</strong>{" "}
-          próprio com essas informações: elas ficam na caixa de e-mail que recebe
-          as solicitações e, depois, nos registros de atendimento da empresa.
+          Quando você envia o formulário, os dados vão ao servidor do site e seguem por e-mail,
+          pelo serviço de envio Resend, para a equipe da Geoforte. O site não tem banco de dados
+          próprio: o pedido fica na caixa de e-mail que o recebe, numa cópia técnica no serviço
+          de envio pelo prazo desse serviço e, se a conversa continuar, nos registros de
+          atendimento da empresa.
         </p>
         <p>
-          Para limitar abusos, o servidor conta temporariamente as tentativas de
-          envio por endereço IP, em memória, sem formar um histórico, e o
-          formulário tem um campo oculto que só robôs preenchem.
+          Para evitar abuso, o servidor guarda por pouco tempo, só na memória, o endereço IP e o
+          horário das tentativas recentes de envio, sem gravar isso em banco de dados ou
+          arquivo. O formulário também tem um campo invisível que só robôs preenchem.
         </p>
       </section>
 
       <section>
         <h2>6. Com quem compartilhamos seus dados</h2>
-        <p>
-          Não vendemos nem alugamos seus dados pessoais a terceiros. Podemos
-          compartilhar informações estritamente necessárias com:
-        </p>
+        <p>Não vendemos nem alugamos seus dados. Compartilhamos só o necessário com:</p>
         <ul>
           <li>
-            <strong>Hospedagem do site</strong> (Vercel), que publica o site e
-            mantém os registros técnicos de acesso;
+            <strong>Vercel</strong> (hospedagem): publica o site, recebe o envio do formulário e
+            guarda registros técnicos de acesso. Atua como operadora.
           </li>
           <li>
-            <strong>Serviço de envio de e-mail</strong> (Resend), que entrega à
-            Geoforte as solicitações feitas pelo formulário;
+            <strong>Resend</strong> (envio de e-mail): entrega à Geoforte o pedido feito no
+            formulário. Atua como operadora.
           </li>
           <li>
-            A plataforma WhatsApp/Meta, quando você opta por nos contatar por
-            esse canal — sujeita à política de privacidade própria da Meta;
+            <strong>Provedor de e-mail da empresa:</strong> guarda os e-mails recebidos pela
+            Geoforte. Atua como operador.
           </li>
           <li>
-            <strong>Google</strong> (Google Analytics), que processa os dados de
-            medição de audiência, somente se você aceitar os cookies de análise;
+            <strong>Google</strong> (Google Analytics): só se você aceitar os cookies de análise.
+            Atua como operador.
           </li>
           <li>
-            Autoridades públicas, quando exigido por lei, ordem judicial ou
-            requisição regulatória.
+            <strong>WhatsApp (Meta):</strong> se você escolher falar pelo WhatsApp, a conversa
+            acontece na plataforma da Meta, que trata os dados conforme os próprios termos e a
+            própria política de privacidade. A mensagem que você escreve na janela do WhatsApp do
+            site abre direto no aplicativo e não passa pelo nosso servidor.
+          </li>
+          <li>
+            <strong>Autoridades públicas:</strong> quando a lei, uma ordem judicial ou uma
+            requisição de autoridade competente exigir.
           </li>
         </ul>
-        <p>
-          Esses prestadores atuam como operadores, tratando os dados apenas para
-          viabilizar o serviço contratado pela Geoforte.
-        </p>
       </section>
 
       <section>
         <h2>7. Transferência internacional de dados</h2>
         <p>
-          Alguns desses prestadores têm infraestrutura fora do Brasil, em
-          especial nos Estados Unidos. Nesses casos, os dados podem ser
-          processados no exterior, e adotamos prestadores que mantêm medidas de
-          segurança e compromissos contratuais de proteção de dados compatíveis
-          com a LGPD (art. 33).
+          Vercel, Resend e Google têm servidores fora do Brasil, principalmente nos Estados
+          Unidos, e os dados enviados pelo site podem ser tratados lá. Essas transferências
+          seguem o art. 33 da LGPD, com base nos termos de proteção de dados que esses
+          prestadores oferecem. Você pode pedir mais informações pelo canal da seção 12.
         </p>
       </section>
 
       <section>
         <h2>8. Por quanto tempo guardamos seus dados</h2>
-        <p>
-          Mantemos os dados do formulário de contato pelo tempo necessário para
-          concluir o atendimento e, quando há relação comercial subsequente, pelo
-          prazo exigido pela legislação civil e fiscal aplicável. Os registros
-          técnicos de acesso são mantidos pelo provedor de hospedagem por prazo
-          limitado. Findo o prazo de cada finalidade, os dados são eliminados ou
-          anonimizados.
-        </p>
+        <ul>
+          <li>
+            <strong>Pedidos do formulário e conversas que não viraram contrato:</strong> pelo
+            tempo necessário para concluir o atendimento. Depois disso, são apagados.
+          </li>
+          <li>
+            <strong>Se o contato virar contrato:</strong> pelo prazo que a lei exige para
+            documentos fiscais e contratuais e para a defesa em eventual processo.
+          </li>
+          <li>
+            <strong>Cópia técnica do e-mail no serviço de envio:</strong> pelo prazo definido por
+            esse serviço.
+          </li>
+          <li>
+            <strong>Dados do Google Analytics:</strong> pelo prazo de retenção configurado na
+            ferramenta, de no máximo 14 meses.
+          </li>
+          <li>
+            <strong>Registros técnicos de acesso na hospedagem:</strong> pelo prazo limitado
+            definido pelo provedor.
+          </li>
+          <li>
+            <strong>Preferências guardadas no seu navegador:</strong> até você apagá-las.
+          </li>
+        </ul>
       </section>
 
       <section id="cookies">
-        <h2>9. Cookies e tecnologias semelhantes</h2>
+        <h2>9. Cookies e armazenamento no navegador</h2>
+        <p>Este site usa poucos itens no seu navegador:</p>
+        <ul>
+          <li>
+            <strong>geoforte-consent</strong> (armazenamento local, da Geoforte): guarda sua
+            escolha sobre os cookies de análise. Fica até você apagar os dados do site no
+            navegador. Necessário.
+          </li>
+          <li>
+            <strong>geoforte-theme</strong> (armazenamento local, da Geoforte): guarda o tema
+            claro ou escuro, se você mudar. Fica até você apagar. Funcional.
+          </li>
+          <li>
+            <strong>_ga</strong> e <strong>_ga_{GA_MEASUREMENT_ID.replace(/^G-/, "")}</strong> (cookies do
+            Google Analytics): distinguem visitantes e visitas. Duram até 2 anos. Só são criados
+            se você aceitar.
+          </li>
+          <li>
+            <strong>Cookie de segurança da hospedagem:</strong> quando a verificação de segurança
+            da Vercel aparece, ela pode gravar um cookie técnico que confirma que o acesso vem de
+            um navegador, e não de um robô. Necessário para a segurança do site.
+          </li>
+        </ul>
         <p>
-          Este site guarda no seu navegador duas preferências estritamente
-          funcionais: o tema (claro ou escuro) e a sua escolha sobre os cookies de
-          análise.
+          Se você recusar, a etiqueta do Google Analytics nem é carregada, e nada é enviado ao
+          Google. Não usamos cookies de publicidade.
         </p>
         <p>
-          Os <strong>cookies de análise do Google Analytics</strong> (com nomes
-          iniciados por <strong>_ga</strong>) só são criados se você clicar em{" "}
-          <strong>Aceitar</strong> no aviso de cookies. Se você recusar, a
-          ferramenta não é carregada. Não usamos cookies de publicidade.
-        </p>
-        <p>
-          Você pode rever a escolha a qualquer momento em{" "}
+          Você pode mudar sua escolha a qualquer momento em{" "}
           <CookiePreferencesButton className="text-brand-ink underline underline-offset-2" />,
-          aqui ou no rodapé do site. Ao recusar depois de ter aceitado, os
-          cookies do Google Analytics deste site são apagados. Você também pode
-          apagá-los nas configurações do navegador.
+          aqui ou no rodapé do site. Se recusar depois de ter aceitado, os cookies do Google
+          Analytics deste site são apagados e a página recarrega sem ele. Você também pode apagar
+          cookies e dados do site nas configurações do navegador.
         </p>
       </section>
 
       <section>
         <h2>10. Seus direitos como titular dos dados</h2>
-        <p>Nos termos do art. 18 da LGPD, você tem direito a:</p>
+        <p>Nos termos do art. 18 da LGPD, você pode:</p>
         <ul>
-          <li>Confirmar a existência de tratamento dos seus dados;</li>
-          <li>Acessar os dados que temos sobre você;</li>
+          <li>Confirmar se tratamos dados seus;</li>
+          <li>Acessar os seus dados;</li>
           <li>Corrigir dados incompletos, inexatos ou desatualizados;</li>
-          <li>Solicitar anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade;</li>
-          <li>Solicitar a portabilidade dos seus dados a outro fornecedor;</li>
-          <li>Solicitar a eliminação dos dados tratados com base no seu consentimento;</li>
-          <li>Revogar o consentimento dado, a qualquer momento;</li>
-          <li>Obter informações sobre com quem compartilhamos seus dados;</li>
-          <li>Peticionar à Autoridade Nacional de Proteção de Dados (ANPD).</li>
+          <li>
+            Pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários, excessivos
+            ou tratados em desconformidade com a LGPD;
+          </li>
+          <li>Pedir a portabilidade dos dados a outro fornecedor, conforme a regulamentação da ANPD;</li>
+          <li>Pedir a eliminação dos dados tratados com base no seu consentimento;</li>
+          <li>Saber com quem compartilhamos seus dados;</li>
+          <li>
+            Saber que pode não dar o consentimento e o que acontece se não der: recusar os
+            cookies de análise não muda nada no uso do site;
+          </li>
+          <li>Revogar o consentimento a qualquer momento;</li>
+          <li>Se opor a um tratamento feito sem consentimento, se ele descumprir a LGPD;</li>
+          <li>Reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</li>
         </ul>
-        <p>Para exercer qualquer desses direitos, utilize os contatos da seção 12.</p>
+        <p>
+          Para exercer qualquer desses direitos, use o canal da seção 12. Respondemos aos pedidos
+          de confirmação e de acesso em até 15 dias, como prevê o art. 19 da LGPD.
+        </p>
       </section>
 
       <section>
         <h2>11. Segurança da informação</h2>
         <p>
-          Adotamos medidas técnicas e administrativas razoáveis para proteger
-          seus dados pessoais contra acessos não autorizados, perda, alteração
-          ou divulgação indevida, incluindo conexão criptografada (HTTPS) e
-          validação dos dados recebidos no servidor. Ainda assim, nenhum sistema
-          é inteiramente imune a incidentes — caso um deles ocorra e afete seus
-          dados, você será comunicado conforme exigido pela LGPD.
+          Adotamos medidas técnicas e administrativas razoáveis para proteger seus dados contra
+          acesso não autorizado, perda, alteração ou divulgação indevida, como conexão
+          criptografada (HTTPS), validação dos dados no servidor e verificação contra robôs.
+          Nenhum sistema é imune a falhas. Se houver um incidente de segurança que possa causar
+          risco ou dano relevante a você, comunicaremos a ANPD e as pessoas afetadas, como manda o
+          art. 48 da LGPD.
         </p>
       </section>
 
       <section>
         <h2>12. Como falar com a gente sobre privacidade</h2>
         <p>
-          Solicitações relacionadas aos seus dados pessoais, inclusive ao nosso
-          encarregado pelo tratamento de dados, podem ser enviadas para{" "}
-          <a href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a> ou pelo
-          telefone {companyInfo.phone}. Responderemos dentro do prazo previsto na
-          legislação aplicável.
+          Para exercer seus direitos ou tirar dúvidas sobre seus dados pessoais, escreva para{" "}
+          <a href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a> ou ligue para{" "}
+          {companyInfo.phone}. Antes de entregar dados, podemos pedir uma informação que confirme
+          a sua identidade.
         </p>
       </section>
 
       <section>
         <h2>13. Crianças e adolescentes</h2>
         <p>
-          Este site é voltado a profissionais e empresas do setor da construção e
-          não se destina a menores de 18 anos. Não coletamos intencionalmente
-          dados de crianças e adolescentes.
+          Este site é voltado a profissionais e empresas do setor da construção e não se destina
+          a menores de 18 anos. Não coletamos intencionalmente dados de crianças e adolescentes.
         </p>
       </section>
 
       <section>
         <h2>14. Alterações desta política</h2>
         <p>
-          Esta Política de Privacidade pode ser atualizada periodicamente para
-          refletir mudanças no site ou na legislação. A data no topo desta página
-          indica a versão vigente. Veja também os{" "}
+          Esta Política pode ser atualizada para refletir mudanças no site ou na legislação. A
+          data no topo desta página indica a versão vigente. Veja também os{" "}
           <Link href="/termos-de-uso">Termos de Uso</Link>.
         </p>
       </section>
