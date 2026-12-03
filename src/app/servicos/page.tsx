@@ -5,7 +5,6 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { companyInfo, services } from "@/lib/data";
 import { servicePages } from "@/lib/servicos";
 import { SITE_URL } from "@/lib/site";
@@ -213,7 +212,6 @@ export default function ServicosPage() {
         </section>
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }

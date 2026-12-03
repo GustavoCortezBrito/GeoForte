@@ -1,13 +1,16 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { FloatingWhatsApp } from "react-floating-whatsapp";
 import { companyInfo } from "@/lib/data";
 import { track } from "@/lib/analytics";
 import { useTheme } from "@/lib/theme";
 
+/** Botão fixo no canto inferior direito, em todas as páginas (vem do layout). */
 export default function WhatsAppButton() {
   const theme = useTheme();
+  const pathname = usePathname();
   // Só no cliente: o widget depende de window e não deve ir no HTML do servidor.
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -15,7 +18,8 @@ export default function WhatsAppButton() {
     () => false,
   );
 
-  if (!mounted) return null;
+  // Propostas comerciais são links privados, com o próprio contato.
+  if (!mounted || pathname.startsWith("/propostas")) return null;
 
   return (
     <FloatingWhatsApp

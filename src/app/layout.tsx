@@ -3,6 +3,7 @@ import { Space_Grotesk, Manrope } from "next/font/google";
 import "./globals.css";
 import Motion from "@/components/ui/Motion";
 import Analytics from "@/components/analytics/Analytics";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { SITE_URL } from "@/lib/site";
 
 /** Títulos e números — Space Grotesk (máx. 700). */
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-screen bg-canvas text-ink font-body">
         <Motion>{children}</Motion>
+        <WhatsAppButton />
         <Analytics />
       </body>
     </html>

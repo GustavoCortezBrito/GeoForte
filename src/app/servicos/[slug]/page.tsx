@@ -6,7 +6,6 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { companyInfo } from "@/lib/data";
 import { getPost } from "@/lib/blog";
 import { getServicePage, servicePages } from "@/lib/servicos";
@@ -303,7 +302,6 @@ export default async function ServicoPage({ params }: Props) {
         </section>
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }

@@ -9,7 +9,6 @@ import About from "@/components/sections/About";
 import Timeline from "@/components/sections/Timeline";
 import Testimonials from "@/components/sections/Testimonials";
 import Contact from "@/components/sections/Contact";
-import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import { companyInfo, googleMapsUrl, services } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
@@ -93,7 +92,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }
