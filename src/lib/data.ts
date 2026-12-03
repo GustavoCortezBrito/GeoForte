@@ -298,15 +298,15 @@ export const officePhotos = [
 // Links com "/" na frente: funcionam tanto na home (o navegador só rola até
 // a âncora, sem recarregar) quanto nas demais páginas (navega para a home e
 // já chega na seção certa).
+// Serviços abre o submenu com as páginas próprias (Navbar); os demais vão para
+// as páginas de cada assunto. Solução Integrada e Trajetória ficam em /empresa.
 export const navLinks = [
   { href: "/#inicio", label: "Início" },
   { href: "/#servicos", label: "Serviços" },
-  { href: "/#solucao", label: "Solução Integrada" },
-  { href: "/#projetos", label: "Projetos" },
-  { href: "/#empresa", label: "Empresa" },
-  { href: "/#historia", label: "Trajetória" },
+  { href: "/projetos", label: "Projetos" },
+  { href: "/empresa", label: "Empresa" },
   { href: "/blog", label: "Blog" },
-  { href: "/#contato", label: "Contato" },
+  { href: "/contato", label: "Contato" },
 ];
 
 // Páginas próprias de serviço (lib/servicos.ts), no submenu "Serviços".
@@ -333,9 +333,9 @@ export const serviceNav = [
 // ─── Company Info ───
 export const companyInfo = {
   name: "Geoforte Fundações",
-  // Razão social e CNPJ da proposta comercial da empresa (GEO 2701A/25). O nome
-  // "Geoforte Fundações e Engenharia Ltda", que estava aqui desde o primeiro commit,
-  // não aparece em nenhum documento da empresa. Confirmar com a equipe.
+  // Razão social e CNPJ da proposta comercial mais recente (GEO 2701A/25). Antes o
+  // site usava "Geoforte Fundações e Engenharia Ltda"; o site antigo (2013) dizia
+  // "Geoforte Fundações Engenharia Ltda". Confirmar com a equipe qual vale hoje.
   fullName: "Geofor Obras de Fundações Ltda",
   cnpj: "26.214.785/0001-99",
   slogan: "Qualidade do projeto à execução!",

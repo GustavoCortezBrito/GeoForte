@@ -45,14 +45,14 @@ const footerServices = [
 // Textos próprios do rodapé: os mesmos rótulos do menu, repetidos, diluem o
 // peso de cada âncora para os buscadores — aqui eles descrevem o destino.
 const footerNav = [
-  { href: "/#inicio", label: "Página inicial" },
-  { href: "/#servicos", label: "Serviços e tecnologias" },
-  { href: "/#solucao", label: "Solução Integrada Geoforte" },
-  { href: "/#projetos", label: "Projetos de referência" },
-  { href: "/#empresa", label: "Sobre a empresa" },
-  { href: "/#historia", label: "Nossa trajetória" },
+  { href: "/", label: "Página inicial" },
+  { href: "/servicos", label: "Serviços e tecnologias" },
+  { href: "/projetos", label: "Projetos de referência" },
+  { href: "/empresa", label: "Sobre a empresa" },
+  { href: "/empresa#solucao", label: "Solução Integrada Geoforte" },
+  { href: "/empresa#historia", label: "Nossa trajetória" },
   { href: "/blog", label: "Blog da Geoforte" },
-  { href: "/#contato", label: "Fale conosco" },
+  { href: "/contato", label: "Fale conosco" },
 ];
 
 const columnTitle =
@@ -119,12 +119,12 @@ export default function Footer() {
             <ul className="mt-5 space-y-2.5">
               {footerNav.map((l) => (
                 <li key={l.href}>
-                  <a
+                  <Link
                     href={l.href}
                     className="text-ink-2 text-sm hover:text-ink transition-colors"
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

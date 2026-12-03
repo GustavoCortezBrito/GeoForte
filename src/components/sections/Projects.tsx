@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { projects, workPhotos, type Project } from "@/lib/data";
 import SectionHead from "@/components/ui/SectionHead";
 
@@ -104,16 +104,10 @@ function SingleRow({ p }: { p: Project }) {
   );
 }
 
-export default function Projects() {
+/** Obras agrupadas por tipo e a galeria de registros: a home e a página /projetos usam. */
+export function ProjectsBody() {
   return (
-    <section id="projetos" className="py-24 sm:py-32">
-      <div className="max-w-6xl mx-auto px-5">
-        <SectionHead
-          title="Projetos de referência"
-          lead="Alguns dos mais de 1.500 projetos executados em obras comerciais, industriais e residenciais em todo o Brasil."
-        />
-
-        <div className="mt-14 space-y-16 sm:space-y-20">
+        <div className="space-y-16 sm:space-y-20">
           {groups.map(([type, items]) => (
             <div key={type}>
               <h3 className="mb-7 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t-2 border-ink pt-4 font-display font-bold text-[19px] leading-snug text-ink">
@@ -156,6 +150,29 @@ export default function Projects() {
               ))}
             </div>
           </div>
+        </div>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="projetos" className="py-24 sm:py-32">
+      <div className="max-w-6xl mx-auto px-5">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <SectionHead
+            title="Projetos de referência"
+            lead="Alguns dos mais de 1.500 projetos executados em obras comerciais, industriais e residenciais em todo o Brasil."
+          />
+          <Link
+            href="/projetos"
+            className="inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
+          >
+            Página de projetos
+            <ArrowRight size={15} aria-hidden />
+          </Link>
+        </div>
+        <div className="mt-14">
+          <ProjectsBody />
         </div>
       </div>
     </section>

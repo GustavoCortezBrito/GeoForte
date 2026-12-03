@@ -199,14 +199,19 @@ export default function Navbar() {
               l.href === "/#servicos" ? (
                 <ServicesMenu key={l.href} pathname={pathname} />
               ) : (
-                <a key={l.href} href={l.href} className={navItem}>
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={pathname === l.href || pathname.startsWith(`${l.href}/`) ? "page" : undefined}
+                  className={`${navItem} aria-[current=page]:text-ink`}
+                >
                   {l.label}
-                  <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-brand group-hover:w-full transition-[width] duration-300" />
-                </a>
+                  <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-brand group-hover:w-full group-aria-[current=page]:w-full transition-[width] duration-300" />
+                </Link>
               ),
             )}
             <Link
-              href="/#contato"
+              href={isHome ? "/#contato" : "/contato"}
               className="ml-1 px-5 py-2.5 text-[13.5px] font-display font-bold bg-brand hover:bg-brand-deep text-graphite transition-colors"
             >
               Diagnóstico técnico
@@ -237,13 +242,13 @@ export default function Navbar() {
               <div className="px-5 py-3 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain">
                 {navLinks.map((l) => (
                   <div key={l.href} className="border-b border-rule">
-                    <a
+                    <Link
                       href={l.href}
                       onClick={() => setOpen(false)}
                       className="block py-3 text-ink font-display font-medium text-[15px]"
                     >
                       {l.label}
-                    </a>
+                    </Link>
                     {/* As páginas próprias de serviço, logo abaixo de "Serviços" */}
                     {l.href === "/#servicos" && (
                       <ul className="-mt-1 mb-3 ml-1 border-l-2 border-rule">
@@ -264,7 +269,7 @@ export default function Navbar() {
                   </div>
                 ))}
                 <Link
-                  href="/#contato"
+                  href={isHome ? "/#contato" : "/contato"}
                   onClick={() => setOpen(false)}
                   className="block mt-4 mb-2 py-3.5 text-center text-sm font-display font-bold bg-brand text-graphite"
                 >

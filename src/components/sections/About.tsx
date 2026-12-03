@@ -6,7 +6,8 @@ import { companyInfo } from "@/lib/data";
 import { Check } from "lucide-react";
 import SectionHead from "@/components/ui/SectionHead";
 
-export default function About() {
+/** `title`: na página /empresa o H1 já diz "Sobre a Geoforte", então a seção usa outro título. */
+export default function About({ title = "Sobre a Geoforte" }: { title?: string }) {
   return (
     <section id="empresa" className="py-24 sm:py-32 bg-canvas-sunk">
       <div className="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
@@ -43,7 +44,7 @@ export default function About() {
         </motion.div>
 
         <div className="mt-10 lg:mt-0">
-          <SectionHead title="Sobre a Geoforte" />
+          <SectionHead title={title} />
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
