@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 // e os documentos legais (data de atualização escrita na própria página). A
 // home fica sem data, porque não há uma que seja confiável. /marca é noindex e
 // não entra.
-const LEGAL_UPDATED = "2026-12-03";
+const LEGAL_UPDATED = "2026-12-09";
 const SERVICES_UPDATED = "2026-12-01";
 
 export default function sitemap(): MetadataRoute.Sitemap {

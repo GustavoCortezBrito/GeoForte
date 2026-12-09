@@ -35,7 +35,7 @@ export default function PoliticaDePrivacidadePage() {
   return (
     <LegalPage
       title="Política de Privacidade"
-      updatedAt="3 de dezembro de 2026"
+      updatedAt="9 de dezembro de 2026"
       intro={`Esta Política explica quais dados pessoais a ${companyInfo.fullName}, que atua com a marca Geoforte, coleta por meio deste site, para quê, com quem os compartilha e quais direitos você tem sobre eles, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).`}
     >
       <section>
@@ -210,8 +210,8 @@ export default function PoliticaDePrivacidadePage() {
             esse serviço.
           </li>
           <li>
-            <strong>Dados do Google Analytics:</strong> pelo prazo de retenção configurado na
-            ferramenta, de no máximo 14 meses.
+            <strong>Dados do Google Analytics:</strong> por 14 meses, prazo configurado na
+            ferramenta. O prazo dos dados de um visitante recomeça a cada nova visita dele ao site.
           </li>
           <li>
             <strong>Registros técnicos de acesso na hospedagem:</strong> pelo prazo limitado
