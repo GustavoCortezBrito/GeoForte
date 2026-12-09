@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Award, ClipboardList, FileCheck2, Layers } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/ui/PageHero";
@@ -74,10 +74,10 @@ export default function ServicosPage() {
           lead="Do projeto à execução, numa contratação só: a Geoforte desenvolve o projeto executivo e executa a fundação ou a contenção com equipe e equipamentos próprios."
           images={servicePages.map((s) => ({ src: s.cover.src, alt: s.cover.alt, focus: s.cover.focus }))}
           facts={[
-            { term: "Soluções", value: `${services.length} em fundações profundas` },
-            { term: "Escopo", value: "Projeto executivo e execução" },
-            { term: "Responsabilidade", value: "ART no CREA" },
-            { term: "Capacitação", value: "Selo GeoSelos" },
+            { term: "Soluções", value: `${services.length} em fundações profundas`, icon: Layers },
+            { term: "Escopo", value: "Projeto executivo e execução", icon: ClipboardList },
+            { term: "Responsabilidade", value: "ART no CREA", icon: FileCheck2 },
+            { term: "Capacitação", value: "Selo GeoSelos", icon: Award },
           ]}
           actions={<HeroActions />}
         />
@@ -161,16 +161,25 @@ export default function ServicosPage() {
             />
             <div>
               <ul className="grid gap-x-10 border-t-2 border-ink sm:grid-cols-2">
-                {obraAssume.map((it) => (
-                  <li
-                    key={it.title}
-                    className="relative border-b border-rule py-4 pl-6 text-[15.5px] leading-relaxed text-ink-2"
-                  >
-                    <span aria-hidden className="absolute left-0 top-[1.45em] h-2 w-2 border border-ink-3" />
-                    <strong className="font-semibold text-ink">{it.title}: </strong>
-                    {it.text}
-                  </li>
-                ))}
+                {obraAssume.map((it) => {
+                  const Icon = it.icon;
+                  return (
+                    <li
+                      key={it.title}
+                      className="flex items-start gap-4 border-b border-rule py-4 text-[15px] leading-relaxed text-ink-2"
+                    >
+                      {Icon && (
+                        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-rule-strong text-brand">
+                          <Icon size={17} strokeWidth={1.75} aria-hidden />
+                        </span>
+                      )}
+                      <span>
+                        <strong className="block font-display font-bold text-[15.5px] text-ink">{it.title}</strong>
+                        {it.text}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
               <p className="mt-6 text-[13px] leading-relaxed text-ink-3">
                 Em geral, nas propostas de projeto e execução. O escopo de cada obra é definido na
@@ -210,8 +219,8 @@ export default function ServicosPage() {
                     key={s.id}
                     className="grid grid-cols-[auto_1fr] gap-x-5 sm:gap-x-6 py-6 border-b border-rule"
                   >
-                    <span className="mt-0.5 w-11 h-11 flex items-center justify-center border border-rule-strong text-ink">
-                      <Icon size={21} strokeWidth={1.6} aria-hidden />
+                    <span className="mt-0.5 w-12 h-12 flex items-center justify-center border border-rule-strong bg-card text-ink">
+                      <Icon size={28} strokeWidth={1.5} aria-hidden />
                     </span>
                     <div>
                       <h3 className="font-display font-bold text-[17px] leading-snug text-ink">

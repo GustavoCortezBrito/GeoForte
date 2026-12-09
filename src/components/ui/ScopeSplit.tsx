@@ -1,3 +1,4 @@
+import { BadgeCheck, Check, CornerDownRight, HardHat } from "lucide-react";
 import type { ScopeItem } from "@/lib/escopo";
 
 /**
@@ -23,16 +24,17 @@ export default function ScopeSplit({
     return (
       <li
         key={it.title || it.text}
-        className="relative border-b border-rule py-4 pl-6 text-[15.5px] leading-relaxed text-ink-2"
+        className="flex items-start gap-3 border-b border-rule py-4 text-[15.5px] leading-relaxed text-ink-2"
       >
-        <span
-          aria-hidden
-          className={`absolute left-0 top-[1.45em] h-2 w-2 ${
-            filled ? "bg-brand" : "border border-ink-3"
-          }`}
-        />
-        {it.title && <strong className="font-semibold text-ink">{it.title}: </strong>}
-        {it.text}
+        {filled ? (
+          <Check size={17} strokeWidth={2.25} aria-hidden className="mt-[3px] shrink-0 text-brand" />
+        ) : (
+          <CornerDownRight size={17} strokeWidth={1.75} aria-hidden className="mt-[3px] shrink-0 text-ink-3" />
+        )}
+        <span>
+          {it.title && <strong className="font-semibold text-ink">{it.title}: </strong>}
+          {it.text}
+        </span>
       </li>
     );
   };
@@ -41,11 +43,21 @@ export default function ScopeSplit({
     <div>
       <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
         <div>
-          <h3 className="font-display font-bold text-[19px] leading-snug text-ink">{geoforteTitle}</h3>
+          <h3 className="flex items-center gap-3 font-display font-bold text-[19px] leading-snug text-ink">
+            <span className="flex h-9 w-9 items-center justify-center bg-brand text-graphite">
+              <BadgeCheck size={18} strokeWidth={2} aria-hidden />
+            </span>
+            {geoforteTitle}
+          </h3>
           <ul className="mt-4 border-t-2 border-ink">{geoforte.map((i) => row(i, true))}</ul>
         </div>
         <div>
-          <h3 className="font-display font-bold text-[19px] leading-snug text-ink">{obraTitle}</h3>
+          <h3 className="flex items-center gap-3 font-display font-bold text-[19px] leading-snug text-ink">
+            <span className="flex h-9 w-9 items-center justify-center border border-rule-strong text-ink">
+              <HardHat size={18} strokeWidth={1.75} aria-hidden />
+            </span>
+            {obraTitle}
+          </h3>
           <ul className="mt-4 border-t-2 border-ink">{obra.map((i) => row(i, false))}</ul>
         </div>
       </div>

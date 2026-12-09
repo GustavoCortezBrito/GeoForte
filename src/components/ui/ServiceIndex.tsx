@@ -19,8 +19,8 @@ export default function ServiceIndex() {
               href={href}
               className="group flex items-center gap-4 py-4 transition-colors hover:bg-card sm:px-3 sm:-mx-3"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-rule-strong text-ink transition-colors group-hover:border-brand group-hover:bg-brand group-hover:text-graphite">
-                <Icon size={19} strokeWidth={1.6} aria-hidden />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-rule-strong bg-card text-ink transition-colors group-hover:border-brand">
+                <Icon size={25} strokeWidth={1.5} aria-hidden />
               </span>
               <span className="flex-1">
                 <span className="block font-display font-bold text-[15.5px] leading-snug text-ink transition-colors group-hover:text-brand-ink">

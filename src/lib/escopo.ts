@@ -6,8 +6,14 @@ import {
   FlaskConical,
   HardHat,
   HeartPulse,
+  Box,
+  Crosshair,
+  LandPlot,
+  Layers,
   Truck,
+  UserRound,
   Wrench,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -76,30 +82,37 @@ export const obraAssume: ScopeItem[] = [
   {
     title: "Representante no canteiro",
     text: "Alguém da obra para acompanhar os serviços e manter a frente de trabalho liberada.",
+    icon: UserRound,
   },
   {
     title: "Área de trabalho",
     text: "Terreno plano, desimpedido e com acesso livre para os equipamentos.",
+    icon: LandPlot,
   },
   {
     title: "Sondagens",
     text: "Os perfis de sondagem necessários para caracterizar o solo no local da obra.",
+    icon: Layers,
   },
   {
     title: "Água e energia",
     text: "Água e energia elétrica trifásica perto dos pontos de trabalho.",
+    icon: Zap,
   },
   {
     title: "Locação",
     text: "Marcação das estacas ou das cortinas em campo, com referências de nível.",
+    icon: Crosshair,
   },
   {
     title: "Bota-fora",
     text: "Destino do solo retirado nas escavações.",
+    icon: Truck,
   },
   {
     title: "Coroamento",
     text: "Blocos ou vigas de coroamento e o arrasamento das estacas.",
+    icon: Box,
   },
 ];
 

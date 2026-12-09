@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 
 interface SectionHeadProps {
   title: string;
+  /** id do título, para aria-labelledby da seção. */
+  id?: string;
   lead?: string;
   align?: "start" | "center";
   className?: string;
@@ -15,6 +17,7 @@ interface SectionHeadProps {
  */
 export default function SectionHead({
   title,
+  id,
   lead,
   align = "start",
   className = "",
@@ -31,7 +34,7 @@ export default function SectionHead({
         className={`rule-driven ${align === "center" ? "max-w-40 mx-auto" : "max-w-64"}`}
         aria-hidden
       />
-      <h2 className="mt-7 font-display font-bold text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.04] tracking-[-0.03em] text-ink text-balance">
+      <h2 id={id} className="mt-7 font-display font-bold text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.04] tracking-[-0.03em] text-ink text-balance">
         {title}
       </h2>
       {lead && (

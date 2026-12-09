@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, BrickWall, Building2, Camera, Layers, MapPin, type LucideIcon } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/ui/PageHero";
@@ -13,7 +13,7 @@ import { companyInfo, projects, registroPhotos, registroTemas, type Project } fr
 import { servicePages } from "@/lib/servicos";
 
 const description =
-  "Obras de referência da Geoforte Fundações: contenções em cortina de estacas em Salvador, fundações em estacas metálicas e hélice contínua e registros de obra.";
+  "Obras de referência da Geoforte: contenções em cortina de estacas em Salvador, fundações em estacas metálicas e hélice contínua e registros de obra.";
 
 export const metadata: Metadata = {
   title: "Projetos de referência",
@@ -51,6 +51,13 @@ const typeNotes: Record<string, string> = {
     "Cortinas de estacas justapostas, com vigas de coroamento, em terrenos litorâneos e junto a edificações existentes: estacas executadas lado a lado antes da escavação, para conter o terreno dos subsolos.",
   Fundações: "Fundações profundas em estacas metálicas cravadas e em hélice contínua monitorada.",
   Comercial: "Empreendimento comercial na lista de obras de referência da empresa.",
+};
+
+// Ícone de cada grupo na faixa de fatos do topo.
+const typeIcons: Record<string, LucideIcon> = {
+  "Contenção em cortina de estacas justapostas": BrickWall,
+  Fundações: Layers,
+  Comercial: Building2,
 };
 
 const serviceName = (slug?: string) => servicePages.find((s) => s.slug === slug)?.name;
@@ -99,6 +106,7 @@ export default function ProjetosPage() {
           facts={[
             ...groups.map(([type, items]) => ({
               term: type === "Contenção em cortina de estacas justapostas" ? "Contenções" : type,
+              icon: typeIcons[type],
               value: (
                 <a
                   href={`#${anchor(type)}`}
@@ -111,6 +119,7 @@ export default function ProjetosPage() {
             })),
             {
               term: "Registros de obra",
+              icon: Camera,
               value: (
                 <a href="#registros" className="inline-flex items-center gap-1.5 hover:text-brand transition-colors">
                   {registroPhotos.length} fotos
@@ -189,20 +198,23 @@ export default function ProjetosPage() {
 
                 <Gallery
                   label={`Fotos: ${type}`}
-                  aspect={portrait ? "aspect-3/4" : "aspect-4/3"}
-                  columns={portrait ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}
+                  aspect={portrait ? "aspect-3/4" : items.length === 1 ? "aspect-4/3 sm:aspect-16/9" : "aspect-4/3"}
+                  columns={portrait ? "grid-cols-2" : items.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}
                   featureFirst={!portrait && items.length % 2 === 1 && items.length > 1}
-                  sizes={portrait ? "(min-width: 1024px) 340px, 50vw" : "(min-width: 1024px) 340px, 100vw"}
+                  sizes={
+                    portrait
+                      ? "(min-width: 1024px) 340px, 50vw"
+                      : items.length === 1
+                        ? "(min-width: 1024px) 720px, 100vw"
+                        : "(min-width: 1024px) 340px, 100vw"
+                  }
                   photos={items.map((p) => ({
                     src: p.image!,
                     alt: p.alt ?? "",
                     focus: p.focus,
-                    caption: [
-                      p.title,
-                      p.service && !techniques.every((t) => t === p.service) ? serviceName(p.service) : null,
-                    ]
-                      .filter(Boolean)
-                      .join(" · "),
+                    caption: p.title,
+                    note:
+                      [serviceName(p.service), p.location].filter(Boolean).join(" · ") || "Obra de referência",
                   }))}
                 />
               </div>

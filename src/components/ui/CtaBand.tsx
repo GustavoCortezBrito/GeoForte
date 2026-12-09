@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { companyInfo } from "@/lib/data";
+import { mark } from "@/lib/brand";
 
-/** Faixa grafite de fechamento das páginas internas: pedido de diagnóstico e WhatsApp. */
+/**
+ * Faixa grafite de fechamento das páginas internas: pedido de diagnóstico e
+ * WhatsApp, com o símbolo da marca cravado à direita, em escala de obra.
+ */
 export default function CtaBand({
   title = "Tem uma obra em planejamento?",
   lead = "Envie os dados do projeto. A engenharia da Geoforte analisa o seu caso e indica a solução de fundação mais adequada.",
@@ -13,8 +17,35 @@ export default function CtaBand({
   whatsappText?: string;
 }) {
   return (
-    <section className="on-graphite bg-graphite py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto px-5">
+    <section className="on-graphite relative overflow-hidden bg-graphite py-20 sm:py-24">
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(250,250,248,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(250,250,248,0.045) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage: "radial-gradient(80% 140% at 0% 100%, #000 10%, transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute -right-24 top-0 h-[44rem] w-[44rem] rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(239,108,26,0.13) 0%, transparent 62%)" }}
+      />
+      <svg
+        viewBox={mark.viewBox}
+        aria-hidden
+        className="pointer-events-none absolute right-[4%] -top-10 -bottom-24 hidden h-[calc(100%+8.5rem)] w-auto sm:block"
+        fill="none"
+      >
+        <g fill="#ef6c1a" opacity="0.2">
+          <path d={mark.ring} />
+          <rect {...mark.bar} />
+          <path d={mark.pile} />
+        </g>
+      </svg>
+      <div className="relative max-w-6xl mx-auto px-5">
         <div className="rule-driven max-w-64" aria-hidden />
         <h2 className="mt-7 font-display font-bold text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.1] tracking-[-0.025em] text-ink text-balance max-w-[22ch]">
           {title}

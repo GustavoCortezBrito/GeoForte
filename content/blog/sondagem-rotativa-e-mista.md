@@ -1,9 +1,9 @@
 ---
 title: Sondagem rotativa e mista: quando a SPT não é suficiente
-description: Em solos muito resistentes, na presença de rocha ou de matacões, a sondagem à percussão chega ao limite. Entenda o que a sondagem rotativa e a mista acrescentam.
+description: Em solos muito resistentes, com rocha ou matacões, a sondagem à percussão chega ao limite. Entenda o que a sondagem rotativa e a mista acrescentam.
 category: Projeto
 date: 2026-09-26
-seoTitle: Sondagem rotativa e mista: quando a SPT não basta
+seoTitle: Sondagem rotativa e mista: quando usar
 related: sondagem-spt-antes-do-projeto-de-fundacao, estaca-escavada-quando-usar, como-escolher-o-tipo-de-estaca
 image: /images/blog/sondagem-rotativa-e-mista.jpg
 imageAlt: Caixa de madeira com testemunhos de rocha e trechos de solo, com uma sonda rotativa ao fundo

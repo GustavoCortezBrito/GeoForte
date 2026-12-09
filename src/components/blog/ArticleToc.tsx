@@ -38,7 +38,7 @@ export default function ArticleToc({ items }: { items: { id: string; text: strin
   if (items.length < 2) return null;
 
   return (
-    <nav aria-label="Neste artigo" className="sticky top-28">
+    <nav aria-label="Neste artigo">
       <p className="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3">
         Neste artigo
       </p>
@@ -63,7 +63,7 @@ export default function ArticleToc({ items }: { items: { id: string; text: strin
         })}
       </ol>
       <Link
-        href="/#contato"
+        href="/contato#formulario"
         className="mt-8 inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
       >
         Falar com a engenharia

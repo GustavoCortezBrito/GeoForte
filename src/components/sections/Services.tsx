@@ -75,8 +75,8 @@ export default function Services() {
                     className="absolute left-0 -bottom-px h-[2px] w-full bg-brand origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   />
 
-                  <span className="mt-0.5 w-11 h-11 flex items-center justify-center border border-rule-strong text-ink group-hover:bg-brand group-hover:border-brand group-hover:text-graphite transition-colors duration-300">
-                    <Icon size={21} strokeWidth={1.6} aria-hidden />
+                  <span className="mt-0.5 w-12 h-12 flex items-center justify-center border border-rule-strong bg-card text-ink group-hover:border-brand transition-colors duration-300">
+                    <Icon size={28} strokeWidth={1.5} aria-hidden />
                   </span>
 
                   <div className="pr-2">

@@ -1,6 +1,6 @@
 ---
 title: Fundações e vizinhança: como reduzir vibração e ruído na obra
-description: Em áreas urbanas, a execução da fundação precisa respeitar o entorno. Veja as escolhas de técnica, o laudo cautelar e o monitoramento que protegem vizinhos e a obra.
+description: Em áreas urbanas, a fundação precisa respeitar o entorno. Veja as escolhas de técnica, o laudo cautelar e o monitoramento que protegem vizinhos e a obra.
 category: Obra
 date: 2026-10-10
 seoTitle: Fundações e vizinhança: vibração e ruído na obra

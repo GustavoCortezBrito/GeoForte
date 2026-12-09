@@ -1,6 +1,6 @@
 ---
 title: Controle do concreto em estacas: o que é verificado e por quê
-description: Resistência, consistência, volume e rastreabilidade: como o concreto das estacas moldadas no local é controlado para garantir que cada estaca saia como projetada.
+description: Resistência, consistência, volume e rastreabilidade: como o concreto das estacas moldadas no local é controlado para que cada estaca saia como projetada.
 category: Qualidade
 date: 2026-10-14
 seoTitle: Controle do concreto em estacas: o que verificar

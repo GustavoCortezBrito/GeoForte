@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check, MapPin, Phone, Mail } from "lucide-react";
+import { Award, Check, ClipboardList, HardHat, MapPin, Phone, Mail } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/ui/PageHero";
@@ -20,7 +20,7 @@ const description =
   "Conheça a Geoforte Fundações: fundações profundas e contenções do projeto à execução, com equipe e equipamentos próprios e sede em Salvador.";
 
 export const metadata: Metadata = {
-  title: "Sobre a empresa",
+  title: "Empresa de fundações profundas em Salvador",
   description,
   alternates: { canonical: "/empresa" },
   openGraph: {
@@ -50,6 +50,8 @@ const fieldPhotos = [
   {
     src: "/images/obras/trado-helicoidal.jpg",
     alt: "Trado helicoidal contínuo de uma perfuratriz em operação",
+    caption: "Trado helicoidal em operação",
+    note: "Registro de obra",
     focus: "50% 42%",
   },
   campoPhotos.helice1,
@@ -58,14 +60,20 @@ const fieldPhotos = [
   {
     src: "/images/obras/adorato-cabula.jpg",
     alt: "Perfuratriz com trado helicoidal em operação, junto à contenção em concreto",
+    caption: "Adorato Cabula",
+    note: "Obra de referência",
   },
   {
     src: "/images/obras/beach-class-jagauribe.jpg",
     alt: "Bate-estacas e perfis metálicos na frente de trabalho, com edifícios em construção ao fundo",
+    caption: "Beach Class Jagauribe",
+    note: "Obra de referência",
   },
   {
     src: "/images/obras/pocos-carmopolis.jpg",
     alt: "Estaca metálica tubular no bate-estacas, com marcações de comprimento ao longo do fuste",
+    caption: "Poços Carmópolis",
+    note: "Obra de referência",
   },
   campoPhotos.equip4,
 ];
@@ -95,10 +103,10 @@ export default function EmpresaPage() {
           ]}
           caption="Perfuratriz da Geoforte em obra."
           facts={[
-            { term: "Sede", value: `${a.city}, ${a.state}` },
-            { term: "Escopo", value: "Projeto e execução" },
-            { term: "Equipe e equipamentos", value: "Próprios" },
-            { term: "Capacitação", value: "Selo GeoSelos" },
+            { term: "Sede", value: `${a.city}, ${a.state}`, icon: MapPin },
+            { term: "Escopo", value: "Projeto e execução", icon: ClipboardList },
+            { term: "Equipe e equipamentos", value: "Próprios", icon: HardHat },
+            { term: "Capacitação", value: "Selo GeoSelos", icon: Award },
           ]}
           actions={<HeroActions />}
         />

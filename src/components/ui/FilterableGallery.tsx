@@ -23,7 +23,12 @@ export default function FilterableGallery({
   label: string;
 }) {
   const [tema, setTema] = useState("todas");
-  const shown = tema === "todas" ? photos : photos.filter((p) => p.temas.includes(tema));
+  // A linha de apoio da legenda diz a técnica (os temas da foto).
+  const labelOf = (id: string) => temas.find((t) => t.id === id)?.label;
+  const shown = (tema === "todas" ? photos : photos.filter((p) => p.temas.includes(tema))).map((p) => ({
+    ...p,
+    note: p.temas.map(labelOf).filter(Boolean).join(" · ") || p.note,
+  }));
   const options = [
     { id: "todas", label: "Todas", count: photos.length },
     ...temas
@@ -75,7 +80,7 @@ export default function FilterableGallery({
           sizes="(min-width: 1024px) 270px, 50vw"
           photos={shown}
           tail={
-            <div className="on-graphite flex aspect-3/4 flex-col justify-between bg-graphite p-4 sm:p-6">
+            <div className="on-graphite flex h-full min-h-64 flex-col justify-between bg-graphite p-4 sm:p-6">
               <div>
                 <div className="rule-driven max-w-24" aria-hidden />
                 <p className="mt-4 font-display text-[15px] font-bold leading-snug text-ink text-balance sm:text-[1.2rem]">

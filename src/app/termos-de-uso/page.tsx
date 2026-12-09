@@ -8,7 +8,7 @@ const description =
   "Termos de uso do site da Geoforte Fundações: navegação, conteúdo do blog, propriedade intelectual, créditos de imagens e pedido de diagnóstico.";
 
 export const metadata: Metadata = {
-  title: "Termos de Uso",
+  title: "Termos de Uso do site",
   description,
   alternates: { canonical: "/termos-de-uso" },
   openGraph: {

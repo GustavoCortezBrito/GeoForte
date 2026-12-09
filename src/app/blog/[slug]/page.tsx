@@ -9,6 +9,7 @@ import Markdown from "@/components/blog/Markdown";
 import PostCover from "@/components/blog/PostCover";
 import PostCard from "@/components/blog/PostCard";
 import ArticleToc from "@/components/blog/ArticleToc";
+import ShareBar from "@/components/blog/ShareBar";
 import { companyInfo } from "@/lib/data";
 import { formatDate, getAllPosts, getPost, getRelated } from "@/lib/blog";
 import { outline } from "@/lib/blog-shared";
@@ -158,12 +159,19 @@ export default async function PostPage({ params }: Props) {
 
           <div className="max-w-6xl mx-auto px-5 mt-12 sm:mt-14 pb-24 grid gap-x-16 lg:grid-cols-[13rem_minmax(0,1fr)]">
             <aside className="hidden lg:block">
-              <ArticleToc items={toc} />
+              <div className="sticky top-28 space-y-10">
+                <ArticleToc items={toc} />
+                <ShareBar url={`${SITE_URL}/blog/${post.slug}`} title={post.title} compact />
+              </div>
             </aside>
 
             <div className="max-w-[68ch]">
               <div className={articleBody}>
                 <Markdown source={post.body} />
+              </div>
+
+              <div className="mt-14 border-t border-rule pt-6">
+                <ShareBar url={`${SITE_URL}/blog/${post.slug}`} title={post.title} />
               </div>
 
               <aside className="on-graphite mt-16 bg-graphite p-7 sm:p-9">
@@ -176,7 +184,7 @@ export default async function PostPage({ params }: Props) {
                   de fundação mais adequada.
                 </p>
                 <Link
-                  href="/#contato"
+                  href="/contato#formulario"
                   className="group mt-6 inline-flex items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
                 >
                   Solicitar diagnóstico técnico

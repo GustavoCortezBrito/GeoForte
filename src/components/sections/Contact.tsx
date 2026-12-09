@@ -88,7 +88,11 @@ function Field({
   );
 }
 
-export default function Contact() {
+/**
+ * Formulário de diagnóstico (envia para /api/contato). Usado na faixa grafite da
+ * home (Contact) e na página /contato; `className` define a moldura do cartão.
+ */
+export function ContactForm({ className = "" }: { className?: string }) {
   const {
     register,
     handleSubmit,
@@ -133,115 +137,13 @@ export default function Contact() {
   };
 
   return (
-    <section id="contato" className="on-graphite bg-graphite py-24 sm:py-28">
-      <div className="max-w-6xl mx-auto px-5">
-        <SectionHead
-          title="Solicite seu diagnóstico técnico"
-          lead="Envie os dados da obra e receba uma análise técnica detalhada com o dimensionamento otimizado da sua fundação."
-        />
-
-        <div className="mt-14 grid lg:grid-cols-[340px_1fr] gap-8 lg:gap-12 items-start">
-          <motion.aside
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:sticky lg:top-28"
-          >
-            <a
-              href={`https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(
-                "Olá! Gostaria de solicitar um diagnóstico técnico com a Geoforte.",
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 w-full py-4 bg-[#25d366] hover:bg-[#1eb85a] text-graphite text-[15px] font-display font-bold transition-colors"
-            >
-              <MessageCircle size={18} aria-hidden />
-              Falar agora no WhatsApp
-            </a>
-
-            {/* Fotos reais do complexo onde fica o escritório (não de um bloco específico). */}
-            <figure className="mt-8">
-              <div className="grid grid-cols-2 gap-3">
-                {officePhotos.map((p) => (
-                  <div key={p.src} className="relative aspect-3/4 overflow-hidden bg-card">
-                    <Image
-                      src={p.src}
-                      alt={p.alt}
-                      fill
-                      sizes="(min-width: 1024px) 164px, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-              <figcaption className="mt-3 text-ink-3 text-[13px] leading-snug">
-                Hangar Business Park, onde fica o nosso escritório
-              </figcaption>
-            </figure>
-
-            <dl className="mt-6">
-              <div className="py-5 border-t border-rule">
-                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
-                  <MapPin size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
-                  Sede administrativa
-                </dt>
-                <dd className="mt-1.5 pl-[31px]">
-                    <a
-                      href={googleMapsUrl()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-ink-2 hover:text-brand-ink transition-colors text-sm leading-relaxed"
-                    >
-                      {companyInfo.address.street}
-                      <br />
-                      {companyInfo.address.complement}
-                      <br />
-                      {companyInfo.address.neighborhood}, {companyInfo.address.city} –{" "}
-                      {companyInfo.address.state}
-                    </a>
-                  </dd>
-              </div>
-
-              <div className="py-5 border-t border-rule">
-                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
-                  <Phone size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
-                  Central telefônica
-                </dt>
-                <dd className="mt-1.5 pl-[31px]">
-                    <a
-                      href={`tel:+55${companyInfo.phone.replace(/\D/g, "")}`}
-                      className="text-ink text-[15px] font-display font-medium hover:text-brand transition-colors tabular-nums"
-                    >
-                      {companyInfo.phone}
-                    </a>
-                  </dd>
-              </div>
-
-              <div className="py-5 border-t border-b border-rule">
-                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
-                  <Mail size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
-                  E-mail comercial
-                </dt>
-                <dd className="mt-1.5 pl-[31px]">
-                    <a
-                      href={`mailto:${companyInfo.email}`}
-                      className="text-ink text-[15px] font-display font-medium hover:text-brand transition-colors break-words"
-                    >
-                      {companyInfo.email}
-                    </a>
-                  </dd>
-              </div>
-            </dl>
-          </motion.aside>
-
           <motion.form
             onSubmit={handleSubmit(onSubmit)}
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ delay: 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="relative bg-card p-7 sm:p-10 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.35)]"
+            className={`relative bg-card p-7 sm:p-10 ${className}`}
           >
             <input
               type="text"
@@ -388,6 +290,114 @@ export default function Contact() {
               </AnimatePresence>
             </div>
           </motion.form>
+  );
+}
+
+export default function Contact() {
+  return (
+    <section id="contato" className="on-graphite bg-graphite py-24 sm:py-28">
+      <div className="max-w-6xl mx-auto px-5">
+        <SectionHead
+          title="Solicite seu diagnóstico técnico"
+          lead="Envie os dados da obra e receba uma análise técnica detalhada com o dimensionamento otimizado da sua fundação."
+        />
+
+        <div className="mt-14 grid lg:grid-cols-[340px_1fr] gap-8 lg:gap-12 items-start">
+          <motion.aside
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:sticky lg:top-28"
+          >
+            <a
+              href={`https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(
+                "Olá! Gostaria de solicitar um diagnóstico técnico com a Geoforte.",
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2.5 w-full py-4 bg-[#25d366] hover:bg-[#1eb85a] text-graphite text-[15px] font-display font-bold transition-colors"
+            >
+              <MessageCircle size={18} aria-hidden />
+              Falar agora no WhatsApp
+            </a>
+
+            {/* Fotos reais do complexo onde fica o escritório (não de um bloco específico). */}
+            <figure className="mt-8">
+              <div className="grid grid-cols-2 gap-3">
+                {officePhotos.map((p) => (
+                  <div key={p.src} className="relative aspect-3/4 overflow-hidden bg-card">
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      fill
+                      sizes="(min-width: 1024px) 164px, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+              <figcaption className="mt-3 text-ink-3 text-[13px] leading-snug">
+                Hangar Business Park, onde fica o nosso escritório
+              </figcaption>
+            </figure>
+
+            <dl className="mt-6">
+              <div className="py-5 border-t border-rule">
+                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
+                  <MapPin size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
+                  Sede administrativa
+                </dt>
+                <dd className="mt-1.5 pl-[31px]">
+                    <a
+                      href={googleMapsUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ink-2 hover:text-brand-ink transition-colors text-sm leading-relaxed"
+                    >
+                      {companyInfo.address.street}
+                      <br />
+                      {companyInfo.address.complement}
+                      <br />
+                      {companyInfo.address.neighborhood}, {companyInfo.address.city} –{" "}
+                      {companyInfo.address.state}
+                    </a>
+                  </dd>
+              </div>
+
+              <div className="py-5 border-t border-rule">
+                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
+                  <Phone size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
+                  Central telefônica
+                </dt>
+                <dd className="mt-1.5 pl-[31px]">
+                    <a
+                      href={`tel:+55${companyInfo.phone.replace(/\D/g, "")}`}
+                      className="text-ink text-[15px] font-display font-medium hover:text-brand transition-colors tabular-nums"
+                    >
+                      {companyInfo.phone}
+                    </a>
+                  </dd>
+              </div>
+
+              <div className="py-5 border-t border-b border-rule">
+                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
+                  <Mail size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
+                  E-mail comercial
+                </dt>
+                <dd className="mt-1.5 pl-[31px]">
+                    <a
+                      href={`mailto:${companyInfo.email}`}
+                      className="text-ink text-[15px] font-display font-medium hover:text-brand transition-colors break-words"
+                    >
+                      {companyInfo.email}
+                    </a>
+                  </dd>
+              </div>
+            </dl>
+          </motion.aside>
+
+          <ContactForm className="shadow-[0_30px_60px_-24px_rgba(0,0,0,0.35)]" />
         </div>
       </div>
     </section>

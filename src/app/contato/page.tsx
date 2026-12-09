@@ -1,16 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  CalendarRange,
+  Check,
+  ClipboardList,
+  Clock,
+  Compass,
+  HardHat,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Mountain,
+  Phone,
+  type LucideIcon,
+} from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import PageHero from "@/components/ui/PageHero";
-import HeroActions from "@/components/ui/HeroActions";
-import SectionTitle from "@/components/ui/SectionTitle";
-import ProcessSteps from "@/components/ui/ProcessSteps";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import Gallery from "@/components/ui/Gallery";
 import ChecklistGroups from "@/components/ui/ChecklistGroups";
 import FaqList from "@/components/ui/FaqList";
-import Contact from "@/components/sections/Contact";
-import { companyInfo } from "@/lib/data";
+import { ContactForm } from "@/components/sections/Contact";
+import { companyInfo, googleMapsUrl, officePhotos } from "@/lib/data";
+import { mark } from "@/lib/brand";
 
 const description =
   "Fale com a engenharia da Geoforte Fundações em Salvador: como funciona o diagnóstico técnico, o que enviar, WhatsApp, telefone e e-mail.";
@@ -36,14 +51,12 @@ export const metadata: Metadata = {
   },
 };
 
-const h2 =
-  "font-display font-bold text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.1] tracking-[-0.025em] text-ink text-balance";
-
 // O que enviar: o mesmo roteiro do artigo "Checklist: o que ter em mãos antes de
 // contratar a fundação" (content/blog/checklist-antes-de-contratar-fundacoes.md).
 const checklist = [
   {
     title: "Terreno",
+    icon: Mountain,
     items: [
       {
         label: "Sondagem",
@@ -58,6 +71,7 @@ const checklist = [
   },
   {
     title: "Projeto",
+    icon: Compass,
     items: [
       {
         label: "Cargas da estrutura",
@@ -75,6 +89,7 @@ const checklist = [
   },
   {
     title: "Canteiro e entorno",
+    icon: HardHat,
     items: [
       {
         label: "Acesso",
@@ -97,6 +112,7 @@ const checklist = [
   },
   {
     title: "Prazo e escopo",
+    icon: CalendarRange,
     items: [
       { label: "Cronograma", text: "a data de início desejada e os marcos que dependem da fundação." },
       {
@@ -195,87 +211,279 @@ const faq = [
   },
 ];
 
+const h2 =
+  "font-display font-bold text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.1] tracking-[-0.025em] text-ink text-balance";
+
+const tel = `tel:+55${companyInfo.phone.replace(/\D/g, "")}`;
+const whatsapp = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(
+  "Olá! Gostaria de solicitar um diagnóstico técnico com a Geoforte.",
+)}`;
+const addr = companyInfo.address;
+
+// Os quatro caminhos para falar com a engenharia, do mais rápido ao mais completo.
+const channels: {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  action: string;
+  href: string;
+  external?: boolean;
+}[] = [
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: "Conversa direta",
+    action: "Abrir conversa",
+    href: whatsapp,
+    external: true,
+  },
+  { icon: Phone, label: "Telefone", value: companyInfo.phone, action: "Ligar", href: tel },
+  {
+    icon: Mail,
+    label: "E-mail",
+    value: companyInfo.email,
+    action: "Escrever",
+    href: `mailto:${companyInfo.email}`,
+  },
+  {
+    icon: ClipboardList,
+    label: "Formulário",
+    value: "Diagnóstico técnico",
+    action: "Enviar os dados da obra",
+    href: "#formulario",
+  },
+];
+
+const steps = [
+  {
+    title: "Você envia os dados",
+    text: "Pelo formulário ou pelo WhatsApp: a obra, a sondagem e o que mais já tiver.",
+  },
+  {
+    title: "A engenharia analisa",
+    text: "Projeto, cargas e subsolo, para definir a técnica e a abordagem de execução.",
+  },
+  {
+    title: "Você recebe a indicação",
+    text: "A solução recomendada e, se fizer sentido, a proposta comercial, formalizada à parte.",
+  },
+];
+
+// Os itens que mais pesam na análise (resumo do checklist completo, mais abaixo).
+const essentials = [
+  "Relatório de sondagem",
+  "Cargas da estrutura, por pilar",
+  "Projeto de fundação, se já existir",
+  "Profundidade da escavação, em contenções",
+  "Acesso e área livre para os equipamentos",
+];
+
 export default function ContatoPage() {
   return (
     <>
       <Navbar />
       <main>
-        <PageHero
-          crumbs={[{ name: "Início", href: "/" }, { name: "Contato" }]}
-          title="Fale com a engenharia"
-          accent="engenharia"
-          lead="Conte o que você vai construir. A engenharia da Geoforte analisa o projeto e o subsolo e indica a solução de fundação mais adequada."
-          images={[
-            {
-              src: "/images/obras/hangar-jardim.jpg",
-              alt: "Prédios envidraçados e jardim do Hangar Business Park",
-              focus: "50% 45%",
-            },
-          ]}
-          caption="Hangar Business Park, o complexo onde fica o escritório."
-          facts={[
-            {
-              term: "Telefone",
-              value: (
-                <a
-                  href={`tel:+55${companyInfo.phone.replace(/\D/g, "")}`}
-                  className="tabular-nums hover:text-brand transition-colors"
-                >
-                  {companyInfo.phone}
-                </a>
-              ),
-            },
-            {
-              term: "E-mail",
-              value: (
-                <a href={`mailto:${companyInfo.email}`} className="break-all hover:text-brand transition-colors">
-                  {companyInfo.email}
-                </a>
-              ),
-            },
-            { term: "Escritório", value: `Hangar Business Park, ${companyInfo.address.city}` },
-            { term: "Quem responde", value: "A engenharia da Geoforte" },
-          ]}
-          actions={
-            <HeroActions
-              primaryHref="#contato"
-              primaryLabel="Enviar os dados da obra"
-              whatsappText="Olá! Gostaria de solicitar um diagnóstico técnico com a Geoforte."
-            />
-          }
-        />
+        {/* 1 · Abertura com os canais de contato */}
+        <section className="on-graphite relative overflow-hidden bg-graphite pt-28 pb-16 sm:pt-32 sm:pb-20">
+          <svg
+            viewBox={mark.viewBox}
+            aria-hidden
+            className="pointer-events-none absolute -right-24 -top-10 h-[125%] w-auto opacity-[0.06]"
+            fill="#ef6c1a"
+          >
+            <path d={mark.ring} />
+            <rect {...mark.bar} />
+            <path d={mark.pile} />
+          </svg>
 
-        {/* Etapas do diagnóstico */}
-        <section aria-labelledby="como-funciona" className="max-w-6xl mx-auto px-5 py-20 sm:py-24">
-          <SectionTitle
-            id="como-funciona"
-            title="Como funciona o diagnóstico"
-            lead="Três passos entre o primeiro contato e a indicação da solução."
-          />
-          <div className="mt-12">
-            <ProcessSteps
-              steps={[
-                {
-                  title: "Você envia os dados",
-                  text: "Pelo formulário abaixo ou pelo WhatsApp: a obra, a sondagem e o que mais já tiver.",
-                },
-                {
-                  title: "A engenharia analisa",
-                  text: "Projeto, cargas e subsolo, para definir a técnica e a abordagem de execução.",
-                },
-                {
-                  title: "Você recebe a indicação",
-                  text: "A solução recomendada e, se fizer sentido, a proposta comercial, formalizada à parte.",
-                },
-              ]}
+          <div className="relative max-w-6xl mx-auto px-5">
+            <Breadcrumbs items={[{ name: "Início", href: "/" }, { name: "Contato" }]} />
+            <div className="mt-10 grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
+              <div>
+                <div className="rule-driven max-w-64" aria-hidden />
+                <h1 className="mt-7 font-display font-bold text-[clamp(2.6rem,6vw,4.4rem)] leading-[1.02] tracking-[-0.035em] text-ink text-balance">
+                  Fale com a <span className="text-brand">engenharia</span>
+                </h1>
+                <p className="mt-6 max-w-[46ch] text-ink-2 text-[17px] leading-relaxed">
+                  Conte o que você vai construir. A engenharia da Geoforte analisa o projeto e o
+                  subsolo e indica a solução de fundação mais adequada.
+                </p>
+                <p className="mt-6 inline-flex items-center gap-2 font-display font-semibold text-[13.5px] text-ink">
+                  <Clock size={15} strokeWidth={2} aria-hidden className="text-brand" />
+                  Resposta da engenharia em até 1 dia útil
+                </p>
+              </div>
+
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {channels.map((c) => {
+                  const Icon = c.icon;
+                  return (
+                    <li key={c.label}>
+                      <a
+                        href={c.href}
+                        {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="group relative flex h-full items-center gap-4 overflow-hidden border border-rule bg-graphite-raised p-4 transition-colors hover:border-rule-strong sm:flex-col sm:items-stretch sm:gap-5 sm:p-5"
+                      >
+                        <span className="flex items-start justify-between gap-4">
+                          <span className="flex h-11 w-11 items-center justify-center bg-graphite text-brand">
+                            <Icon size={20} strokeWidth={1.75} aria-hidden />
+                          </span>
+                          <ArrowUpRight
+                            size={18}
+                            aria-hidden
+                            className="hidden text-ink-3 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand sm:block"
+                          />
+                        </span>
+                        <span className="block min-w-0 flex-1">
+                          <span className="block font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3">
+                            {c.label}
+                          </span>
+                          <span className="mt-1 block break-words font-display font-bold text-[16px] sm:mt-1.5 sm:text-[17px] leading-snug text-ink tabular-nums">
+                            {c.value}
+                          </span>
+                          <span className="mt-1 hidden text-[13.5px] text-ink-2 group-hover:text-ink transition-colors sm:block">
+                            {c.action}
+                          </span>
+                        </span>
+                        <ArrowUpRight size={18} aria-hidden className="shrink-0 text-ink-3 sm:hidden" />
+                        <span
+                          aria-hidden
+                          className="absolute inset-x-0 bottom-0 h-[2px] bg-brand origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+                        />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 2 · Formulário na faixa grafite, como na home, com o passo a passo ao lado */}
+        <section
+          id="formulario"
+          aria-labelledby="formulario-titulo"
+          className="on-graphite scroll-mt-20 border-t border-rule bg-graphite py-20 sm:py-24"
+        >
+          <div className="max-w-6xl mx-auto px-5 grid gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <div>
+              <div className="rule-driven max-w-64" aria-hidden />
+              <h2 id="formulario-titulo" className={`mt-7 ${h2}`}>
+                Envie os dados da obra
+              </h2>
+              <p className="mt-4 max-w-[56ch] text-ink-2 text-[16px] leading-relaxed">
+                Os campos com * são obrigatórios. Se ainda não tiver a sondagem ou o projeto,
+                envie o que já tem: a engenharia orienta o resto.
+              </p>
+              <div className="mt-10">
+                <ContactForm className="shadow-[0_30px_60px_-24px_rgba(0,0,0,0.45)]" />
+              </div>
+            </div>
+
+            <aside className="lg:sticky lg:top-28 lg:self-start">
+              <h3 className="font-display font-bold text-[19px] leading-snug text-ink">
+                Como funciona o diagnóstico
+              </h3>
+              <ol className="mt-6 border-t-2 border-ink">
+                {steps.map((s, i) => (
+                  <li key={s.title} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-2 border-b border-rule py-5">
+                    <span className="font-display font-bold text-[22px] leading-none tabular-nums text-brand-ink">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>
+                      <span className="block font-display font-bold text-[15.5px] text-ink">{s.title}</span>
+                      <span className="mt-1.5 block text-[14.5px] leading-relaxed text-ink-2">{s.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-10 bg-canvas-sunk p-6">
+                <p className="font-display font-bold text-[15.5px] text-ink">O que mais ajuda na análise</p>
+                <ul className="mt-4 space-y-2.5">
+                  {essentials.map((e) => (
+                    <li key={e} className="flex items-start gap-2.5 text-[14.5px] leading-snug text-ink-2">
+                      <Check size={16} strokeWidth={2.25} aria-hidden className="mt-0.5 shrink-0 text-brand-ink" />
+                      {e}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#o-que-enviar"
+                  className="mt-5 inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
+                >
+                  Ver a lista completa
+                  <ArrowDown size={14} aria-hidden />
+                </a>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        {/* 3 · Onde estamos */}
+        <section aria-labelledby="escritorio" className="bg-canvas-sunk border-t border-rule py-20 sm:py-24">
+          <div className="max-w-6xl mx-auto px-5 grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+            <div>
+              <div className="rule-driven max-w-64" aria-hidden />
+              <h2 id="escritorio" className={`mt-7 ${h2}`}>
+                Onde estamos
+              </h2>
+              <address className="mt-6 not-italic">
+                <p className="font-display font-bold text-[17px] text-ink">{addr.complement}</p>
+                <p className="mt-1 text-[15.5px] leading-relaxed text-ink-2">
+                  {addr.street}
+                  <br />
+                  {addr.neighborhood}, {addr.city} – {addr.state}
+                  <br />
+                  CEP {addr.cep}
+                </p>
+              </address>
+              <dl className="mt-7 border-t-2 border-ink">
+                <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3">
+                  <dt className="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3">Telefone</dt>
+                  <dd>
+                    <a href={tel} className="font-display font-semibold text-[15px] text-ink tabular-nums hover:text-brand-ink transition-colors">
+                      {companyInfo.phone}
+                    </a>
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3">
+                  <dt className="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3">E-mail</dt>
+                  <dd>
+                    <a href={`mailto:${companyInfo.email}`} className="font-display font-semibold text-[15px] text-ink break-all hover:text-brand-ink transition-colors">
+                      {companyInfo.email}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+              <a
+                href={googleMapsUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2.5 border border-rule-strong px-5 py-3.5 font-display font-semibold text-[14px] text-ink hover:border-ink transition-colors"
+              >
+                <MapPin size={16} aria-hidden className="text-brand-ink" />
+                Abrir no Google Maps
+              </a>
+            </div>
+
+            {/* Fotos reais do complexo onde fica o escritório (não de um bloco específico). */}
+            <Gallery
+              label="Fotos do Hangar Business Park"
+              aspect="aspect-4/5"
+              columns="grid-cols-2"
+              sizes="(min-width: 1024px) 330px, 50vw"
+              photos={officePhotos.map((p, i) => ({
+                ...p,
+                caption: i === 0 ? "Hangar Business Park" : "Área externa do complexo",
+                note: "Onde fica o escritório",
+              }))}
             />
           </div>
         </section>
 
-        <Contact />
-
-        {/* O que ter em mãos */}
-        <section aria-labelledby="o-que-enviar" className="py-20 sm:py-24">
+        {/* 4 · O que ter em mãos */}
+        <section aria-labelledby="o-que-enviar" className="scroll-mt-20 py-20 sm:py-24">
           <div className="max-w-6xl mx-auto px-5">
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
               <div>
@@ -302,7 +510,7 @@ export default function ContatoPage() {
           </div>
         </section>
 
-        {/* Perguntas frequentes */}
+        {/* 5 · Perguntas frequentes */}
         <section
           aria-labelledby="perguntas"
           className="bg-canvas-sunk border-t border-rule py-20 sm:py-24"
@@ -313,6 +521,13 @@ export default function ContatoPage() {
               <h2 id="perguntas" className={`mt-7 ${h2}`}>
                 Perguntas frequentes
               </h2>
+              <p className="mt-4 text-ink-2 text-[15.5px] leading-relaxed">
+                Não achou a resposta?{" "}
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-ink underline underline-offset-4">
+                  Pergunte no WhatsApp
+                </a>
+                .
+              </p>
             </div>
             <FaqList items={faq} />
           </div>

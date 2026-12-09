@@ -1,3 +1,18 @@
+import {
+  Activity,
+  AudioWaveform,
+  Clock,
+  Columns3,
+  Compass,
+  Component,
+  Drill,
+  Droplets,
+  Gauge,
+  Hammer,
+  RectangleHorizontal,
+  Ruler,
+  type LucideIcon,
+} from "lucide-react";
 import { campoPhotos } from "@/lib/data";
 
 /**
@@ -11,8 +26,12 @@ export interface ServicePhoto {
   src: string;
   /** Descreve só o que se vê na foto. */
   alt: string;
-  /** Nome da obra, quando conhecido. */
+  /** Nome da obra, quando conhecido, ou uma descrição curta do que se vê. */
   caption?: string;
+  /** Linha de apoio: local da obra ou "Registro de obra". */
+  note?: string;
+  /** Ponto da foto que não pode sair do recorte. */
+  focus?: string;
 }
 
 export interface ServicePage {
@@ -25,7 +44,7 @@ export interface ServicePage {
   description: string;
   intro: string;
   /** Ficha curta do topo da página (termo e valor), tirada do próprio conteúdo. */
-  facts: { term: string; value: string }[];
+  facts: { term: string; value: string; icon?: LucideIcon }[];
   cover: ServicePhoto & { focus?: string };
   steps: { title: string; text: string }[];
   when: string[];
@@ -51,10 +70,10 @@ export const servicePages: ServicePage[] = [
     intro:
       "A Geoforte executa estacas hélice contínua com monitoramento eletrônico em tempo real, uma técnica de alta produtividade, indicada para obras urbanas pelo controle de vibração e ruído. Com sede em Salvador, a empresa atua em fundações desde 1995.",
     facts: [
-      { term: "Execução", value: "Trado contínuo e concreto bombeado" },
-      { term: "Registro", value: "Monitoramento eletrônico de cada estaca" },
-      { term: "Vibração", value: "Baixa, sem cravação por impacto" },
-      { term: "Lençol freático", value: "Funciona com nível d'água alto" },
+      { term: "Execução", value: "Trado contínuo e concreto bombeado", icon: Drill },
+      { term: "Registro", value: "Monitoramento eletrônico de cada estaca", icon: Activity },
+      { term: "Vibração", value: "Baixa, sem cravação por impacto", icon: AudioWaveform },
+      { term: "Lençol freático", value: "Funciona com nível d'água alto", icon: Droplets },
     ],
     cover: {
       src: "/images/obras/trado-helicoidal.jpg",
@@ -112,15 +131,20 @@ export const servicePages: ServicePage[] = [
       {
         src: "/images/obras/perfuratriz-geoforte.jpg",
         alt: "Perfuratriz com a marca Geoforte e trado helicoidal, com a equipe de capacete em volta",
+        caption: "Perfuratriz da Geoforte com trado helicoidal",
+        note: "Registro de obra",
       },
       {
         src: "/images/obras/adorato-cabula.jpg",
         alt: "Perfuratriz com trado helicoidal em operação, junto à contenção em concreto",
         caption: "Adorato Cabula",
+        note: "Obra de referência",
       },
       {
         src: "/images/obras/registro-perfuratriz-cortina.jpg",
         alt: "Perfuratriz com trado helicoidal diante de uma cortina de estacas, junto a uma encosta",
+        caption: "Perfuratriz diante da cortina de estacas",
+        note: "Registro de obra",
       },
       campoPhotos.helice1,
     ],
@@ -166,10 +190,10 @@ export const servicePages: ServicePage[] = [
     intro:
       "A cortina de estacas justapostas é uma parede de estacas executadas lado a lado antes da escavação, para conter o terreno em subsolos e divisas. A Geoforte desenvolve o projeto executivo geotécnico e executa a contenção, com obras realizadas em Salvador.",
     facts: [
-      { term: "Quando", value: "Antes de escavar o subsolo" },
-      { term: "Estacas", value: "Lado a lado, em geral hélice contínua" },
-      { term: "Topo", value: "Unido por viga de coroamento" },
-      { term: "Projeto", value: "Executivo geotécnico pela Geoforte" },
+      { term: "Quando", value: "Antes de escavar o subsolo", icon: Clock },
+      { term: "Estacas", value: "Lado a lado, em geral hélice contínua", icon: Columns3 },
+      { term: "Topo", value: "Unido por viga de coroamento", icon: RectangleHorizontal },
+      { term: "Projeto", value: "Executivo geotécnico pela Geoforte", icon: Compass },
     ],
     cover: {
       src: "/images/obras/mana-kai-cortina.jpg",
@@ -232,16 +256,20 @@ export const servicePages: ServicePage[] = [
       {
         src: "/images/obras/nouvelle-blues.jpg",
         alt: "Execução da cortina de estacas junto a edificações vizinhas",
-        caption: "Nouvelle Blues, Salvador",
+        caption: "Nouvelle Blues",
+        note: "Salvador, BA",
       },
       {
         src: "/images/obras/imbui-class.jpg",
         alt: "Cortina de estacas concluída em planta curva",
-        caption: "Imbuí Class, Salvador",
+        caption: "Imbuí Class",
+        note: "Salvador, BA",
       },
       {
         src: "/images/obras/registro-cortina-1.jpg",
         alt: "Cortina de estacas com viga de concreto no topo e armação montada a meia altura",
+        caption: "Cortina de estacas com viga de coroamento",
+        note: "Registro de obra",
       },
     ],
     faq: [
@@ -282,14 +310,14 @@ export const servicePages: ServicePage[] = [
     title: "Estacas metálicas cravadas",
     seoTitle: "Estacas metálicas cravadas em Salvador",
     description:
-      "Estacas metálicas cravadas em Salvador, em perfis e tubos de aço: como são executadas, quando usar, cuidados com corrosão e vibração e como pedir um diagnóstico.",
+      "Estacas metálicas cravadas em Salvador, em perfis e tubos de aço: como são executadas, quando usar e os cuidados com corrosão e vibração.",
     intro:
       "Perfis e tubos de aço cravados até a profundidade em que o solo oferece resistência. É uma solução versátil para locais de acesso difícil e para quando o comprimento precisa ser ajustado em campo. A Geoforte atende a partir de Salvador.",
     facts: [
-      { term: "Material", value: "Perfis e tubos de aço" },
-      { term: "Execução", value: "Cravação por martelo" },
-      { term: "Controle", value: "Nega e repique em cada estaca" },
-      { term: "Comprimento", value: "Ajustado em campo, com emendas" },
+      { term: "Material", value: "Perfis e tubos de aço", icon: Component },
+      { term: "Execução", value: "Cravação por martelo", icon: Hammer },
+      { term: "Controle", value: "Nega e repique em cada estaca", icon: Gauge },
+      { term: "Comprimento", value: "Ajustado em campo, com emendas", icon: Ruler },
     ],
     cover: {
       src: "/images/obras/pocos-carmopolis.jpg",
@@ -353,11 +381,13 @@ export const servicePages: ServicePage[] = [
         src: "/images/obras/beach-class-jagauribe.jpg",
         alt: "Bate-estacas e perfis metálicos na frente de trabalho, com edifícios em construção ao fundo",
         caption: "Beach Class Jagauribe",
+        note: "Obra de referência",
       },
       {
         src: "/images/obras/villaggio-jardins.jpg",
         alt: "Equipamentos com torre e perfis metálicos cravados na frente de trabalho",
         caption: "Villaggio Jardins",
+        note: "Obra de referência",
       },
     ],
     faq: [

@@ -14,7 +14,7 @@ const links = [
   { href: "/", label: "Página inicial" },
   { href: "/#servicos", label: "Serviços e tecnologias" },
   { href: "/blog", label: "Blog" },
-  { href: "/#contato", label: "Fale conosco" },
+  { href: "/contato", label: "Fale conosco" },
 ];
 
 /** 404 em português, com saídas úteis. O status 404 e o noindex vêm do Next. */

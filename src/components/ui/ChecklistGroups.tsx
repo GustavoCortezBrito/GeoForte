@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { Check } from "lucide-react";
+import { Check, type LucideIcon } from "lucide-react";
 
 export interface ChecklistGroup {
   title: string;
+  icon?: LucideIcon;
   items: { label: string; text: ReactNode }[];
 }
 
@@ -16,7 +17,14 @@ export default function ChecklistGroups({ groups }: { groups: ChecklistGroup[] }
     <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
       {groups.map((g) => (
         <div key={g.title} className="border-t-2 border-ink pt-5">
-          <h3 className="font-display font-bold text-[19px] leading-snug text-ink">{g.title}</h3>
+          <h3 className="flex items-center gap-3 font-display font-bold text-[19px] leading-snug text-ink">
+            {g.icon && (
+              <span className="flex h-9 w-9 items-center justify-center bg-graphite text-brand">
+                <g.icon size={18} strokeWidth={1.75} aria-hidden />
+              </span>
+            )}
+            {g.title}
+          </h3>
           <ul className="mt-3">
             {g.items.map((it) => (
               <li

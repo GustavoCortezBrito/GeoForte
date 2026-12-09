@@ -49,7 +49,14 @@ const nextConfig: NextConfig = {
   // versões geradas das fotos delas em /_img/<largura>/propostas.
   async headers() {
     const privado = [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }];
+    const seguranca = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+    ];
     return [
+      { source: "/:path*", headers: seguranca },
       { source: "/propostas/:path*", headers: privado },
       { source: "/_img/:largura/propostas/:path*", headers: privado },
     ];

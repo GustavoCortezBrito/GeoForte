@@ -2,14 +2,39 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Search, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Compass,
+  Drill,
+  HardHat,
+  Layers,
+  LayoutGrid,
+  Search,
+  ShieldCheck,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import PostCard from "@/components/blog/PostCard";
 import PostCover from "@/components/blog/PostCover";
-import { formatDate, normalize, themeRank, type PostMeta } from "@/lib/blog-shared";
+import { THEME_NOTES, formatDate, normalize, themeRank, type PostMeta } from "@/lib/blog-shared";
 
 const ALL = "Todos";
 /** Posts por página: 3 colunas × 2 linhas. */
 const PAGE_SIZE = 6;
+
+/** Ícone de cada tema nos cartões do filtro. */
+const THEME_ICONS: Record<string, LucideIcon> = {
+  Todos: LayoutGrid,
+  Fundações: Layers,
+  Projeto: Compass,
+  Técnicas: Drill,
+  Qualidade: ShieldCheck,
+  Obra: HardHat,
+};
+
+/** Atalhos de busca: assuntos que os artigos tratam. */
+const SUGGESTIONS = ["hélice contínua", "sondagem", "contenção", "custo"];
 
 /** Evento disparado pelos atalhos de tema do índice (ThemeFilterLink). */
 export const THEME_EVENT = "geoforte:blog-tema";
@@ -55,13 +80,6 @@ function toUrl(s: ViewState) {
 
 const pagerButton =
   "w-11 h-11 flex items-center justify-center border border-rule-strong text-ink hover:bg-brand hover:border-brand hover:text-graphite disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:border-rule-strong disabled:hover:text-ink disabled:cursor-not-allowed transition-colors";
-
-const chip = (active: boolean) =>
-  `shrink-0 inline-flex items-center gap-2 px-4 py-2.5 border text-[13.5px] font-display font-medium transition-colors ${
-    active
-      ? "bg-graphite border-graphite text-paper"
-      : "border-rule-strong bg-card text-ink-2 hover:border-ink hover:text-ink"
-  }`;
 
 /**
  * Busca, tema e ordem numa bancada só, sempre à vista; lista de posts e
@@ -166,23 +184,23 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
 
   return (
     <section id="artigos" aria-label="Artigos" className="scroll-mt-20">
-      {/* Bancada de filtros: busca e ordem na primeira linha, temas na segunda */}
+      {/* Bancada de filtros: busca e ordem; temas em cartões com ícone, contagem e assunto */}
       <div className="bg-canvas-sunk border-b border-rule">
-        <div className="max-w-6xl mx-auto px-5 pt-9 pb-7 sm:pt-10">
+        <div className="max-w-6xl mx-auto px-5 pt-10 pb-8 sm:pt-12">
           <div className="flex flex-col gap-3 md:flex-row md:items-stretch md:justify-between">
             <form
               role="search"
               onSubmit={(e) => e.preventDefault()}
-              className="md:w-[min(100%,30rem)]"
+              className="md:w-[min(100%,34rem)]"
             >
               <label htmlFor="blog-busca" className="sr-only">
                 Buscar artigos
               </label>
               <div className="relative">
                 <Search
-                  size={19}
+                  size={20}
                   aria-hidden
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-ink pointer-events-none"
                 />
                 <input
                   id="blog-busca"
@@ -192,23 +210,36 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                   placeholder="Buscar assunto ou técnica…"
                   autoComplete="off"
                   enterKeyHint="search"
-                  className="w-full pl-12 pr-12 py-3.5 bg-card border border-rule-strong text-ink text-[16px] placeholder:text-ink-3 outline-none transition-colors focus:border-brand [&::-webkit-search-cancel-button]:hidden"
+                  className="w-full h-14 pl-12 pr-12 bg-card border border-rule-strong text-ink text-[16px] placeholder:text-ink-3 outline-none transition-colors focus:border-brand [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => update({ query: "" })}
                     aria-label="Limpar busca"
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-ink-3 hover:text-ink transition-colors"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-ink-3 hover:text-ink transition-colors"
                   >
                     <X size={17} aria-hidden />
                   </button>
                 )}
               </div>
+              <p className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-1.5 text-[13px] text-ink-3">
+                <span className="mr-1.5">Buscas comuns:</span>
+                {SUGGESTIONS.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => update({ query: s, category: ALL })}
+                    className="border border-rule px-2.5 py-1 font-display font-medium text-[12.5px] text-ink-2 hover:border-ink hover:text-ink transition-colors"
+                  >
+                    {s}
+                  </button>
+                ))}
+              </p>
             </form>
 
-            <div role="group" aria-label="Ordenar por data" className="flex items-center gap-3">
-              <span className="hidden sm:inline text-ink-3 text-[13px] font-display font-medium">
+            <div role="group" aria-label="Ordenar por data" className="flex items-start gap-3">
+              <span className="hidden sm:inline pt-4 text-ink-3 text-[13px] font-display font-medium">
                 Ordem
               </span>
               <div className="flex flex-1 md:flex-none">
@@ -218,7 +249,7 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                     type="button"
                     onClick={() => update({ order: o.value })}
                     aria-pressed={order === o.value}
-                    className={`flex-1 md:flex-none px-4 py-3 border text-[13.5px] font-display font-medium transition-colors ${
+                    className={`flex-1 md:flex-none h-14 px-4 border text-[13.5px] font-display font-medium transition-colors ${
                       i > 0 ? "-ml-px" : ""
                     } ${
                       order === o.value
@@ -233,34 +264,60 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
             </div>
           </div>
 
-          {/* Temas: rolam na horizontal no celular, sem quebrar em várias linhas */}
+          {/* Temas: cartões em grade no desktop; no celular rolam na horizontal */}
           <div
             role="group"
             aria-label="Filtrar por tema"
-            className="mt-5 -mx-5 px-5 flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:px-0 md:flex-wrap"
+            className="mt-8 -mx-5 px-5 flex gap-2 overflow-x-auto snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:px-0 lg:grid lg:grid-cols-6 lg:gap-3 lg:overflow-visible"
           >
             {[[ALL, posts.length] as const, ...categories].map(([name, count]) => {
               const active = category === name;
+              const Icon = THEME_ICONS[name] ?? LayoutGrid;
               return (
                 <button
                   key={name}
                   type="button"
                   onClick={() => update({ category: name })}
                   aria-pressed={active}
-                  className={chip(active)}
+                  className={`group relative flex min-w-[10.5rem] shrink-0 snap-start flex-col gap-5 border p-4 text-left transition-colors lg:min-w-0 ${
+                    active
+                      ? "on-graphite border-graphite bg-graphite"
+                      : "border-rule bg-card hover:border-rule-strong"
+                  }`}
                 >
-                  {name}
                   <span
-                    className={`tabular-nums text-[12px] ${active ? "text-paper/70" : "text-ink-3"}`}
-                  >
-                    {count}
+                    aria-hidden
+                    className={`absolute inset-x-0 top-0 h-[3px] bg-brand origin-left transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
+                  <span className="flex items-start justify-between gap-3">
+                    <Icon
+                      size={20}
+                      strokeWidth={1.75}
+                      aria-hidden
+                      className={active ? "text-brand" : "text-brand-ink"}
+                    />
+                    <span
+                      className={`font-display font-bold text-[26px] leading-none tabular-nums ${
+                        active ? "text-ink" : "text-ink-3 group-hover:text-ink transition-colors"
+                      }`}
+                    >
+                      {String(count).padStart(2, "0")}
+                    </span>
+                  </span>
+                  <span className="block">
+                    <span className="block font-display font-bold text-[15px] text-ink">{name}</span>
+                    <span className="mt-1 block text-[12.5px] leading-snug text-ink-3 line-clamp-2">
+                      {name === ALL ? "Todos os artigos do blog." : THEME_NOTES[name]}
+                    </span>
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <div className="mt-6 pt-4 border-t-2 border-ink flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <div className="mt-7 pt-4 border-t-2 border-ink flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
             <p role="status" aria-live="polite" className="text-ink-2 text-[13.5px]">
               {status}
             </p>
@@ -350,7 +407,7 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                   Limpar busca e tema
                 </button>
                 <Link
-                  href="/#contato"
+                  href="/contato#formulario"
                   className="px-5 py-3 border border-rule-strong text-ink text-[14px] font-display font-medium hover:border-ink transition-colors"
                 >
                   Falar com a engenharia

@@ -1,30 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
+import { Expand } from "lucide-react";
+import { useLightbox, type LightboxPhoto } from "@/components/ui/Lightbox";
 
-export interface GalleryPhoto {
-  src: string;
-  /** Descreve só o que se vê na foto. */
-  alt: string;
-  /** Legenda visível (nome da obra, quando conhecido). */
-  caption?: string;
+export interface GalleryPhoto extends LightboxPhoto {
   focus?: string;
   /** Foto horizontal: ocupa duas colunas (proporção 3:2, a mesma altura de duas fotos em pé). */
   wide?: boolean;
 }
 
-/** Trava a rolagem da página enquanto a foto ampliada está aberta. */
-function lockScroll(on: boolean) {
-  document.documentElement.style.overflow = on ? "hidden" : "";
-}
-
 /**
- * Grade de fotos que abrem ampliadas. A ampliação é um <dialog> nativo: prende
- * o foco, fecha com Esc e devolve o foco à miniatura; as setas do teclado
- * passam as fotos. As fotos são reais e aparecem inteiras (sem recorte) na
- * ampliação.
+ * Grade de fotos que abrem ampliadas (useLightbox). Toda foto tem legenda: o
+ * nome da obra, quando a equipe informou, ou uma descrição curta do que se vê;
+ * abaixo, a linha de apoio (local, técnica ou "Registro de obra").
  */
 export default function Gallery({
   photos,
@@ -48,44 +38,11 @@ export default function Gallery({
   /** Bloco extra no fim da grade, numa célula (por exemplo, uma chamada). */
   tail?: ReactNode;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const triggers = useRef<(HTMLButtonElement | null)[]>([]);
-  const [index, setIndex] = useState(0);
-
-  const open = (i: number) => {
-    setIndex(i);
-    dialog.current?.showModal();
-    lockScroll(true);
-  };
-  const step = useCallback(
-    (d: number) => setIndex((i) => (i + d + photos.length) % photos.length),
-    [photos.length],
-  );
-
-  useEffect(() => {
-    const el = dialog.current;
-    if (!el) return;
-    const onClose = () => {
-      lockScroll(false);
-      triggers.current[index]?.focus();
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
-    };
-    el.addEventListener("close", onClose);
-    el.addEventListener("keydown", onKey);
-    return () => {
-      el.removeEventListener("close", onClose);
-      el.removeEventListener("keydown", onKey);
-    };
-  }, [index, step]);
-
-  const current = photos[index];
+  const { open, trigger, dialog } = useLightbox(photos);
 
   return (
     <>
-      <ul aria-label={label} className={`grid grid-flow-dense gap-4 sm:gap-6 ${columns}`}>
+      <ul aria-label={label} className={`grid grid-flow-dense gap-x-4 gap-y-7 sm:gap-x-6 sm:gap-y-8 ${columns}`}>
         {photos.map((p, i) => (
           <li
             key={p.src}
@@ -93,9 +50,7 @@ export default function Gallery({
           >
             <figure>
               <button
-                ref={(el) => {
-                  triggers.current[i] = el;
-                }}
+                ref={trigger(i)}
                 type="button"
                 onClick={() => open(i)}
                 aria-label={`Ampliar foto: ${p.caption ?? p.alt}`}
@@ -122,9 +77,18 @@ export default function Gallery({
                   className="absolute inset-x-0 bottom-0 h-[3px] bg-brand origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
                 />
               </button>
-              {p.caption && (
-                <figcaption className="mt-3 font-display font-bold text-[15px] leading-snug text-ink">
-                  {p.caption}
+              {(p.caption || p.note) && (
+                <figcaption className="mt-3 border-t border-rule pt-2.5">
+                  {p.caption && (
+                    <span className="block font-display font-bold text-[14.5px] leading-snug text-ink text-balance">
+                      {p.caption}
+                    </span>
+                  )}
+                  {p.note && (
+                    <span className="mt-0.5 block font-display font-semibold text-[12.5px] leading-snug text-ink-3">
+                      {p.note}
+                    </span>
+                  )}
                 </figcaption>
               )}
             </figure>
@@ -132,72 +96,7 @@ export default function Gallery({
         ))}
         {tail && <li>{tail}</li>}
       </ul>
-
-      <dialog
-        ref={dialog}
-        aria-label={current?.caption ?? current?.alt}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-black/90"
-        onClick={(e) => {
-          // Clique fora da foto (no fundo) fecha.
-          if (e.target === e.currentTarget) dialog.current?.close();
-        }}
-      >
-        {current && (
-          <div className="on-graphite flex h-full flex-col" onClick={(e) => {
-            if (e.target === e.currentTarget) dialog.current?.close();
-          }}>
-            <div className="flex items-center justify-between gap-4 px-5 py-4 text-ink">
-              <p className="font-display font-semibold text-[13px] tabular-nums text-ink-2">
-                {index + 1} / {photos.length}
-              </p>
-              <button
-                type="button"
-                onClick={() => dialog.current?.close()}
-                aria-label="Fechar"
-                className="flex h-11 w-11 items-center justify-center border border-rule-strong text-ink hover:bg-brand hover:border-brand hover:text-graphite transition-colors"
-              >
-                <X size={20} aria-hidden />
-              </button>
-            </div>
-
-            <div className="relative min-h-0 flex-1 mx-5">
-              <Image
-                key={current.src}
-                src={current.src}
-                alt={current.alt}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
-
-            <div className="flex items-center justify-between gap-4 px-5 py-4">
-              <button
-                type="button"
-                onClick={() => step(-1)}
-                aria-label="Foto anterior"
-                className="flex h-11 w-11 shrink-0 items-center justify-center border border-rule-strong text-ink hover:bg-brand hover:border-brand hover:text-graphite transition-colors"
-              >
-                <ArrowLeft size={18} aria-hidden />
-              </button>
-              <p className="text-center text-[14px] leading-snug text-ink-2">
-                {current.caption && (
-                  <span className="block font-display font-bold text-ink">{current.caption}</span>
-                )}
-                {current.alt}
-              </p>
-              <button
-                type="button"
-                onClick={() => step(1)}
-                aria-label="Próxima foto"
-                className="flex h-11 w-11 shrink-0 items-center justify-center border border-rule-strong text-ink hover:bg-brand hover:border-brand hover:text-graphite transition-colors"
-              >
-                <ArrowRight size={18} aria-hidden />
-              </button>
-            </div>
-          </div>
-        )}
-      </dialog>
+      {dialog}
     </>
   );
 }

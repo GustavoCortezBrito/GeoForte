@@ -1,21 +1,22 @@
 import {
-  Drill,
-  Hammer,
-  CircleDot,
-  Component,
-  Boxes,
-  Mountain,
-  Warehouse,
-  Compass,
-  type LucideIcon,
-} from "lucide-react";
+  EscavadaIcon,
+  FrankiIcon,
+  HeliceIcon,
+  MelhoramentoIcon,
+  MetalicaIcon,
+  PreFabricadaIcon,
+  PreMoldadaIcon,
+  ProjetoIcon,
+  type IconComponent,
+} from "@/components/ui/TechIcons";
 
 // ─── Services Data ───
 export interface Service {
   id: string;
   title: string;
   description: string;
-  icon: LucideIcon;
+  /** Desenho da técnica (components/ui/TechIcons). */
+  icon: IconComponent;
   /** Página própria do serviço (lib/servicos.ts), quando existe. */
   page?: string;
   /** Artigo do blog que explica a técnica, para os serviços que ainda não têm página própria. */
@@ -28,7 +29,7 @@ export const services: Service[] = [
     title: "Estacas Hélice Contínua Monitorada",
     description:
       "Técnica de alta produtividade com monitoramento eletrônico em tempo real, ideal para obras urbanas com controle de vibração e ruído.",
-    icon: Drill,
+    icon: HeliceIcon,
     page: "/servicos/estaca-helice-continua",
   },
   {
@@ -36,7 +37,7 @@ export const services: Service[] = [
     title: "Estacas Escavadas",
     description:
       "Execução de estacas de grande diâmetro para projetos que exigem alta capacidade de carga em solos com camadas resistentes.",
-    icon: CircleDot,
+    icon: EscavadaIcon,
     article: "/blog/estaca-escavada-quando-usar",
   },
   {
@@ -44,7 +45,7 @@ export const services: Service[] = [
     title: "Estacas Franki",
     description:
       "Estacas cravadas com base alargada, proporcionando elevada capacidade de carga para estruturas de grande porte.",
-    icon: Hammer,
+    icon: FrankiIcon,
     article: "/blog/estaca-franki-base-alargada",
   },
   {
@@ -52,7 +53,7 @@ export const services: Service[] = [
     title: "Estacas Metálicas",
     description:
       "Perfis de aço cravados para fundações profundas em locais com difícil acesso ou onde é preciso atravessar camadas resistentes.",
-    icon: Component,
+    icon: MetalicaIcon,
     page: "/servicos/estacas-metalicas",
   },
   {
@@ -60,7 +61,7 @@ export const services: Service[] = [
     title: "Estacas Pré-Moldadas",
     description:
       "Estacas de concreto pré-moldado com alta resistência, fabricadas em usina com rigoroso controle de qualidade.",
-    icon: Boxes,
+    icon: PreMoldadaIcon,
     article: "/blog/estacas-pre-moldadas-de-concreto",
   },
   {
@@ -68,7 +69,7 @@ export const services: Service[] = [
     title: "Melhoramentos do Solo",
     description:
       "Técnicas especializadas para aumentar a capacidade de suporte do solo e reduzir recalques em terrenos desafiadores.",
-    icon: Mountain,
+    icon: MelhoramentoIcon,
     article: "/blog/melhoramento-de-solo",
   },
   {
@@ -76,14 +77,14 @@ export const services: Service[] = [
     title: "Estruturas Pré-Fabricadas",
     description:
       "Soluções em estruturas pré-fabricadas de concreto para galpões, edifícios e obras industriais com agilidade e qualidade.",
-    icon: Warehouse,
+    icon: PreFabricadaIcon,
   },
   {
     id: "projetos",
     title: "Projetos de Fundação e Estruturas",
     description:
       "Elaboração de projetos técnicos de engenharia de fundação e estruturas com análise completa do subsolo.",
-    icon: Compass,
+    icon: ProjetoIcon,
   },
 ];
 
@@ -278,21 +279,29 @@ export const projects: Project[] = [
 export const workPhotos = [
   {
     src: "/images/obras/registro-cortina-1.jpg",
+    caption: "Cortina de estacas com viga de coroamento",
+    note: "Registro de obra",
     alt: "Cortina de estacas com viga de concreto no topo e armação montada a meia altura",
     temas: ["cortinas"],
   },
   {
     src: "/images/obras/registro-perfuratriz-cortina.jpg",
+    caption: "Perfuratriz diante da cortina de estacas",
+    note: "Registro de obra",
     alt: "Perfuratriz com trado helicoidal diante de uma cortina de estacas, junto a uma encosta",
     temas: ["helice", "cortinas"],
   },
   {
     src: "/images/obras/registro-cortina-2.jpg",
+    caption: "Cortina de estacas vista de frente",
+    note: "Registro de obra",
     alt: "Cortina de estacas vista de frente, com viga de concreto no topo",
     temas: ["cortinas"],
   },
   {
     src: "/images/obras/registro-perfuratriz-torre.jpg",
+    caption: "Torre de perfuratriz com trado helicoidal",
+    note: "Registro de obra",
     alt: "Torre de perfuratriz com trado helicoidal em canteiro de obra, sob céu nublado",
     temas: ["helice"],
   },
@@ -308,6 +317,9 @@ export const workPhotos = [
 export interface CampoPhoto {
   src: string;
   alt: string;
+  /** Legenda curta do que se vê (a foto não tem nome de obra). */
+  caption?: string;
+  note?: string;
   temas: string[];
   focus?: string;
   wide?: boolean;
@@ -316,18 +328,24 @@ export interface CampoPhoto {
 export const campoPhotos: Record<string, CampoPhoto> = {
   helice1: {
     src: "/images/obras/campo/campo-helice-1.jpg",
+    caption: "Perfuratriz em escavação junto a um edifício",
+    note: "Registro de obra",
     alt: "Perfuratriz com trado helicoidal em escavação ao lado de um edifício alto, com a equipe de capacete junto à máquina",
     temas: ["helice"],
     focus: "55% 55%",
   },
   premoldada1: {
     src: "/images/obras/campo/campo-premoldada-1.jpg",
+    caption: "Estacas pré-moldadas cravadas em fileiras",
+    note: "Registro de obra",
     alt: "Vista de cima de um canteiro com muitas estacas de concreto cravadas em fileiras, outras deitadas no solo, um caminhão com guindaste e um bate-estacas ao fundo",
     temas: ["pre-moldadas"],
     focus: "50% 55%",
   },
   premoldada2: {
     src: "/images/obras/campo/campo-premoldada-2.jpg",
+    caption: "Canteiro de estacas pré-moldadas",
+    note: "Registro de obra",
     alt: "Vista ampla de um canteiro de terra vermelha com silos de concreto, caminhão betoneira, estacas cravadas e estacas deitadas no solo",
     temas: ["pre-moldadas"],
     focus: "50% 55%",
@@ -335,12 +353,16 @@ export const campoPhotos: Record<string, CampoPhoto> = {
   },
   premoldada3: {
     src: "/images/obras/campo/campo-premoldada-3.jpg",
+    caption: "Estacas cravadas e cortadas, vistas de cima",
+    note: "Registro de obra",
     alt: "Vista de cima de um canteiro com estacas de concreto cravadas e cortadas, outras deitadas no solo, equipamentos de cravação e equipe de uniforme verde",
     temas: ["pre-moldadas"],
     focus: "50% 50%",
   },
   premoldada4: {
     src: "/images/obras/campo/campo-premoldada-4.jpg",
+    caption: "Dois bate-estacas na linha de cravação",
+    note: "Registro de obra",
     alt: "Dois bate-estacas entre estacas de concreto cravadas em fileira, sob céu azul",
     temas: ["pre-moldadas"],
     focus: "55% 45%",
@@ -348,24 +370,32 @@ export const campoPhotos: Record<string, CampoPhoto> = {
   },
   equip1: {
     src: "/images/obras/campo/campo-equip-1.jpg",
+    caption: "Caminhão com equipamento de lança",
+    note: "Registro de obra",
     alt: "Caminhão com equipamento de lança montado na carroceria, ao lado de prédios, com operários junto ao equipamento",
     temas: ["equipamentos"],
     focus: "60% 50%",
   },
   equip2: {
     src: "/images/obras/campo/campo-equip-2.jpg",
+    caption: "Equipamento de cravação entre edifícios",
+    note: "Registro de obra",
     alt: "Equipamento de cravação com torre alta e tubo de aço no centro de uma escavação, cercado por edifícios altos",
     temas: ["equipamentos"],
     focus: "50% 40%",
   },
   equip3: {
     src: "/images/obras/campo/campo-equip-3.jpg",
+    caption: "Perfuratriz e escavadeira no alto de uma encosta",
+    note: "Registro de obra",
     alt: "Perfuratriz e escavadeira no alto de uma encosta, com feixes de aço dispostos ao longo do talude em primeiro plano",
     temas: ["equipamentos"],
     focus: "50% 50%",
   },
   equip4: {
     src: "/images/obras/campo/campo-equip-4.jpg",
+    caption: "Perfuratriz Geoforte exposta em feira",
+    note: "Registro de obra",
     alt: "Perfuratriz de hélice contínua com a marca Geoforte, exposta em um estande de feira",
     temas: ["equipamentos"],
     focus: "50% 55%",

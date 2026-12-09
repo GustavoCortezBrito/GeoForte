@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CircleCheck, MessageCircle, TriangleAlert } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHero from "@/components/ui/PageHero";
@@ -15,6 +16,7 @@ import { companyInfo } from "@/lib/data";
 import { getPost } from "@/lib/blog";
 import { getServicePage, servicePages } from "@/lib/servicos";
 import { SITE_URL } from "@/lib/site";
+import { businessJsonLd } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -56,14 +58,21 @@ const accents: Record<string, string> = {
   "estacas-metalicas": "metálicas",
 };
 
-function SquareList({ items }: { items: string[] }) {
+function IconList({ items, kind }: { items: string[]; kind: "quando" | "atencao" }) {
+  const Icon = kind === "quando" ? CircleCheck : TriangleAlert;
   return (
     <ul className="mt-6 border-t-2 border-ink">
       {items.map((item) => (
         <li
           key={item}
-          className="relative border-b border-rule py-3.5 pl-6 text-[16px] leading-relaxed text-ink-2 before:absolute before:left-0 before:top-[1.55em] before:h-2 before:w-2 before:bg-brand"
+          className="flex items-start gap-3 border-b border-rule py-3.5 text-[16px] leading-relaxed text-ink-2"
         >
+          <Icon
+            size={18}
+            strokeWidth={1.9}
+            aria-hidden
+            className={`mt-[3px] shrink-0 ${kind === "quando" ? "text-brand-ink" : "text-ink-3"}`}
+          />
           {item}
         </li>
       ))}
@@ -76,6 +85,8 @@ export default async function ServicoPage({ params }: Props) {
   if (!service) notFound();
 
   const posts = service.posts.map(getPost).filter((p) => p !== undefined);
+  // Foto ao lado das etapas: a última da galeria, para não repetir a capa do topo.
+  const stepPhoto = service.photos[service.photos.length - 1];
   const whatsappText = `Olá! Gostaria de falar sobre ${service.name.toLowerCase()} para a minha obra.`;
 
   const jsonLd = {
@@ -87,14 +98,7 @@ export default async function ServicoPage({ params }: Props) {
     url: `${SITE_URL}/servicos/${service.slug}`,
     image: `${SITE_URL}${service.cover.src}`,
     areaServed: { "@type": "Country", name: "Brasil" },
-    provider: {
-      "@type": "ProfessionalService",
-      "@id": `${SITE_URL}/#empresa`,
-      name: companyInfo.name,
-      legalName: companyInfo.fullName,
-      url: SITE_URL,
-      telephone: companyInfo.phone,
-    },
+    provider: businessJsonLd,
   };
 
   return (
@@ -124,23 +128,43 @@ export default async function ServicoPage({ params }: Props) {
 
         {/* Execução: a sequência é informação, por isso numerada */}
         <section aria-labelledby="execucao" className="bg-canvas-sunk py-20 sm:py-24">
-          <div className="max-w-6xl mx-auto px-5">
-            <SectionTitle id="execucao" title="Como é executada" />
-            <ol className="mt-10 border-t-2 border-ink">
+          <div className="max-w-6xl mx-auto px-5 grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <SectionTitle
+                id="execucao"
+                title="Como é executada"
+                lead={`${service.steps.length} etapas, na ordem em que acontecem na obra.`}
+              />
+              {stepPhoto && (
+                <figure className="mt-10 hidden lg:block">
+                  <div className="relative aspect-4/5 overflow-hidden bg-graphite">
+                    <Image
+                      src={stepPhoto.src}
+                      alt={stepPhoto.alt}
+                      fill
+                      sizes="440px"
+                      className="object-cover"
+                      style={{ objectPosition: stepPhoto.focus }}
+                    />
+                  </div>
+                  <figcaption className="mt-3 border-t border-rule pt-2.5 text-[13px] text-ink-3">
+                    {stepPhoto.caption ?? "Registro de obra da Geoforte"}
+                  </figcaption>
+                </figure>
+              )}
+            </div>
+            <ol className="relative">
+              {/* A linha vertical liga as etapas, como a estaca liga as camadas */}
+              <span aria-hidden className="absolute left-[1.375rem] top-6 bottom-6 w-[2px] bg-rule-strong" />
               {service.steps.map((step, i) => (
-                <li
-                  key={step.title}
-                  className="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-rule py-6 md:grid-cols-[4rem_minmax(0,4fr)_minmax(0,7fr)] md:gap-x-8"
-                >
-                  <span className="font-display font-bold text-2xl leading-none tabular-nums text-brand-ink">
+                <li key={step.title} className="relative grid grid-cols-[2.75rem_1fr] gap-x-5 pb-8 last:pb-0">
+                  <span className="relative z-10 flex h-11 w-11 items-center justify-center bg-graphite font-display font-bold text-[16px] tabular-nums text-brand">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="font-display font-bold text-[19px] leading-snug text-ink">
-                    {step.title}
-                  </h3>
-                  <p className="col-start-2 mt-2 text-[16px] leading-relaxed text-ink-2 max-w-[62ch] md:col-start-auto md:mt-0">
-                    {step.text}
-                  </p>
+                  <div className="border border-rule bg-card p-5 sm:p-6">
+                    <h3 className="font-display font-bold text-[18px] leading-snug text-ink">{step.title}</h3>
+                    <p className="mt-2 text-[15.5px] leading-relaxed text-ink-2">{step.text}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -150,11 +174,11 @@ export default async function ServicoPage({ params }: Props) {
         <section className="max-w-6xl mx-auto px-5 py-20 sm:py-24 grid gap-x-14 gap-y-14 md:grid-cols-2">
           <div>
             <SectionTitle title="Quando considerar" />
-            <SquareList items={service.when} />
+            <IconList items={service.when} kind="quando" />
           </div>
           <div>
             <SectionTitle title="Pontos de atenção" />
-            <SquareList items={service.care} />
+            <IconList items={service.care} kind="atencao" />
           </div>
         </section>
 
@@ -201,7 +225,24 @@ export default async function ServicoPage({ params }: Props) {
 
         <section aria-labelledby="perguntas" className="bg-canvas-sunk border-t border-rule py-20 sm:py-24">
           <div className="max-w-6xl mx-auto px-5 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-            <SectionTitle id="perguntas" title="Perguntas frequentes" className="lg:sticky lg:top-28 lg:self-start" />
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <SectionTitle id="perguntas" title="Perguntas frequentes" />
+              <a
+                href={`https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(whatsappText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-8 flex items-center gap-4 border border-rule-strong bg-card p-4 transition-colors hover:border-ink"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-graphite text-brand">
+                  <MessageCircle size={20} strokeWidth={1.75} aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display font-bold text-[15px] text-ink">Ficou alguma dúvida?</span>
+                  <span className="block text-[13.5px] text-ink-2">Pergunte à engenharia no WhatsApp</span>
+                </span>
+                <ArrowRight size={16} aria-hidden className="shrink-0 text-brand-ink transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
             <FaqList items={service.faq} />
           </div>
         </section>
@@ -215,9 +256,26 @@ export default async function ServicoPage({ params }: Props) {
                   <li key={p.slug} className="border-b border-rule">
                     <Link
                       href={`/blog/${p.slug}`}
-                      className="group flex items-center justify-between gap-6 py-4 font-display font-bold text-[17px] leading-snug text-ink hover:text-brand-ink transition-colors"
+                      className="group flex items-center gap-5 py-4 font-display font-bold text-[16.5px] leading-snug text-ink hover:text-brand-ink transition-colors"
                     >
-                      {p.title}
+                      <span className="relative block h-16 w-24 shrink-0 overflow-hidden bg-graphite">
+                        {p.cover && (
+                          <Image
+                            src={p.cover.src}
+                            alt=""
+                            fill
+                            sizes="96px"
+                            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                            style={{ objectPosition: p.cover.focus }}
+                          />
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        {p.title}
+                        <span className="mt-1 block font-body font-normal text-[13px] text-ink-3">
+                          {p.category} · {p.readingMinutes} min de leitura
+                        </span>
+                      </span>
                       <ArrowRight
                         size={17}
                         aria-hidden
@@ -237,18 +295,30 @@ export default async function ServicoPage({ params }: Props) {
                     <li key={s.slug} className="border-b border-rule">
                       <Link
                         href={`/servicos/${s.slug}`}
-                        className="block py-4 font-display font-bold text-[17px] leading-snug text-ink hover:text-brand-ink transition-colors"
+                        className="group flex items-center gap-4 py-4 font-display font-bold text-[16.5px] leading-snug text-ink hover:text-brand-ink transition-colors"
                       >
-                        {s.name}
+                        <span className="relative block h-14 w-14 shrink-0 overflow-hidden bg-graphite">
+                          <Image
+                            src={s.cover.src}
+                            alt=""
+                            fill
+                            sizes="56px"
+                            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08]"
+                            style={{ objectPosition: s.cover.focus }}
+                          />
+                        </span>
+                        <span className="flex-1">{s.name}</span>
+                        <ArrowRight size={16} aria-hidden className="shrink-0 text-brand transition-transform group-hover:translate-x-1" />
                       </Link>
                     </li>
                   ))}
                 <li className="border-b border-rule">
                   <Link
                     href="/servicos"
-                    className="block py-4 text-[15px] text-ink-2 hover:text-ink transition-colors"
+                    className="inline-flex items-center gap-1.5 py-4 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
                   >
                     Ver todas as soluções
+                    <ArrowRight size={15} aria-hidden />
                   </Link>
                 </li>
               </ul>

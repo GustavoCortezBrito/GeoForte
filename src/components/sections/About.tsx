@@ -29,13 +29,12 @@ export default function About({ title = "Sobre a Geoforte" }: { title?: string }
               style={{ objectPosition: "50% 66%" }}
             />
           </div>
-          {/* Placa de obra: tinta sólida, numeral laranja — sempre no
-              contraste máximo com a página, claro ou escuro. */}
-          <div className="absolute -bottom-6 right-0 sm:right-6 bg-ink px-6 py-5 flex items-baseline gap-3.5">
+          {/* Placa de obra: placa grafite com o numeral laranja, nos dois temas. */}
+          <div className="absolute -bottom-6 right-0 sm:right-6 on-graphite bg-graphite border border-rule px-6 py-5 flex items-baseline gap-3.5">
             <span className="font-display font-bold text-4xl text-brand leading-none tabular-nums">
               30
             </span>
-            <span className="font-display font-bold text-[11px] uppercase tracking-[0.16em] text-canvas leading-tight">
+            <span className="font-display font-bold text-[11px] uppercase tracking-[0.16em] text-ink leading-tight">
               Anos
               <br />
               de mercado

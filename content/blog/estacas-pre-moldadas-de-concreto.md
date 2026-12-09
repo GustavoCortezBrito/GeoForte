@@ -3,7 +3,7 @@ title: Estacas pré-moldadas de concreto: como funcionam e onde são usadas
 description: Peças fabricadas em usina e cravadas no terreno: vantagens do controle de fábrica, emendas, limitações e como se verifica a cravação.
 category: Técnicas
 date: 2026-10-01
-seoTitle: Estacas pré-moldadas de concreto: como funcionam
+seoTitle: Estacas pré-moldadas: como funcionam
 related: estaca-franki-base-alargada, estacas-metalicas-quando-considerar, prova-de-carga-em-estacas
 image: /images/blog/estacas-pre-moldadas-de-concreto.jpg
 imageAlt: Estacas pré-moldadas de concreto empilhadas sobre dormentes, com o bate-estacas ao fundo

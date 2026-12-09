@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import type { LucideIcon } from "lucide-react";
 import Breadcrumbs, { type Crumb } from "@/components/ui/Breadcrumbs";
 
 export interface HeroImage {
@@ -12,6 +13,7 @@ export interface HeroImage {
 export interface HeroFact {
   term: string;
   value: ReactNode;
+  icon?: LucideIcon;
 }
 
 const gridBg =
@@ -159,21 +161,32 @@ export default function PageHero({
 
         {facts && facts.length > 0 ? (
           <dl className="mt-14 grid grid-cols-2 border-t border-rule-strong lg:mt-16 lg:grid-cols-4">
-            {facts.map((f, i) => (
-              <div
-                key={f.term}
-                className={`py-5 pr-5 lg:py-6 ${i % 2 === 1 ? "pl-5 border-l border-rule" : ""} ${
-                  i >= 2 ? "border-t border-rule lg:border-t-0" : ""
-                } ${i >= 1 ? "lg:border-l lg:border-rule lg:pl-6" : ""}`}
-              >
-                <dt className="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3">
-                  {f.term}
-                </dt>
-                <dd className="mt-1.5 font-display font-semibold text-[15px] sm:text-base leading-snug text-ink">
-                  {f.value}
-                </dd>
-              </div>
-            ))}
+            {facts.map((f, i) => {
+              const Icon = f.icon;
+              return (
+                <div
+                  key={f.term}
+                  className={`flex items-start gap-3.5 py-5 pr-5 lg:py-6 ${i % 2 === 1 ? "pl-5 border-l border-rule" : ""} ${
+                    i >= 2 ? "border-t border-rule lg:border-t-0" : ""
+                  } ${i >= 1 ? "lg:border-l lg:border-rule lg:pl-6" : ""}`}
+                >
+                  {Icon && (
+                    <span className="mt-0.5 hidden h-10 w-10 shrink-0 items-center justify-center border border-rule-strong text-brand sm:flex">
+                      <Icon size={18} strokeWidth={1.75} aria-hidden />
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <dt className="flex items-center gap-1.5 font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3">
+                      {Icon && <Icon size={13} strokeWidth={2} aria-hidden className="text-brand sm:hidden" />}
+                      {f.term}
+                    </dt>
+                    <dd className="mt-1.5 font-display font-semibold text-[15px] sm:text-base leading-snug text-ink">
+                      {f.value}
+                    </dd>
+                  </div>
+                </div>
+              );
+            })}
           </dl>
         ) : (
           <div className="h-16 lg:h-20" />

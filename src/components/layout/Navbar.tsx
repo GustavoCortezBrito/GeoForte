@@ -24,7 +24,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
   const closeTimer = useRef<number | undefined>(undefined);
   // Aberto pelo mouse ao passar: o clique que vem em seguida não deve fechá-lo.
   const byHover = useRef(false);
-  const current = serviceNav.some((s) => s.href === pathname);
+  const current = pathname === "/servicos" || serviceNav.some((s) => s.href === pathname);
 
   useEffect(() => {
     if (!open) return;
@@ -108,6 +108,26 @@ function ServicesMenu({ pathname }: { pathname: string }) {
       >
         <div className="w-[22rem] border border-rule-strong bg-card shadow-[0_30px_60px_-24px_rgba(0,0,0,0.35)]">
           <div className="rule-driven" aria-hidden />
+          <Link
+            href="/servicos"
+            onClick={() => setOpen(false)}
+            aria-current={pathname === "/servicos" ? "page" : undefined}
+            className="group/item flex items-center justify-between gap-3 border-b border-rule bg-canvas-sunk px-5 py-4 transition-colors hover:bg-canvas"
+          >
+            <span>
+              <span className="block font-display font-bold text-[14.5px] text-ink group-hover/item:text-brand-ink">
+                Todos os serviços
+              </span>
+              <span className="mt-0.5 block text-[13px] leading-snug text-ink-3">
+                As 8 soluções, do projeto à execução
+              </span>
+            </span>
+            <ArrowRight
+              size={15}
+              aria-hidden
+              className="shrink-0 text-brand-ink transition-transform group-hover/item:translate-x-0.5"
+            />
+          </Link>
           <ul className="px-2 py-2">
             {serviceNav.map((s) => (
               <li key={s.href}>
@@ -130,14 +150,6 @@ function ServicesMenu({ pathname }: { pathname: string }) {
               </li>
             ))}
           </ul>
-          <Link
-            href="/servicos"
-            onClick={() => setOpen(false)}
-            className="flex items-center justify-between border-t border-rule px-5 py-3.5 font-display font-semibold text-[13.5px] text-ink-2 transition-colors hover:text-ink"
-          >
-            Todos os serviços
-            <ArrowRight size={15} aria-hidden className="text-ink-3" />
-          </Link>
         </div>
       </div>
     </div>
@@ -243,7 +255,7 @@ export default function Navbar() {
                 {navLinks.map((l) => (
                   <div key={l.href} className="border-b border-rule">
                     <Link
-                      href={l.href}
+                      href={l.href === "/#servicos" ? "/servicos" : l.href}
                       onClick={() => setOpen(false)}
                       className="block py-3 text-ink font-display font-medium text-[15px]"
                     >

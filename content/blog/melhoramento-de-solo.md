@@ -1,6 +1,6 @@
 ---
 title: Melhoramento de solo: quando o terreno precisa de reforço
-description: Quando o solo natural não oferece resistência ou estabilidade suficientes, o melhoramento pode ser a alternativa. Conheça os objetivos e as famílias de técnicas.
+description: Quando o solo natural não oferece resistência ou estabilidade suficientes, o melhoramento pode ser a alternativa. Conheça os objetivos e as técnicas.
 category: Técnicas
 date: 2026-10-15
 seoTitle: Melhoramento de solo: quando reforçar o terreno

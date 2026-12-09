@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, MessageCircle, Phone } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BlogExplorer from "@/components/blog/BlogExplorer";
 import AllPosts from "@/components/blog/AllPosts";
+import BackgroundVideo from "@/components/ui/BackgroundVideo";
 import { companyInfo } from "@/lib/data";
 import { mark } from "@/lib/brand";
 import { getAllPosts, type PostMeta } from "@/lib/blog";
@@ -36,6 +36,13 @@ export const metadata: Metadata = {
   },
 };
 
+// Trilha "Comece por aqui": do conceito ao custo, em três leituras.
+const GUIDES = [
+  "fundacao-rasa-ou-profunda",
+  "sondagem-spt-antes-do-projeto-de-fundacao",
+  "quanto-custa-uma-fundacao",
+];
+
 const gridBg =
   "linear-gradient(rgba(250,250,248,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(250,250,248,0.05) 1px, transparent 1px)";
 
@@ -63,6 +70,10 @@ export default function BlogPage() {
     cover: p.cover,
   }));
 
+  const guides = GUIDES.map((slug) => posts.find((p) => p.slug === slug)).filter(
+    (p): p is PostMeta => p !== undefined,
+  );
+
   return (
     <>
       <script
@@ -73,25 +84,22 @@ export default function BlogPage() {
       />
       <Navbar />
       <main>
-        {/* 1 · Hero */}
-        <section className="on-graphite relative overflow-hidden bg-graphite pt-40 pb-24 sm:pt-44 sm:pb-32">
-          <Image
-            src="/images/blog-hero-estacas.jpg"
-            alt="Fileira de estacas de concreto com os ferros de espera à mostra"
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="100vw"
-            className="object-cover object-[85%_30%] md:object-[70%_14%]"
+        {/* 1 · Hero: vídeo aéreo ilustrativo (Higgsfield) com o pôster como imagem principal */}
+        <section className="on-graphite relative overflow-hidden bg-graphite pt-36 pb-10 sm:pt-44 sm:pb-12">
+          <BackgroundVideo
+            src="/videos/blog-hero.mp4"
+            poster="/videos/blog-hero-poster.jpg"
+            alt="Vista aérea de um canteiro de fundações com estacas de concreto em malha e uma perfuratriz ao entardecer"
+            className="object-[72%_50%]"
           />
-          {/* Escurece da esquerda (texto) para a direita (trado e pôr do sol) */}
+          {/* Escurece da esquerda (texto) para a direita (perfuratriz) */}
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/80 to-graphite/10"
+            className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/80 to-graphite/20"
           />
           <div
             aria-hidden
-            className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-graphite to-transparent"
+            className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-graphite via-graphite/70 to-transparent"
           />
           <div
             aria-hidden
@@ -116,6 +124,42 @@ export default function BlogPage() {
               <span aria-hidden className="w-8 h-[2px] bg-brand" />
               {posts.length} artigos · {new Set(posts.map((p) => p.category)).size} temas
             </p>
+
+            {/* Trilha de leitura para quem está começando */}
+            {guides.length > 0 && (
+              <nav aria-labelledby="comece-titulo" className="mt-16 sm:mt-24">
+                <h2 id="comece-titulo" className="font-display font-bold text-[15px] text-ink">
+                  Comece por aqui
+                </h2>
+                <ol className="mt-4 grid border-t border-rule-strong md:grid-cols-3">
+                  {guides.map((g, i) => (
+                    <li key={g.slug} className="border-b border-rule md:border-b-0 md:border-r md:px-5 md:first:pl-0 md:last:border-r-0">
+                      <Link
+                        href={`/blog/${g.slug}`}
+                        className="group flex h-full items-start gap-4 py-5 pr-2 transition-colors"
+                      >
+                        <span className="font-display font-bold text-[22px] leading-none tabular-nums text-brand">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-display font-bold text-[15.5px] leading-snug text-ink text-balance group-hover:text-brand transition-colors">
+                            {g.title}
+                          </span>
+                          <span className="mt-1.5 block text-[12.5px] text-ink-3 tabular-nums">
+                            {g.category} · {g.readingMinutes} min de leitura
+                          </span>
+                        </span>
+                        <ArrowRight
+                          size={16}
+                          aria-hidden
+                          className="mt-0.5 shrink-0 text-ink-3 transition-all group-hover:translate-x-1 group-hover:text-brand"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
           </div>
         </section>
 
@@ -157,7 +201,7 @@ export default function BlogPage() {
 
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/#contato"
+                  href="/contato#formulario"
                   className="group inline-flex items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
                 >
                   Solicitar diagnóstico técnico
