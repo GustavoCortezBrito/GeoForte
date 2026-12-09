@@ -1,3 +1,5 @@
+import { campoPhotos } from "@/lib/data";
+
 /**
  * Páginas de serviço (/servicos/<slug>): uma por serviço, para quem busca a
  * técnica pelo nome. O texto técnico vem dos artigos do blog e das propostas da
@@ -120,6 +122,7 @@ export const servicePages: ServicePage[] = [
         src: "/images/obras/registro-perfuratriz-cortina.jpg",
         alt: "Perfuratriz com trado helicoidal diante de uma cortina de estacas, junto a uma encosta",
       },
+      campoPhotos.helice1,
     ],
     faq: [
       {

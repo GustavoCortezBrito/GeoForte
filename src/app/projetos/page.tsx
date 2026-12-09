@@ -8,7 +8,8 @@ import HeroActions from "@/components/ui/HeroActions";
 import CtaBand from "@/components/ui/CtaBand";
 import Gallery from "@/components/ui/Gallery";
 import ServiceIndex from "@/components/ui/ServiceIndex";
-import { companyInfo, projects, workPhotos, type Project } from "@/lib/data";
+import FilterableGallery from "@/components/ui/FilterableGallery";
+import { companyInfo, projects, registroPhotos, registroTemas, type Project } from "@/lib/data";
 import { servicePages } from "@/lib/servicos";
 
 const description =
@@ -112,7 +113,7 @@ export default function ProjetosPage() {
               term: "Registros de obra",
               value: (
                 <a href="#registros" className="inline-flex items-center gap-1.5 hover:text-brand transition-colors">
-                  {workPhotos.length} fotos
+                  {registroPhotos.length} fotos
                   <ArrowDown size={14} aria-hidden className="text-brand" />
                 </a>
               ),
@@ -223,11 +224,15 @@ export default function ProjetosPage() {
               Registros de obra
             </h2>
             <p className="mt-4 max-w-[60ch] text-ink-2 text-[16px] leading-relaxed">
-              Cortinas de estacas e perfuratrizes com trado helicoidal em obras executadas pela
-              Geoforte.
+              Cortinas de estacas, perfuratrizes, bate-estacas e frentes de trabalho em obras
+              executadas pela Geoforte. Filtre por técnica.
             </p>
             <div className="mt-10">
-              <Gallery label="Registros de obra" aspect="aspect-3/4" photos={workPhotos} />
+              <FilterableGallery
+                label="Registros de obra"
+                photos={registroPhotos}
+                temas={registroTemas}
+              />
             </div>
           </div>
         </section>

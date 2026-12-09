@@ -186,7 +186,13 @@ export default async function ServicoPage({ params }: Props) {
             <Gallery
               label={`Fotos de obra: ${service.name}`}
               aspect="aspect-3/4"
-              columns={service.photos.length > 2 ? "grid-cols-2 lg:grid-cols-3" : "grid-cols-2"}
+              columns={
+                service.photos.length <= 2
+                  ? "grid-cols-2"
+                  : service.photos.length === 4
+                    ? "grid-cols-2 lg:grid-cols-4"
+                    : "grid-cols-2 lg:grid-cols-3"
+              }
               sizes="(min-width: 1024px) 370px, 50vw"
               photos={service.photos}
             />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 
@@ -11,6 +11,8 @@ export interface GalleryPhoto {
   /** Legenda visível (nome da obra, quando conhecido). */
   caption?: string;
   focus?: string;
+  /** Foto horizontal: ocupa duas colunas (proporção 3:2, a mesma altura de duas fotos em pé). */
+  wide?: boolean;
 }
 
 /** Trava a rolagem da página enquanto a foto ampliada está aberta. */
@@ -31,6 +33,7 @@ export default function Gallery({
   sizes = "(min-width: 1024px) 270px, 50vw",
   label = "Fotos",
   featureFirst = false,
+  tail,
 }: {
   photos: GalleryPhoto[];
   /** Proporção das miniaturas (classe Tailwind). */
@@ -42,6 +45,8 @@ export default function Gallery({
   label?: string;
   /** A primeira foto ocupa a linha toda (em 16:9), para número ímpar de fotos não deixar vão. */
   featureFirst?: boolean;
+  /** Bloco extra no fim da grade, numa célula (por exemplo, uma chamada). */
+  tail?: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
@@ -80,9 +85,12 @@ export default function Gallery({
 
   return (
     <>
-      <ul aria-label={label} className={`grid gap-4 sm:gap-6 ${columns}`}>
+      <ul aria-label={label} className={`grid grid-flow-dense gap-4 sm:gap-6 ${columns}`}>
         {photos.map((p, i) => (
-          <li key={p.src} className={featureFirst && i === 0 ? "sm:col-span-2" : undefined}>
+          <li
+            key={p.src}
+            className={p.wide ? "col-span-2" : featureFirst && i === 0 ? "sm:col-span-2" : undefined}
+          >
             <figure>
               <button
                 ref={(el) => {
@@ -92,7 +100,7 @@ export default function Gallery({
                 onClick={() => open(i)}
                 aria-label={`Ampliar foto: ${p.caption ?? p.alt}`}
                 className={`group relative block w-full overflow-hidden bg-canvas-sunk ${
-                  featureFirst && i === 0 ? "aspect-4/3 sm:aspect-16/9" : aspect
+                  p.wide ? "aspect-3/2" : featureFirst && i === 0 ? "aspect-4/3 sm:aspect-16/9" : aspect
                 }`}
               >
                 <Image
@@ -122,6 +130,7 @@ export default function Gallery({
             </figure>
           </li>
         ))}
+        {tail && <li>{tail}</li>}
       </ul>
 
       <dialog

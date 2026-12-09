@@ -278,19 +278,122 @@ export const workPhotos = [
   {
     src: "/images/obras/registro-cortina-1.jpg",
     alt: "Cortina de estacas com viga de concreto no topo e armação montada a meia altura",
+    temas: ["cortinas"],
   },
   {
     src: "/images/obras/registro-perfuratriz-cortina.jpg",
     alt: "Perfuratriz com trado helicoidal diante de uma cortina de estacas, junto a uma encosta",
+    temas: ["helice", "cortinas"],
   },
   {
     src: "/images/obras/registro-cortina-2.jpg",
     alt: "Cortina de estacas vista de frente, com viga de concreto no topo",
+    temas: ["cortinas"],
   },
   {
     src: "/images/obras/registro-perfuratriz-torre.jpg",
     alt: "Torre de perfuratriz com trado helicoidal em canteiro de obra, sob céu nublado",
+    temas: ["helice"],
   },
+];
+
+// Fotos de obra e de equipamentos enviadas pelo Elias (dezembro/2026), sem nome de
+// obra nem local. Cada alt descreve só o que se vê. As originais ficam fora do Git
+// ("fotos elias/"); aqui estão as versões redimensionadas, sem dados de origem.
+// Três das 12 fotos do Elias eram as originais, em resolução maior, de fotos que já
+// estavam no site (Adorato Cabula, Beach Class e Poços Carmópolis): entraram no lugar
+// delas, em vez de aparecerem duas vezes.
+// `wide`: foto horizontal, que ocupa duas colunas na galeria de Projetos.
+export interface CampoPhoto {
+  src: string;
+  alt: string;
+  temas: string[];
+  focus?: string;
+  wide?: boolean;
+}
+
+export const campoPhotos: Record<string, CampoPhoto> = {
+  helice1: {
+    src: "/images/obras/campo/campo-helice-1.jpg",
+    alt: "Perfuratriz com trado helicoidal em escavação ao lado de um edifício alto, com a equipe de capacete junto à máquina",
+    temas: ["helice"],
+    focus: "55% 55%",
+  },
+  premoldada1: {
+    src: "/images/obras/campo/campo-premoldada-1.jpg",
+    alt: "Vista de cima de um canteiro com muitas estacas de concreto cravadas em fileiras, outras deitadas no solo, um caminhão com guindaste e um bate-estacas ao fundo",
+    temas: ["pre-moldadas"],
+    focus: "50% 55%",
+  },
+  premoldada2: {
+    src: "/images/obras/campo/campo-premoldada-2.jpg",
+    alt: "Vista ampla de um canteiro de terra vermelha com silos de concreto, caminhão betoneira, estacas cravadas e estacas deitadas no solo",
+    temas: ["pre-moldadas"],
+    focus: "50% 55%",
+    wide: true,
+  },
+  premoldada3: {
+    src: "/images/obras/campo/campo-premoldada-3.jpg",
+    alt: "Vista de cima de um canteiro com estacas de concreto cravadas e cortadas, outras deitadas no solo, equipamentos de cravação e equipe de uniforme verde",
+    temas: ["pre-moldadas"],
+    focus: "50% 50%",
+  },
+  premoldada4: {
+    src: "/images/obras/campo/campo-premoldada-4.jpg",
+    alt: "Dois bate-estacas entre estacas de concreto cravadas em fileira, sob céu azul",
+    temas: ["pre-moldadas"],
+    focus: "55% 45%",
+    wide: true,
+  },
+  equip1: {
+    src: "/images/obras/campo/campo-equip-1.jpg",
+    alt: "Caminhão com equipamento de lança montado na carroceria, ao lado de prédios, com operários junto ao equipamento",
+    temas: ["equipamentos"],
+    focus: "60% 50%",
+  },
+  equip2: {
+    src: "/images/obras/campo/campo-equip-2.jpg",
+    alt: "Equipamento de cravação com torre alta e tubo de aço no centro de uma escavação, cercado por edifícios altos",
+    temas: ["equipamentos"],
+    focus: "50% 40%",
+  },
+  equip3: {
+    src: "/images/obras/campo/campo-equip-3.jpg",
+    alt: "Perfuratriz e escavadeira no alto de uma encosta, com feixes de aço dispostos ao longo do talude em primeiro plano",
+    temas: ["equipamentos"],
+    focus: "50% 50%",
+  },
+  equip4: {
+    src: "/images/obras/campo/campo-equip-4.jpg",
+    alt: "Perfuratriz de hélice contínua com a marca Geoforte, exposta em um estande de feira",
+    temas: ["equipamentos"],
+    focus: "50% 55%",
+  },
+};
+
+/** Temas do filtro dos registros de obra (página /projetos). */
+export const registroTemas = [
+  { id: "cortinas", label: "Cortinas de estacas" },
+  { id: "helice", label: "Hélice contínua" },
+  { id: "pre-moldadas", label: "Pré-moldadas" },
+  { id: "equipamentos", label: "Equipamentos" },
+];
+
+/** Todos os registros (os 4 anteriores e as 12 novas), na ordem em que aparecem em "Todos". */
+export const registroPhotos: CampoPhoto[] = [
+  workPhotos[0],
+  campoPhotos.helice1,
+  campoPhotos.premoldada1,
+  workPhotos[3],
+  campoPhotos.premoldada3,
+  campoPhotos.premoldada4,
+  workPhotos[2],
+  campoPhotos.equip2,
+  campoPhotos.equip1,
+  workPhotos[1],
+  campoPhotos.equip3,
+  campoPhotos.premoldada2,
+  campoPhotos.equip4,
 ];
 
 // ─── Escritório ───

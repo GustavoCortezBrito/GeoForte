@@ -13,7 +13,7 @@ import Gallery from "@/components/ui/Gallery";
 import ServiceIndex from "@/components/ui/ServiceIndex";
 import IntegratedSolution from "@/components/sections/IntegratedSolution";
 import Timeline from "@/components/sections/Timeline";
-import { companyInfo, googleMapsUrl, officePhotos, workPhotos } from "@/lib/data";
+import { campoPhotos, companyInfo, googleMapsUrl, officePhotos, workPhotos } from "@/lib/data";
 import { geoforteAssume, seguranca } from "@/lib/escopo";
 
 const description =
@@ -52,12 +52,22 @@ const fieldPhotos = [
     alt: "Trado helicoidal contínuo de uma perfuratriz em operação",
     focus: "50% 42%",
   },
+  campoPhotos.helice1,
+  campoPhotos.equip2,
   workPhotos[3],
-  workPhotos[1],
   {
     src: "/images/obras/adorato-cabula.jpg",
     alt: "Perfuratriz com trado helicoidal em operação, junto à contenção em concreto",
   },
+  {
+    src: "/images/obras/beach-class-jagauribe.jpg",
+    alt: "Bate-estacas e perfis metálicos na frente de trabalho, com edifícios em construção ao fundo",
+  },
+  {
+    src: "/images/obras/pocos-carmopolis.jpg",
+    alt: "Estaca metálica tubular no bate-estacas, com marcações de comprimento ao longo do fuste",
+  },
+  campoPhotos.equip4,
 ];
 
 /**
