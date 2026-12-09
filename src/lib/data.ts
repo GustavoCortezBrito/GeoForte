@@ -164,14 +164,21 @@ export interface Project {
    * Foto de terceiros com licença livre. O crédito completo (autor, título,
    * licença e alterações) fica em Termos de Uso › Créditos de imagens, não sob a foto.
    */
-  credit?: {
-    title: string;
-    author: string;
-    license: string;
-    licenseUrl: string;
-    source: string;
-    changes: string;
-  };
+  credit?:
+    | {
+        kind: "licenca";
+        title: string;
+        author: string;
+        license: string;
+        licenseUrl: string;
+        source: string;
+        changes: string;
+      }
+    | {
+        /** Foto de divulgação de terceiros, usada com autorização de quem a detém. */
+        kind: "autorizada";
+        owner: string;
+      };
 }
 
 // Obras e fotos são as da proposta GEO 2701A/25 (contenção) e GEO 2993A/26
@@ -238,25 +245,19 @@ export const projects: Project[] = [
     alt: "Perfuratriz com trado helicoidal em operação, junto à contenção em concreto",
     portrait: true,
   },
-  // Foto de terceiros (Wikimedia Commons, licença livre), não da Geoforte: o crédito
-  // fica em Termos de Uso › Créditos de imagens. É a melhor foto livre da fachada que
-  // existe (só há duas, ambas noturnas, do mesmo autor). O Parque Shopping Bahia fica
-  // em Lauro de Freitas; como o local "Salvador" do cadastro antigo não bate, o local
-  // não é exibido até a equipe confirmar.
+  // Foto de divulgação do próprio shopping (não da Geoforte), usada com a autorização
+  // que a empresa informou em 09/12/2026 (guardar a autorização por escrito). O crédito
+  // fica em Termos de Uso › Créditos de imagens. A imagem tem 680 px de largura: trocar
+  // pela original em alta quando o shopping enviar. O Parque Shopping Bahia fica em
+  // Lauro de Freitas; como o local "Salvador" do cadastro antigo não bate, o local não
+  // é exibido até a equipe confirmar.
   {
     title: "Parque Shopping",
     type: "Comercial",
     image: "/images/obras/parque-shopping-bahia.jpg",
-    alt: "Fachada do Parque Shopping Bahia à noite, com o letreiro iluminado e as árvores do jardim",
-    focus: "50% 40%",
-    credit: {
-      title: "Parque Shopping Bahia 06",
-      author: "Amancio do Compromisso",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
-      source: "https://commons.wikimedia.org/wiki/File:Parque_Shopping_Bahia_06.jpg",
-      changes: "recortada e redimensionada",
-    },
+    alt: "Fachada do Parque Shopping Bahia, com o letreiro sobre o painel verde e o estacionamento em primeiro plano, de dia",
+    focus: "30% 45%",
+    credit: { kind: "autorizada", owner: "Parque Shopping Bahia" },
   },
   // Sem foto própria ainda: ficam fora da lista até que a equipe mande uma.
   {

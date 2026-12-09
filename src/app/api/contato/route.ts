@@ -6,7 +6,8 @@ import { Resend } from "resend";
  *
  * Variáveis de ambiente (ver .env.example):
  *  - RESEND_API_KEY      chave da API do Resend
- *  - CONTACT_TO_EMAIL    quem recebe as solicitações
+ *  - CONTACT_TO_EMAIL    quem recebe as solicitações: um ou mais endereços,
+ *                        separados por vírgula ou ponto e vírgula
  *  - CONTACT_FROM_EMAIL  remetente (opcional; padrão: onboarding@resend.dev,
  *                        que só entrega para o dono da conta Resend até o
  *                        domínio ser verificado)
@@ -83,9 +84,14 @@ export async function POST(request: NextRequest) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  if (!apiKey || !to) {
-    console.error("[contato] RESEND_API_KEY ou CONTACT_TO_EMAIL não configurados.");
+  // Aceita vários destinatários (a equipe e quem administra o site); descarta o que
+  // não parece e-mail, para um erro de digitação na variável não derrubar o envio.
+  const to = (process.env.CONTACT_TO_EMAIL ?? "")
+    .split(/[,;\s]+/)
+    .map((a) => a.trim())
+    .filter((a) => EMAIL_RE.test(a));
+  if (!apiKey || to.length === 0) {
+    console.error("[contato] RESEND_API_KEY ou CONTACT_TO_EMAIL (e-mail válido) não configurados.");
     return Response.json(
       { error: "Envio indisponível no momento. Fale conosco pelo WhatsApp." },
       { status: 500 },
@@ -93,6 +99,11 @@ export async function POST(request: NextRequest) {
   }
 
   const from = process.env.CONTACT_FROM_EMAIL || "Site Geoforte <onboarding@resend.dev>";
+  if (!process.env.CONTACT_FROM_EMAIL) {
+    // Aparece nos registros da Vercel: sem remetente do domínio verificado, o Resend só
+    // entrega ao e-mail dono da conta, e a equipe não recebe o pedido.
+    console.warn("[contato] CONTACT_FROM_EMAIL vazio: remetente onboarding@resend.dev só entrega ao dono da conta do Resend.");
+  }
   const rows: [string, string][] = [
     ["Nome", name],
     ["Empresa", company],

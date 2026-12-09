@@ -37,7 +37,7 @@ export default function TermosDeUsoPage() {
   return (
     <LegalPage
       title="Termos de Uso"
-      updatedAt="3 de dezembro de 2026"
+      updatedAt="9 de dezembro de 2026"
       intro={`Estes Termos de Uso regem o acesso e a navegação no site da Geoforte, mantido pela ${companyInfo.fullName}. Ao usar este site, você concorda com as condições abaixo.`}
     >
       <section>
@@ -69,8 +69,8 @@ export default function TermosDeUsoPage() {
           <li>Tentar obter acesso não autorizado a sistemas ou dados da Geoforte;</li>
           <li>
             Reproduzir ou redistribuir o conteúdo do site sem autorização, exceto no que a seção 4
-            permite e nas imagens de licença livre listadas em{" "}
-            <a href="#creditos">Créditos de imagens</a>;
+            permite e no que a licença de cada imagem de terceiros permitir (veja{" "}
+            <a href="#creditos">Créditos de imagens</a>);
           </li>
           <li>Usar o site para envio de spam, phishing ou qualquer prática fraudulenta;</li>
           <li>
@@ -111,9 +111,9 @@ export default function TermosDeUsoPage() {
         </p>
         <p>
           Ficam fora dessa regra os itens de terceiros: as fontes Space Grotesk e Manrope,
-          distribuídas sob a licença SIL Open Font License, e as imagens de licença livre listadas
-          em <a href="#creditos">Créditos de imagens</a>, que seguem a licença indicada em cada
-          uma.
+          distribuídas sob a licença SIL Open Font License, e as imagens de terceiros listadas em{" "}
+          <a href="#creditos">Créditos de imagens</a>, que seguem as condições de cada uma e não
+          podem ser reutilizadas sem a autorização de quem as detém.
         </p>
       </section>
 
@@ -129,7 +129,8 @@ export default function TermosDeUsoPage() {
         <p>
           As fotos da seção Projetos de referência, dos registros de obra e das páginas de
           serviço são fotos reais, apenas recortadas. A exceção é a foto do card Parque Shopping:
-          ela é de terceiros e mostra o empreendimento pronto (veja{" "}
+          ela é de divulgação do shopping, usada com autorização, e mostra o empreendimento
+          pronto (veja{" "}
           <a href="#creditos">Créditos de imagens</a>).
         </p>
       </section>
@@ -227,6 +228,16 @@ export default function TermosDeUsoPage() {
             <h3>Fotos de terceiros</h3>
             {thirdParty.map((p) => {
               const c = p.credit!;
+              if (c.kind === "autorizada") {
+                return (
+                  <p key={p.title}>
+                    Foto de divulgação do <strong>{c.owner}</strong>, usada no card {p.title} da
+                    seção Projetos de referência, com autorização do shopping. Todos os direitos
+                    sobre a imagem pertencem a {c.owner}. A foto mostra o empreendimento pronto e
+                    não registra a execução das fundações.
+                  </p>
+                );
+              }
               return (
                 <p key={p.title}>
                   <strong>“{c.title}”</strong>, de {c.author}, usada no card {p.title} da seção
