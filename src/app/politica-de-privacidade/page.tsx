@@ -35,7 +35,7 @@ export default function PoliticaDePrivacidadePage() {
   return (
     <LegalPage
       title="Política de Privacidade"
-      updatedAt="9 de dezembro de 2026"
+      updatedAt="10 de dezembro de 2026"
       intro={`Esta Política explica quais dados pessoais a ${companyInfo.fullName}, que atua com a marca Geoforte, coleta por meio deste site, para quê, com quem os compartilha e quais direitos você tem sobre eles, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).`}
     >
       <section>
@@ -57,6 +57,11 @@ export default function PoliticaDePrivacidadePage() {
             telefone/WhatsApp, tipo de empreendimento e os detalhes do projeto que você optar
             por informar. Nome, empresa, e-mail e telefone são necessários para que possamos
             responder.
+          </li>
+          <li>
+            <strong>Pesquisa de satisfação (link enviado a clientes):</strong> nome, empresa,
+            e-mail (opcional), obra, as notas dadas e os comentários. O comentário só é publicado
+            se você marcar a autorização, e então com nome, cargo e empresa.
           </li>
           <li>
             <strong>Atendimento pelo WhatsApp:</strong> número de telefone e o conteúdo das
@@ -95,6 +100,7 @@ export default function PoliticaDePrivacidadePage() {
         <ul>
           <li>Responder à sua solicitação de diagnóstico técnico e dar retorno sobre o seu projeto;</li>
           <li>Manter contato comercial e técnico durante a avaliação da sua obra;</li>
+          <li>Avaliar e melhorar os nossos serviços com as respostas da pesquisa de satisfação e, só com a sua autorização expressa, publicar o seu comentário como depoimento;</li>
           <li>Proteger o site contra spam, abuso e uso automatizado indevido;</li>
           <li>Cumprir obrigações legais e regulatórias;</li>
           <li>Medir a audiência do site e entender o que melhorar, quando você aceita os cookies de análise;</li>
@@ -125,6 +131,11 @@ export default function PoliticaDePrivacidadePage() {
             obrigação legal (inciso II) e exercício regular de direitos (inciso VI).
           </li>
           <li>
+            <strong>Pesquisa de satisfação:</strong> legítimo interesse da Geoforte em avaliar e
+            melhorar o serviço prestado (inciso IX). A publicação do comentário como depoimento
+            depende do seu consentimento (inciso I), que pode ser retirado a qualquer momento.
+          </li>
+          <li>
             <strong>Medir a audiência com o Google Analytics:</strong> consentimento (inciso I),
             que você pode retirar a qualquer momento em Preferências de cookies.
           </li>
@@ -138,7 +149,7 @@ export default function PoliticaDePrivacidadePage() {
       <section>
         <h2>5. Como o formulário funciona</h2>
         <p>
-          Quando você envia o formulário, os dados vão ao servidor do site e seguem por e-mail,
+          Quando você envia um formulário (o de diagnóstico ou a pesquisa de satisfação), os dados vão ao servidor do site e seguem por e-mail,
           pelo serviço de envio Resend, para a equipe da Geoforte. O site não tem banco de dados
           próprio: o pedido fica na caixa de e-mail que o recebe, numa cópia técnica no serviço
           de envio pelo prazo desse serviço e, se a conversa continuar, nos registros de
@@ -204,6 +215,11 @@ export default function PoliticaDePrivacidadePage() {
           <li>
             <strong>Se o contato virar contrato:</strong> pelo prazo que a lei exige para
             documentos fiscais e contratuais e para a defesa em eventual processo.
+          </li>
+          <li>
+            <strong>Respostas da pesquisa de satisfação:</strong> enquanto forem úteis para
+            melhorar o serviço. Comentários publicados com autorização ficam no ar até você pedir
+            a retirada.
           </li>
           <li>
             <strong>Cópia técnica do e-mail no serviço de envio:</strong> pelo prazo definido por

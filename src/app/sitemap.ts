@@ -9,6 +9,8 @@ import { SITE_URL } from "@/lib/site";
 // home fica sem data, porque não há uma que seja confiável. /marca é noindex e
 // não entra.
 const LEGAL_UPDATED = "2026-12-09";
+// A Política foi revista de novo em 10/12/2026 (pesquisa de satisfação).
+const PRIVACY_UPDATED = "2026-12-10";
 const SERVICES_UPDATED = "2026-12-01";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -52,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     {
       url: `${SITE_URL}/politica-de-privacidade`,
-      lastModified: LEGAL_UPDATED,
+      lastModified: PRIVACY_UPDATED,
       changeFrequency: "yearly",
       priority: 0.2,
     },
