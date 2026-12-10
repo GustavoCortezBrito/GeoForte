@@ -7,7 +7,6 @@ import IntegratedSolution from "@/components/sections/IntegratedSolution";
 import Projects from "@/components/sections/Projects";
 import About from "@/components/sections/About";
 import Timeline from "@/components/sections/Timeline";
-import Testimonials from "@/components/sections/Testimonials";
 import Contact from "@/components/sections/Contact";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import { companyInfo } from "@/lib/data";
@@ -49,7 +48,6 @@ export default function Home() {
         <Projects />
         <About />
         <Timeline />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />

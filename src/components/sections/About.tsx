@@ -54,7 +54,7 @@ export default function About({ title = "Sobre a Geoforte" }: { title?: string }
             <p className="mt-5 text-ink-2 text-[17px] leading-relaxed">
               No mercado desde 1995, a Geoforte é reconhecida por sua excelência
               técnica e confiabilidade operacional. São mais de 1.500 projetos
-              executados em todo o Brasil, com mais de 250 clientes recorrentes.
+              executados em todo o Brasil, com mais de 200 clientes ativos.
             </p>
 
             <figure className="mt-10">

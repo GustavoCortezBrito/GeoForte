@@ -38,7 +38,7 @@ const milestones = [
     title: "Mais de 1.500 obras em todo o Brasil",
     subtitle: "+3,3 milhões de metros de estacas",
     description:
-      "Referência nacional pela entrega da Solução Integrada Geoforte, da análise técnica do solo à execução final, com mais de 250 clientes recorrentes.",
+      "Referência nacional pela entrega da Solução Integrada Geoforte, da análise técnica do solo à execução final, com mais de 200 clientes ativos.",
   },
 ];
 

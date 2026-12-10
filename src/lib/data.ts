@@ -100,7 +100,7 @@ export const stats: Stat[] = [
   { value: 1995, suffix: "", label: "Ano de Fundação" },
   { value: 1500, suffix: "", prefix: "+", label: "Obras Executadas" },
   { value: 3.3, suffix: "M", prefix: "+", label: "Metros de Estacas" },
-  { value: 250, suffix: "", prefix: "+", label: "Clientes Recorrentes" },
+  { value: 200, suffix: "", prefix: "+", label: "Clientes Ativos" },
   { value: 26, suffix: "", label: "Equipamentos" },
 ];
 
@@ -490,7 +490,8 @@ export const companyInfo = {
   email: "contato@geoforte.com.br",
   address: {
     street: "Av. Luís Viana Filho, 13223",
-    complement: "Hangar Business Park, Sala 419",
+    // Igual ao Perfil da Empresa no Google ("13223 - Hangar 6 - Sala 419"), confirmado na reunião de 09/12/2026.
+    complement: "Hangar Business Park, Hangar 6, Sala 419",
     neighborhood: "São Cristóvão",
     city: "Salvador",
     state: "BA",
