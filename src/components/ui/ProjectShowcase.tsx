@@ -151,12 +151,12 @@ export default function ProjectShowcase({
                 pré-moldadas e equipamentos.
               </span>
             </span>
-            <span className="grid grid-cols-3 gap-2 sm:gap-3" aria-hidden>
+            <span className="grid grid-cols-3 gap-2 sm:gap-3">
               {registros.slice(0, 3).map((r) => (
                 <span key={r.src} className="relative block aspect-square overflow-hidden bg-graphite-raised">
                   <Image
                     src={r.src}
-                    alt=""
+                    alt={r.alt}
                     fill
                     sizes="(min-width: 1024px) 170px, 30vw"
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
