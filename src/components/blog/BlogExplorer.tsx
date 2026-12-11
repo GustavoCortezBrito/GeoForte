@@ -187,11 +187,11 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
       {/* Bancada de filtros: busca e ordem; temas em cartões com ícone, contagem e assunto */}
       <div className="bg-canvas-sunk border-b border-rule">
         <div className="max-w-6xl mx-auto px-5 pt-10 pb-8 sm:pt-12">
-          <div className="flex flex-col gap-3 md:flex-row md:items-stretch md:justify-between">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch lg:justify-between">
             <form
               role="search"
               onSubmit={(e) => e.preventDefault()}
-              className="md:w-[min(100%,34rem)]"
+              className="lg:w-[min(100%,34rem)]"
             >
               <label htmlFor="blog-busca" className="sr-only">
                 Buscar artigos
@@ -242,14 +242,14 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
               <span className="hidden sm:inline pt-4 text-ink-3 text-[13px] font-display font-medium">
                 Ordem
               </span>
-              <div className="flex flex-1 md:flex-none">
+              <div className="flex flex-1 lg:flex-none">
                 {orders.map((o, i) => (
                   <button
                     key={o.value}
                     type="button"
                     onClick={() => update({ order: o.value })}
                     aria-pressed={order === o.value}
-                    className={`flex-1 md:flex-none h-14 px-4 border text-[13.5px] font-display font-medium transition-colors ${
+                    className={`flex-1 lg:flex-none h-14 px-4 border text-[13.5px] font-display font-medium transition-colors ${
                       i > 0 ? "-ml-px" : ""
                     } ${
                       order === o.value
@@ -268,7 +268,7 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
           <div
             role="group"
             aria-label="Filtrar por tema"
-            className="mt-8 -mx-5 px-5 flex gap-2 overflow-x-auto snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:px-0 lg:grid lg:grid-cols-6 lg:gap-3 lg:overflow-visible"
+            className="mt-8 -mx-5 px-5 scroll-px-5 flex gap-2 overflow-x-auto snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:px-0 lg:grid lg:grid-cols-6 lg:gap-3 lg:overflow-visible"
           >
             {[[ALL, posts.length] as const, ...categories].map(([name, count]) => {
               const active = category === name;

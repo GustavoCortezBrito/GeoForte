@@ -18,8 +18,8 @@ export default function WhatsAppButton() {
     () => false,
   );
 
-  // Propostas comerciais são links privados, com o próprio contato.
-  if (!mounted || pathname.startsWith("/propostas")) return null;
+  // Propostas comerciais e a pesquisa de satisfação são links privados, com foco próprio.
+  if (!mounted || pathname.startsWith("/propostas") || pathname.startsWith("/satisfacao")) return null;
 
   return (
     <FloatingWhatsApp

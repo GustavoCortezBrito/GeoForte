@@ -45,7 +45,7 @@ export default function Services() {
               </a>
               <a
                 href={`tel:+55${companyInfo.phone.replace(/\D/g, "")}`}
-                className="mt-5 flex items-center gap-2.5 text-ink text-[15px] font-display font-medium hover:text-brand transition-colors"
+                className="tap mt-5 flex items-center gap-2.5 text-ink text-[15px] font-display font-medium hover:text-brand transition-colors"
               >
                 <Phone size={16} strokeWidth={1.75} aria-hidden className="text-brand" />
                 {companyInfo.phone}

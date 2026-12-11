@@ -295,3 +295,21 @@ a {
 .geoforte-timeline .vertical-timeline-element-icon {
   box-shadow: 0 0 0 5px var(--canvas) !important;
 }
+
+/* Área de toque mínima (~40 px) para links soltos de texto pequeno e ícones,
+   sem mudar o layout: um pseudo-elemento invisível amplia a área clicável. */
+@layer utilities {
+  .tap,
+  .tap-icon {
+    position: relative;
+  }
+  .tap::after,
+  .tap-icon::after {
+    content: "";
+    position: absolute;
+    inset: -0.625rem -0.25rem;
+  }
+  .tap-icon::after {
+    inset: -0.625rem;
+  }
+}

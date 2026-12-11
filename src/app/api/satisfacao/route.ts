@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { Resend } from "resend";
+import { satisfacaoEmailHtml } from "@/lib/email/satisfacao";
 
 /**
  * Recebe a pesquisa de satisfação (/satisfacao) e envia por e-mail à equipe,
@@ -35,13 +36,6 @@ function rateLimited(ip: string) {
   return recent.length > MAX_PER_WINDOW;
 }
 
-const escapeHtml = (s: string) =>
-  s
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const score = (v: unknown, min: number, max: number) => {
@@ -112,25 +106,7 @@ export async function POST(request: NextRequest) {
       ? "NÃO autorizou a publicação: o comentário é só para a equipe."
       : "";
 
-  const html = `
-    <div style="font-family:Arial,Helvetica,sans-serif;color:#22252a;max-width:560px">
-      <h2 style="margin:0 0 16px;border-bottom:3px solid #ef6c1a;padding-bottom:12px">
-        Pesquisa de satisfação respondida
-      </h2>
-      <table style="border-collapse:collapse;width:100%">
-        ${rows
-          .map(
-            ([k, v]) =>
-              `<tr><td style="padding:8px 12px 8px 0;color:#696f7a;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:8px 0"><strong>${escapeHtml(v)}</strong></td></tr>`,
-          )
-          .join("")}
-      </table>
-      <h3 style="margin:24px 0 8px">O que podemos melhorar</h3>
-      <p style="white-space:pre-wrap;margin:0;line-height:1.5">${escapeHtml(melhorar) || "—"}</p>
-      <h3 style="margin:24px 0 8px">Comentário / depoimento</h3>
-      <p style="white-space:pre-wrap;margin:0;line-height:1.5">${escapeHtml(depoimento) || "—"}</p>
-      ${publicacao ? `<p style="margin-top:12px;font-weight:bold">${escapeHtml(publicacao)}</p>` : ""}
-    </div>`;
+  const html = satisfacaoEmailHtml({ name, company, email, obra, nps, notas, melhorar, depoimento, autoriza, publicacao });
 
   const plain = [
     "Pesquisa de satisfação respondida",

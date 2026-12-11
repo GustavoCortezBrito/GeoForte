@@ -217,7 +217,7 @@ export default async function PostPage({ params }: Props) {
                 </div>
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
+                  className="tap inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
                 >
                   Todos os artigos
                   <ArrowRight size={15} aria-hidden />

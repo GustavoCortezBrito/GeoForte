@@ -201,7 +201,7 @@ export default function Hero() {
             >
               <a
                 href="#contato"
-                className="group inline-flex items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
+                className="group inline-flex w-full justify-center sm:w-auto items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
               >
                 Solicitar diagnóstico técnico
                 <ArrowRight
@@ -212,7 +212,7 @@ export default function Hero() {
               </a>
               <a
                 href="#servicos"
-                className="inline-flex items-center px-7 py-4 text-ink text-[15px] font-display font-medium border border-white/25 hover:border-white/60 hover:bg-white/5 transition-colors"
+                className="inline-flex w-full justify-center sm:w-auto items-center px-7 py-4 text-ink text-[15px] font-display font-medium border border-white/25 hover:border-white/60 hover:bg-white/5 transition-colors"
               >
                 Ver soluções técnicas
               </a>

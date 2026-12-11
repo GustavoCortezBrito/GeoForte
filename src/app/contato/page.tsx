@@ -410,7 +410,7 @@ export default function ContatoPage() {
                 </ul>
                 <a
                   href="#o-que-enviar"
-                  className="mt-5 inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
+                  className="tap mt-5 inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
                 >
                   Ver a lista completa
                   <ArrowDown size={14} aria-hidden />
@@ -498,7 +498,7 @@ export default function ContatoPage() {
               </div>
               <Link
                 href="/blog/checklist-antes-de-contratar-fundacoes"
-                className="inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
+                className="tap inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
               >
                 Checklist completo no blog
                 <ArrowRight size={15} aria-hidden />

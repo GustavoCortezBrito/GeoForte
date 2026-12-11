@@ -47,7 +47,7 @@ export default function Projects() {
           />
           <Link
             href="/projetos"
-            className="inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
+            className="tap inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
           >
             Página de projetos
             <ArrowRight size={15} aria-hidden />

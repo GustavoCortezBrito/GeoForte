@@ -86,7 +86,7 @@ export default function Footer() {
                 href={companyInfo.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink-3 hover:text-brand transition-colors"
+                className="tap-icon text-ink-3 hover:text-brand transition-colors"
                 aria-label="Geoforte no LinkedIn"
               >
                 <LinkedinIcon />
@@ -95,7 +95,7 @@ export default function Footer() {
                 href={companyInfo.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink-3 hover:text-brand transition-colors"
+                className="tap-icon text-ink-3 hover:text-brand transition-colors"
                 aria-label="Geoforte no Instagram"
               >
                 <InstagramIcon />
@@ -104,7 +104,7 @@ export default function Footer() {
                 href={companyInfo.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink-3 hover:text-brand transition-colors"
+                className="tap-icon text-ink-3 hover:text-brand transition-colors"
                 aria-label="Geoforte no Facebook"
               >
                 <FacebookIcon />
@@ -195,26 +195,26 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
               href="/marca"
-              className="text-ink-3 hover:text-brand text-xs font-display font-medium transition-colors"
+              className="tap inline-block text-ink-3 hover:text-brand text-xs font-display font-medium transition-colors"
             >
               Identidade visual
             </Link>
             <Link
               href="/termos-de-uso"
-              className="text-ink-3 hover:text-brand text-xs font-display font-medium transition-colors"
+              className="tap inline-block text-ink-3 hover:text-brand text-xs font-display font-medium transition-colors"
             >
               Termos de uso
             </Link>
             <Link
               href="/politica-de-privacidade"
-              className="text-ink-3 hover:text-brand text-xs font-display font-medium transition-colors"
+              className="tap inline-block text-ink-3 hover:text-brand text-xs font-display font-medium transition-colors"
             >
               Política de privacidade
             </Link>
-            <CookiePreferencesButton className="text-ink-3 hover:text-brand text-xs font-display font-medium transition-colors" />
+            <CookiePreferencesButton className="tap inline-block text-ink-3 hover:text-brand text-xs font-display font-medium transition-colors" />
             <Link
               href="/#inicio"
-              className="text-ink-3 hover:text-brand transition-colors"
+              className="tap-icon text-ink-3 hover:text-brand transition-colors"
               aria-label="Voltar ao topo"
             >
               <ArrowUp size={17} aria-hidden />

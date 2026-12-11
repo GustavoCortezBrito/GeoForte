@@ -131,9 +131,9 @@ export default function BlogPage() {
                 <h2 id="comece-titulo" className="font-display font-bold text-[15px] text-ink">
                   Comece por aqui
                 </h2>
-                <ol className="mt-4 grid border-t border-rule-strong md:grid-cols-3">
+                <ol className="mt-4 grid border-t border-rule-strong lg:grid-cols-3">
                   {guides.map((g, i) => (
-                    <li key={g.slug} className="border-b border-rule md:border-b-0 md:border-r md:px-5 md:first:pl-0 md:last:border-r-0">
+                    <li key={g.slug} className="border-b border-rule lg:border-b-0 lg:border-r lg:px-5 lg:first:pl-0 lg:last:border-r-0">
                       <Link
                         href={`/blog/${g.slug}`}
                         className="group flex h-full items-start gap-4 py-5 pr-2 transition-colors"
@@ -202,7 +202,7 @@ export default function BlogPage() {
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Link
                   href="/contato#formulario"
-                  className="group inline-flex items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
+                  className="group inline-flex w-full justify-center sm:w-auto items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
                 >
                   Solicitar diagnóstico técnico
                   <ArrowRight
@@ -217,7 +217,7 @@ export default function BlogPage() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-7 py-4 text-ink text-[15px] font-display font-medium border border-white/25 hover:border-white/60 hover:bg-white/5 transition-colors"
+                  className="inline-flex w-full justify-center sm:w-auto items-center gap-2.5 px-7 py-4 text-ink text-[15px] font-display font-medium border border-white/25 hover:border-white/60 hover:bg-white/5 transition-colors"
                 >
                   <MessageCircle size={17} aria-hidden />
                   Conversar no WhatsApp
@@ -231,7 +231,7 @@ export default function BlogPage() {
                 </p>
                 <a
                   href={`tel:+55${companyInfo.phone.replace(/\D/g, "")}`}
-                  className="flex items-center gap-2 font-display font-medium text-ink hover:text-brand transition-colors tabular-nums"
+                  className="tap flex items-center gap-2 font-display font-medium text-ink hover:text-brand transition-colors tabular-nums"
                 >
                   <Phone size={15} strokeWidth={1.75} aria-hidden className="text-brand" />
                   {companyInfo.phone}

@@ -54,7 +54,7 @@ export default function CtaBand({
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Link
             href="/contato"
-            className="group inline-flex items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
+            className="group inline-flex w-full justify-center sm:w-auto items-center gap-2.5 px-7 py-4 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
           >
             Solicitar diagnóstico técnico
             <ArrowRight
@@ -67,7 +67,7 @@ export default function CtaBand({
             href={`https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(whatsappText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-7 py-4 text-ink text-[15px] font-display font-medium border border-white/25 hover:border-white/60 hover:bg-white/5 transition-colors"
+            className="inline-flex w-full justify-center sm:w-auto items-center gap-2.5 px-7 py-4 text-ink text-[15px] font-display font-medium border border-white/25 hover:border-white/60 hover:bg-white/5 transition-colors"
           >
             <MessageCircle size={17} aria-hidden />
             Conversar no WhatsApp

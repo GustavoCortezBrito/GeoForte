@@ -127,7 +127,7 @@ export default function MarcaPage() {
         <div className="max-w-5xl mx-auto px-5 pt-10 pb-20">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-ink-3 hover:text-brand text-[13px] font-display font-medium transition-colors"
+            className="tap inline-flex items-center gap-2 text-ink-3 hover:text-brand text-[13px] font-display font-medium transition-colors"
           >
             <ArrowLeft size={15} aria-hidden />
             Voltar ao site
@@ -200,16 +200,16 @@ export default function MarcaPage() {
           </p>
 
           <div className="mt-10 grid sm:grid-cols-2 gap-5">
-            <div className="bg-card border border-rule p-10 flex items-center justify-center min-h-44">
+            <div className="bg-card border border-rule p-6 sm:p-10 flex items-center justify-center min-h-44">
               <GeoforteLogo variant="lockup" tone="onPaper" size={72} />
             </div>
-            <div className="on-graphite bg-graphite p-10 flex items-center justify-center min-h-44">
+            <div className="on-graphite bg-graphite p-6 sm:p-10 flex items-center justify-center min-h-44">
               <GeoforteLogo variant="lockup" tone="onGraphite" size={72} />
             </div>
-            <div className="bg-card border border-rule p-10 flex items-center justify-center min-h-56">
+            <div className="bg-card border border-rule p-6 sm:p-10 flex items-center justify-center min-h-56">
               <GeoforteLogo variant="stacked" tone="onPaper" size={96} />
             </div>
-            <div className="on-graphite bg-graphite p-10 flex items-center justify-center min-h-56">
+            <div className="on-graphite bg-graphite p-6 sm:p-10 flex items-center justify-center min-h-56">
               <GeoforteLogo variant="stacked" tone="onGraphite" size={96} />
             </div>
           </div>

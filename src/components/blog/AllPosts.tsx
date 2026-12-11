@@ -69,7 +69,7 @@ export default function AllPosts({ posts }: { posts: PostMeta[] }) {
                   </h3>
                   <ThemeFilterLink
                     theme={theme}
-                    className="font-display font-semibold text-[13px] text-brand-ink hover:underline underline-offset-4"
+                    className="tap font-display font-semibold text-[13px] text-brand-ink hover:underline underline-offset-4"
                   >
                     Ver com capas
                   </ThemeFilterLink>
