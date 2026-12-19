@@ -1,9 +1,9 @@
 ---
 title: Quanto custa uma fundação? O que realmente pesa no preço
-description: Não existe preço único por metro de estaca. Veja o que define o custo de uma fundação e por que o menor valor unitário nem sempre é o mais econômico.
+description: Não há preço único por metro de estaca. Veja o que define o custo de uma fundação e por que o menor preço unitário nem sempre é o mais econômico.
 category: Obra
 date: 2026-10-06
-seoTitle: Quanto custa uma fundação? O que pesa no preço
+seoTitle: Quanto custa uma fundação? O que define o preço
 related: checklist-antes-de-contratar-fundacoes, como-escolher-o-tipo-de-estaca, prova-de-carga-em-estacas
 image: /images/blog/quanto-custa-uma-fundacao.jpg
 imageAlt: Planta de locação de estacas e blocos sobre a mesa, com escalímetro, lápis, calculadora e capacete laranja

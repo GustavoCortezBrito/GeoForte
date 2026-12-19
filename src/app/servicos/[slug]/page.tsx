@@ -97,7 +97,7 @@ export default async function ServicoPage({ params }: Props) {
     description: service.description,
     url: `${SITE_URL}/servicos/${service.slug}`,
     image: `${SITE_URL}${service.cover.src}`,
-    areaServed: { "@type": "Country", name: "Brasil" },
+    areaServed: businessJsonLd.areaServed,
     provider: businessJsonLd,
   };
 

@@ -1,9 +1,9 @@
 ---
 title: Estaca hélice contínua monitorada: como funciona e quando usar
-description: Entenda as etapas de execução, o que o monitoramento eletrônico registra e em que situações a hélice contínua é uma boa escolha.
+description: Como a estaca hélice contínua monitorada é executada, o que o monitoramento eletrônico registra e quando ela é a melhor escolha em obras urbanas.
 category: Técnicas
 date: 2026-09-22
-seoTitle: Hélice contínua monitorada: como funciona
+seoTitle: Estaca hélice contínua monitorada: como funciona
 related: controle-do-concreto-em-estacas, estaca-escavada-quando-usar, fundacoes-e-vizinhanca-vibracao-e-ruido
 image: /images/obras/trado-helicoidal.jpg
 imageAlt: Trado helicoidal contínuo de uma perfuratriz em operação

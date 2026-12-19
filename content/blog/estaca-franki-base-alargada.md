@@ -1,9 +1,9 @@
 ---
 title: Estaca Franki: base alargada e alta capacidade de carga
-description: Entenda como a estaca Franki é cravada, como se forma a base alargada e o que considerar quanto a vibração e vizinhança.
+description: A estaca Franki é cravada e moldada no local, com base alargada na ponta. Veja como é executada, quando usar e os cuidados com vibração e vizinhança.
 category: Técnicas
 date: 2026-10-08
-seoTitle: Estaca Franki: base alargada e alta carga
+seoTitle: Estaca Franki: o que é e como é executada
 related: estacas-pre-moldadas-de-concreto, fundacoes-e-vizinhanca-vibracao-e-ruido, como-escolher-o-tipo-de-estaca
 image: /images/blog/estaca-franki-base-alargada.jpg
 imageAlt: Equipamento de cravação com tubo de aço de grande diâmetro, monte de brita, betoneira e armadura sobre dormentes

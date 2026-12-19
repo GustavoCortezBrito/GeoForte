@@ -1,8 +1,9 @@
 ---
 title: Estaca escavada: quando ela é a melhor solução
-description: Como a estaca escavada é executada, qual o papel da lama e da camisa metálica na estabilização do furo e em que situações ela se destaca.
+description: Como a estaca escavada é executada, o papel da lama e da camisa metálica na estabilidade do furo e em que obras ela é a melhor solução.
 category: Técnicas
 date: 2026-10-03
+seoTitle: Estaca escavada: o que é, execução e quando usar
 related: estaca-helice-continua-monitorada, sondagem-rotativa-e-mista, controle-do-concreto-em-estacas
 image: /images/blog/estaca-escavada-quando-usar.jpg
 imageAlt: Perfuratriz rotativa retirando a caçamba cheia de argila de um furo largo com camisa de aço na boca

@@ -26,8 +26,16 @@ export const businessJsonLd = {
   foundingDate: "1995",
   areaServed: [
     { "@type": "City", name: "Salvador" },
+    { "@type": "City", name: "Maceió" },
+    { "@type": "City", name: "Ilhéus" },
+    { "@type": "City", name: "Feira de Santana" },
+    { "@type": "City", name: "Vitória da Conquista" },
+    { "@type": "City", name: "Recife" },
+    { "@type": "City", name: "Florianópolis" },
     { "@type": "State", name: "Bahia" },
-    { "@type": "Country", name: "Brasil" },
+    { "@type": "State", name: "Alagoas" },
+    { "@type": "State", name: "Pernambuco" },
+    { "@type": "State", name: "Santa Catarina" },
   ],
   contactPoint: {
     "@type": "ContactPoint",

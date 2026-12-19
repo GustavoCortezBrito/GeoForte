@@ -66,7 +66,7 @@ export const servicePages: ServicePage[] = [
     title: "Estaca hélice contínua monitorada em Salvador",
     seoTitle: "Hélice contínua monitorada em Salvador",
     description:
-      "Estaca hélice contínua monitorada em Salvador e em todo o Brasil: como é executada, quando usar, cuidados e como pedir um diagnóstico à Geoforte.",
+      "Estaca hélice contínua monitorada em Salvador e outras cidades da BA, AL, PE e SC: execução, quando usar e como pedir um diagnóstico à Geoforte.",
     intro:
       "A Geoforte executa estacas hélice contínua com monitoramento eletrônico em tempo real, uma técnica de alta produtividade, indicada para obras urbanas pelo controle de vibração e ruído. Com sede em Salvador, a empresa atua em fundações desde 1995.",
     facts: [

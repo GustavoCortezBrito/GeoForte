@@ -1,9 +1,9 @@
 ---
 title: Prova de carga em estacas: como se confirma o desempenho
-description: O que são os ensaios de carregamento estático e dinâmico, por que existem e como complementam o controle de execução da estaca.
+description: O que é a prova de carga em estacas, como funcionam os ensaios estático e dinâmico e como eles confirmam o desempenho da fundação executada.
 category: Qualidade
 date: 2026-10-12
-seoTitle: Prova de carga em estacas: o que é e para quê
+seoTitle: Prova de carga em estacas: estática e dinâmica
 updated: 2026-12-01
 related: controle-do-concreto-em-estacas, estaca-helice-continua-monitorada, checklist-antes-de-contratar-fundacoes
 image: /images/blog/prova-de-carga-em-estacas.jpg
