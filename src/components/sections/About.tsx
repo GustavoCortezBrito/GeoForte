@@ -66,12 +66,16 @@ export default function About({ title = "Sobre a Geoforte" }: { title?: string }
             <p className="mt-5 text-ink-2 text-[17px] leading-relaxed">
               No mercado desde 1995, a Geoforte é reconhecida por sua excelência
               técnica e confiabilidade operacional. São mais de 1.500 projetos
-              executados em todo o Brasil, com mais de 200 clientes ativos.
+              executados e mais de 200 clientes ativos, com atuação na Bahia, em
+              Alagoas, Pernambuco e Santa Catarina.
             </p>
             <p className="mt-4 text-ink-2 text-[17px] leading-relaxed">
               A empresa desenvolve o projeto geotécnico e executa a fundação ou a
               contenção com equipe e equipamentos próprios: a mesma engenharia que
-              define a solução acompanha a obra até a entrega.
+              define a solução acompanha a obra até a entrega. As obras são
+              gerenciadas em software, com relatórios digitais, e o cliente acessa a
+              pasta digital da sua obra, com toda a documentação e o histórico em
+              tempo real.
             </p>
 
             <ul className="mt-10 border-t-2 border-ink">

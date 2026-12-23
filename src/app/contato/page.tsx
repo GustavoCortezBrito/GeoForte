@@ -164,8 +164,8 @@ const faq = [
     a: (
       <>
         Estacas hélice contínua monitorada, escavadas, Franki, metálicas e pré-moldadas,
-        contenção em cortina de estacas, melhoramento de solo, estruturas pré-fabricadas e
-        projetos de fundação. Veja todos os <Link href="/servicos">serviços</Link>.
+        contenção em cortina de estacas, estruturas pré-fabricadas e projetos de fundações,
+        contenções e estruturas. Veja todos os <Link href="/servicos">serviços</Link>.
       </>
     ),
   },

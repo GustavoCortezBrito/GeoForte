@@ -35,4 +35,4 @@ O ponto de partida é sempre a sondagem. Camadas superficiais de baixa resistên
 
 ## Em resumo
 
-O melhoramento de solo amplia as possibilidades de um terreno difícil, mas depende de diagnóstico e de projeto específicos. A Geoforte atua nessa frente na seção [Serviços e tecnologias](/#servicos). Para saber o que faz sentido no seu caso, envie a sondagem e fale com a engenharia.
+O melhoramento de solo amplia as possibilidades de um terreno difícil, mas depende de diagnóstico e de projeto específicos. Para saber o que faz sentido no seu caso, envie a sondagem e fale com a engenharia.

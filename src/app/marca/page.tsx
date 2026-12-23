@@ -293,7 +293,7 @@ export default function MarcaPage() {
               <p className="mt-6 text-4xl text-ink">Aa Gg 1995</p>
               <p className="mt-5 text-[15px] text-ink-2 leading-relaxed">
                 Estacas hélice contínua monitoradas, escavadas, Franki, metálicas e
-                pré-moldadas, executadas em todo o território nacional.
+                pré-moldadas, executadas na Bahia, em Alagoas, Pernambuco e Santa Catarina.
               </p>
               <p className="mt-6 pt-5 border-t border-rule text-[13px] text-ink-3">
                 Pesos 200–800. Corpo de texto entre 15 e 17 px, medida de 58 a 70

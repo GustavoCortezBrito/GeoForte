@@ -5,7 +5,7 @@ import SectionHead from "@/components/ui/SectionHead";
 import ServiceIndex from "@/components/ui/ServiceIndex";
 
 /**
- * Soluções na home, em versão curta: o índice das oito técnicas (ícone, nome e
+ * Soluções na home, em versão curta: o índice das técnicas (ícone, nome e
  * link para a página ou o artigo de cada uma) ao lado do painel de decisão.
  * As descrições completas ficam em /servicos ("Todas as soluções"): a home
  * resume e leva até lá, sem repetir o texto.
@@ -18,7 +18,7 @@ export default function Services() {
           <div>
             <SectionHead
               title="Serviços & tecnologias"
-              lead="Oito soluções em fundações profundas, executadas com 26 equipamentos próprios de última geração em todo o território nacional."
+              lead="Sete soluções em fundações profundas, executadas com 26 equipamentos próprios de última geração."
             />
 
             {/* Painel de decisão: quem não sabe qual técnica escolher tem para onde ir */}

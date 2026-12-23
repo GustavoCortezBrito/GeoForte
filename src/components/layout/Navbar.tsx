@@ -119,7 +119,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
                 Todos os serviços
               </span>
               <span className="mt-0.5 block text-[13px] leading-snug text-ink-3">
-                As 8 soluções, do projeto à execução
+                As 7 soluções, do projeto à execução
               </span>
             </span>
             <ArrowRight

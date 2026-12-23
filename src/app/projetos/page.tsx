@@ -84,7 +84,7 @@ export default function ProjetosPage() {
           crumbs={[{ name: "Início", href: "/" }, { name: "Projetos" }]}
           title="Projetos de referência"
           accent="referência"
-          lead="Alguns dos mais de 1.500 projetos executados em obras comerciais, industriais e residenciais em todo o Brasil. Fotos reais das obras, apenas recortadas."
+          lead="Alguns dos mais de 1.500 projetos executados em obras comerciais, industriais e residenciais. Fotos reais das obras, apenas recortadas."
           images={[
             {
               src: "/images/obras/mana-kai-cortina.jpg",
@@ -248,7 +248,7 @@ export default function ProjetosPage() {
           </div>
         </section>
 
-        {/* As oito soluções ficam em /servicos; aqui a página fecha nas obras. */}
+        {/* As soluções ficam em /servicos; aqui a página fecha nas obras. */}
         <CtaBand
           title="Quer uma solução como estas na sua obra?"
           whatsappText="Olá! Vi os projetos da Geoforte e gostaria de falar sobre a minha obra."

@@ -2,7 +2,6 @@ import {
   EscavadaIcon,
   FrankiIcon,
   HeliceIcon,
-  MelhoramentoIcon,
   MetalicaIcon,
   PreFabricadaIcon,
   PreMoldadaIcon,
@@ -65,14 +64,6 @@ export const services: Service[] = [
     article: "/blog/estacas-pre-moldadas-de-concreto",
   },
   {
-    id: "melhoramento-solo",
-    title: "Melhoramentos do Solo",
-    description:
-      "Técnicas especializadas para aumentar a capacidade de suporte do solo e reduzir recalques em terrenos desafiadores.",
-    icon: MelhoramentoIcon,
-    article: "/blog/melhoramento-de-solo",
-  },
-  {
     id: "pre-fabricadas",
     title: "Estruturas Pré-Fabricadas",
     description:
@@ -81,9 +72,9 @@ export const services: Service[] = [
   },
   {
     id: "projetos",
-    title: "Projetos de Fundação e Estruturas",
+    title: "Projetos de Fundações, Contenções e Estruturas",
     description:
-      "Elaboração de projetos técnicos de engenharia de fundação e estruturas com análise completa do subsolo.",
+      "Elaboração de projetos técnicos de engenharia de fundações, contenções e estruturas, com análise completa do subsolo.",
     icon: ProjetoIcon,
   },
 ];
@@ -135,7 +126,7 @@ export const solutionSteps: SolutionStep[] = [
     description:
       "A atenção às melhores práticas operacionais e o respeito às normas de segurança são a garantia de um projeto econômico e dentro do cronograma.",
     details:
-      "A Geoforte oferece qualidade e credibilidade com um corpo de engenharia qualificado, investimento contínuo em equipamentos e reportes de produtividade diários.",
+      "A Geoforte oferece qualidade e credibilidade com um corpo de engenharia qualificado, investimento contínuo em equipamentos e reportes de produtividade diários. As obras são gerenciadas em software, com relatórios digitais, e o cliente acessa a pasta digital da sua obra, com toda a documentação e o histórico em tempo real.",
   },
 ];
 

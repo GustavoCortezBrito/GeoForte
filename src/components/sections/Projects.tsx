@@ -43,7 +43,7 @@ export default function Projects() {
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <SectionHead
             title="Projetos de referência"
-            lead="Alguns dos mais de 1.500 projetos executados em obras comerciais, industriais e residenciais em todo o Brasil."
+            lead="Alguns dos mais de 1.500 projetos executados em obras comerciais, industriais e residenciais."
           />
           <Link
             href="/projetos"

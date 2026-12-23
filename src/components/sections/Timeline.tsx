@@ -35,10 +35,10 @@ const milestones = [
   },
   {
     year: "Hoje",
-    title: "Mais de 1.500 obras em todo o Brasil",
+    title: "Mais de 1.500 obras executadas",
     subtitle: "+3,3 milhões de metros de estacas",
     description:
-      "Referência nacional pela entrega da Solução Integrada Geoforte, da análise técnica do solo à execução final, com mais de 200 clientes ativos.",
+      "Referência na entrega da Solução Integrada Geoforte, da análise técnica do solo à execução final, com mais de 200 clientes ativos e atuação na Bahia, em Alagoas, Pernambuco e Santa Catarina.",
   },
 ];
 
@@ -106,7 +106,7 @@ export default function Timeline() {
       <div className="max-w-6xl mx-auto px-5">
         <SectionHead
           title="Nossa trajetória"
-          lead="Os principais marcos da Geoforte, da fundação em 1995 à liderança em grandes obras de fundações profundas no Brasil."
+          lead="Os principais marcos da Geoforte, da fundação em 1995 às grandes obras de fundações profundas de hoje."
         />
 
         <div ref={track} className="relative mt-14">

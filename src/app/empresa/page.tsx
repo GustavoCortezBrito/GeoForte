@@ -124,8 +124,8 @@ export default function EmpresaPage() {
               </h2>
               <p className="mt-5 text-ink-2 text-[17px] leading-relaxed">
                 No mercado desde 1995, a Geoforte é reconhecida por sua excelência técnica e
-                confiabilidade operacional. São mais de 1.500 projetos executados em todo o Brasil,
-                com mais de 200 clientes ativos.
+                confiabilidade operacional. São mais de 1.500 projetos executados e mais de 200
+                clientes ativos, com atuação na Bahia, em Alagoas, Pernambuco e Santa Catarina.
               </p>
               <p className="mt-4 text-ink-2 text-[17px] leading-relaxed">
                 A empresa desenvolve o projeto geotécnico e executa a fundação ou a contenção com
@@ -223,7 +223,7 @@ export default function EmpresaPage() {
           <Timeline />
         </div>
 
-        {/* Onde estamos. As oito soluções ficam em /servicos (o menu e a faixa
+        {/* Onde estamos. As soluções ficam em /servicos (o menu e a faixa
             final levam até lá), para a lista não se repetir aqui. */}
         <section
           id="escritorio"
