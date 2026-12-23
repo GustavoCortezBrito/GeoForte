@@ -249,7 +249,7 @@ const channels: {
     icon: ClipboardList,
     label: "Formulário",
     value: "Diagnóstico técnico",
-    action: "Enviar os dados da obra",
+    action: "Solicitar",
     href: "#formulario",
   },
 ];
@@ -288,8 +288,8 @@ export default function ContatoPage() {
           <svg
             viewBox={mark.viewBox}
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-10 h-[125%] w-auto opacity-[0.06]"
-            fill="#ef6c1a"
+            className="pointer-events-none absolute -right-24 -top-10 h-[125%] w-auto text-ink opacity-[0.06]"
+            fill="currentColor"
           >
             <path d={mark.ring} />
             <rect {...mark.bar} />
@@ -308,7 +308,7 @@ export default function ContatoPage() {
                   Conte o que você vai construir. A engenharia da Geoforte analisa o projeto e o
                   subsolo e indica a solução de fundação mais adequada.
                 </p>
-                <p className="mt-6 inline-flex items-center gap-2 font-display font-semibold text-[13.5px] text-ink">
+                <p className="mt-6 inline-flex items-center gap-2 font-display font-semibold text-[13px] text-ink">
                   <Clock size={15} strokeWidth={2} aria-hidden className="text-brand" />
                   Resposta da engenharia em até 1 dia útil
                 </p>
@@ -341,7 +341,7 @@ export default function ContatoPage() {
                           <span className="mt-1 block break-words font-display font-bold text-[16px] sm:mt-1.5 sm:text-[17px] leading-snug text-ink tabular-nums">
                             {c.value}
                           </span>
-                          <span className="mt-1 hidden text-[13.5px] text-ink-2 group-hover:text-ink transition-colors sm:block">
+                          <span className="mt-1 hidden text-[13px] text-ink-2 group-hover:text-ink transition-colors sm:block">
                             {c.action}
                           </span>
                         </span>
@@ -410,7 +410,7 @@ export default function ContatoPage() {
                 </ul>
                 <a
                   href="#o-que-enviar"
-                  className="tap mt-5 inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
+                  className="tap mt-5 inline-flex items-center gap-1.5 font-display font-semibold text-[13px] text-brand-ink hover:underline underline-offset-4"
                 >
                   Ver a lista completa
                   <ArrowDown size={14} aria-hidden />

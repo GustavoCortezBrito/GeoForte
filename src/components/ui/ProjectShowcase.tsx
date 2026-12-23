@@ -116,7 +116,7 @@ export default function ProjectShowcase({
                   >
                     {p.title}
                   </span>
-                  <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-display font-semibold text-[11.5px] leading-snug text-paper/75 sm:text-[12.5px]">
+                  <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-display font-semibold text-[13px] leading-snug text-paper/75">
                     <span>{p.technique}</span>
                     {p.location && (
                       <span className="inline-flex items-center gap-1">

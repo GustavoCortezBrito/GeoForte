@@ -50,7 +50,7 @@ export default function ArticleToc({ items }: { items: { id: string; text: strin
               <a
                 href={`#${item.id}`}
                 aria-current={on ? "location" : undefined}
-                className={`-ml-[2px] block border-l-2 py-1.5 pl-4 font-display text-[13.5px] leading-snug transition-colors ${
+                className={`-ml-[2px] block border-l-2 py-1.5 pl-4 font-display text-[13px] leading-snug transition-colors ${
                   on
                     ? "border-brand font-semibold text-ink"
                     : "border-transparent font-medium text-ink-3 hover:text-ink"
@@ -64,9 +64,9 @@ export default function ArticleToc({ items }: { items: { id: string; text: strin
       </ol>
       <Link
         href="/contato#formulario"
-        className="mt-8 inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
+        className="mt-8 inline-flex items-center gap-1.5 font-display font-semibold text-[13px] text-brand-ink hover:underline underline-offset-4"
       >
-        Falar com a engenharia
+        Solicitar diagnóstico técnico
         <ArrowRight size={14} aria-hidden />
       </Link>
     </nav>

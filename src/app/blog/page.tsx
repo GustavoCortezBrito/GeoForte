@@ -145,7 +145,7 @@ export default function BlogPage() {
                           <span className="block font-display font-bold text-[15.5px] leading-snug text-ink text-balance group-hover:text-brand transition-colors">
                             {g.title}
                           </span>
-                          <span className="mt-1.5 block text-[12.5px] text-ink-3 tabular-nums">
+                          <span className="mt-1.5 block text-[13px] text-ink-3 tabular-nums">
                             {g.category} · {g.readingMinutes} min de leitura
                           </span>
                         </span>
@@ -178,13 +178,6 @@ export default function BlogPage() {
               backgroundImage: gridBg,
               backgroundSize: "56px 56px",
               maskImage: "radial-gradient(80% 140% at 0% 100%, #000 10%, transparent 70%)",
-            }}
-          />
-          <div
-            aria-hidden
-            className="absolute -right-24 top-0 w-[44rem] h-[44rem] rounded-full"
-            style={{
-              background: "radial-gradient(circle, rgba(239,108,26,0.14) 0%, transparent 62%)",
             }}
           />
 
@@ -239,17 +232,18 @@ export default function BlogPage() {
               </div>
             </div>
 
-            {/* O símbolo da marca em escala de obra, cravado no canto direito */}
+            {/* O símbolo da marca em escala de obra, em contorno grafite (como na
+                faixa final das páginas internas), cravado no canto direito */}
             <div aria-hidden className="relative hidden lg:block self-stretch min-h-[22rem]">
               <svg
                 viewBox={mark.viewBox}
-                className="absolute right-0 -top-24 -bottom-24 h-[calc(100%+12rem)] w-auto"
+                className="absolute right-0 -top-24 -bottom-24 h-[calc(100%+12rem)] w-auto text-ink"
                 fill="none"
               >
-                <g fill="#ef6c1a" opacity="0.2">
-                  <path d={mark.ring} />
-                  <rect {...mark.bar} />
-                  <path d={mark.pile} />
+                <g stroke="currentColor" strokeWidth="1.25" opacity="0.2">
+                  <path d={mark.ring} vectorEffect="non-scaling-stroke" />
+                  <rect {...mark.bar} vectorEffect="non-scaling-stroke" />
+                  <path d={mark.pile} vectorEffect="non-scaling-stroke" />
                 </g>
               </svg>
             </div>

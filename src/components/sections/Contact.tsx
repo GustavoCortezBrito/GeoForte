@@ -205,7 +205,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
                   <RadioGroup.Item
                     key={s.value}
                     value={s.value}
-                    className="px-4 py-2.5 border border-rule-strong text-ink-2 text-[13.5px] font-display font-medium
+                    className="px-4 py-2.5 border border-rule-strong text-ink-2 text-[13px] font-display font-medium
                       transition-colors outline-none hover:border-ink hover:text-ink
                       focus-visible:ring-2 focus-visible:ring-brand-ink focus-visible:ring-offset-2
                       data-[state=checked]:bg-graphite data-[state=checked]:border-graphite data-[state=checked]:text-paper"
@@ -243,7 +243,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
                 ) : (
                   <>
                     <Send size={16} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
-                    Enviar para diagnóstico
+                    Solicitar diagnóstico técnico
                   </>
                 )}
               </button>
@@ -319,7 +319,7 @@ export default function Contact() {
               className="flex items-center justify-center gap-2.5 w-full py-4 bg-[#25d366] hover:bg-[#1eb85a] text-graphite text-[15px] font-display font-bold transition-colors"
             >
               <MessageCircle size={18} aria-hidden />
-              Falar agora no WhatsApp
+              Conversar no WhatsApp
             </a>
 
             {/* Fotos reais do complexo onde fica o escritório (não de um bloco específico). */}
@@ -344,7 +344,7 @@ export default function Contact() {
 
             <dl className="mt-6">
               <div className="py-5 border-t border-rule">
-                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
+                <dt className="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
                   <MapPin size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
                   Sede administrativa
                 </dt>
@@ -366,7 +366,7 @@ export default function Contact() {
               </div>
 
               <div className="py-5 border-t border-rule">
-                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
+                <dt className="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
                   <Phone size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
                   Central telefônica
                 </dt>
@@ -381,7 +381,7 @@ export default function Contact() {
               </div>
 
               <div className="py-5 border-t border-b border-rule">
-                <dt className="font-display font-bold text-[10.5px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
+                <dt className="font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3 flex items-center gap-3.5">
                   <Mail size={17} strokeWidth={1.75} aria-hidden className="text-brand shrink-0" />
                   E-mail comercial
                 </dt>

@@ -238,7 +238,7 @@ export default async function ServicoPage({ params }: Props) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-display font-bold text-[15px] text-ink">Ficou alguma dúvida?</span>
-                  <span className="block text-[13.5px] text-ink-2">Pergunte à engenharia no WhatsApp</span>
+                  <span className="block text-[13px] text-ink-2">Pergunte à engenharia no WhatsApp</span>
                 </span>
                 <ArrowRight size={16} aria-hidden className="shrink-0 text-brand-ink transition-transform group-hover:translate-x-1" />
               </a>
@@ -279,7 +279,7 @@ export default async function ServicoPage({ params }: Props) {
                       <ArrowRight
                         size={17}
                         aria-hidden
-                        className="shrink-0 text-brand transition-transform group-hover:translate-x-1"
+                        className="shrink-0 text-ink-3 transition-[color,transform] group-hover:translate-x-1 group-hover:text-brand-ink"
                       />
                     </Link>
                   </li>
@@ -308,7 +308,7 @@ export default async function ServicoPage({ params }: Props) {
                           />
                         </span>
                         <span className="flex-1">{s.name}</span>
-                        <ArrowRight size={16} aria-hidden className="shrink-0 text-brand transition-transform group-hover:translate-x-1" />
+                        <ArrowRight size={16} aria-hidden className="shrink-0 text-ink-3 transition-[color,transform] group-hover:translate-x-1 group-hover:text-brand-ink" />
                       </Link>
                     </li>
                   ))}

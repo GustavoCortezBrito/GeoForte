@@ -13,7 +13,7 @@ import {
   Ruler,
   type LucideIcon,
 } from "lucide-react";
-import { campoPhotos } from "@/lib/data";
+import { campoPhotos, workPhotos } from "@/lib/data";
 
 /**
  * Páginas de serviço (/servicos/<slug>): uma por serviço, para quem busca a
@@ -127,13 +127,10 @@ export const servicePages: ServicePage[] = [
       "Remoção do material escavado (lameiro) das pistas e bota-fora.",
       "Blocos de coroamento, arrasamento das estacas e vigas de fundação.",
     ],
+    // A perfuratriz com a marca abre /empresa; aqui a galeria começa pela torre
+    // com trado (também registro de hélice), para a mesma foto não abrir duas páginas.
     photos: [
-      {
-        src: "/images/obras/perfuratriz-geoforte.jpg",
-        alt: "Perfuratriz com a marca Geoforte e trado helicoidal, com a equipe de capacete em volta",
-        caption: "Perfuratriz da Geoforte com trado helicoidal",
-        note: "Registro de obra",
-      },
+      workPhotos[3],
       {
         src: "/images/obras/adorato-cabula.jpg",
         alt: "Perfuratriz com trado helicoidal em operação, junto à contenção em concreto",

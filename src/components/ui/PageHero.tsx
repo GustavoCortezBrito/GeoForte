@@ -69,7 +69,8 @@ export default function PageHero({
 
   return (
     <section className="on-graphite relative isolate overflow-hidden bg-graphite">
-      {/* Malha técnica que se apaga para a direita, e um calor laranja atrás das fotos */}
+      {/* Malha técnica que se apaga para a direita. Sem halo laranja: o laranja
+          fica para o botão, o fio e a estaca (regra do laranja escasso). */}
       <div
         aria-hidden
         className="absolute inset-0 -z-10"
@@ -78,11 +79,6 @@ export default function PageHero({
           backgroundSize: "56px 56px",
           maskImage: "radial-gradient(80% 110% at 0% 0%, #000 0%, transparent 72%)",
         }}
-      />
-      <div
-        aria-hidden
-        className="absolute -right-40 -top-24 -z-10 h-[46rem] w-[46rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(239,108,26,0.12) 0%, transparent 62%)" }}
       />
 
       <div className="max-w-6xl mx-auto px-5 pt-28 sm:pt-32">

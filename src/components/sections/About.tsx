@@ -1,12 +1,25 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { companyInfo } from "@/lib/data";
-import { Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { campoPhotos } from "@/lib/data";
 import SectionHead from "@/components/ui/SectionHead";
 
-/** `title`: na página /empresa o H1 já diz "Sobre a Geoforte", então a seção usa outro título. */
+// A empresa por inteiro está em /empresa; aqui vai o resumo e o caminho até cada parte.
+const empresaLinks = [
+  { href: "/empresa#empresa", title: "Quem somos, missão e princípios" },
+  { href: "/empresa#solucao", title: "Solução Integrada Geoforte" },
+  { href: "/empresa#historia", title: "Nossa trajetória" },
+  { href: "/empresa#selo", title: "Selo GeoSelos de capacitação técnica" },
+];
+
+// Foto real enviada pela equipe: a perfuratriz da Geoforte exposta em feira. A
+// perfuratriz em obra abre /empresa, para a mesma foto não abrir duas páginas.
+const photo = campoPhotos.equip4;
+
+/** Resumo da empresa na home, com links para as seções de /empresa. */
 export default function About({ title = "Sobre a Geoforte" }: { title?: string }) {
   return (
     <section id="empresa" className="py-24 sm:py-32 bg-canvas-sunk">
@@ -16,17 +29,16 @@ export default function About({ title = "Sobre a Geoforte" }: { title?: string }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative lg:sticky lg:top-28"
+          className="relative"
         >
-          {/* Foto real enviada pela equipe, sem tratamento: só recorte. */}
           <div className="relative w-full h-[480px] sm:h-[600px] overflow-hidden bg-canvas border border-rule">
             <Image
-              src="/images/obras/perfuratriz-geoforte.jpg"
-              alt="Perfuratriz com a marca Geoforte e trado helicoidal, com a equipe de capacete em volta"
+              src={photo.src}
+              alt={photo.alt}
               fill
               sizes="(min-width: 1024px) 560px, 100vw"
               className="object-cover"
-              style={{ objectPosition: "50% 66%" }}
+              style={{ objectPosition: photo.focus }}
             />
           </div>
           {/* Placa de obra: placa grafite com o numeral laranja, nos dois temas. */}
@@ -56,33 +68,26 @@ export default function About({ title = "Sobre a Geoforte" }: { title?: string }
               técnica e confiabilidade operacional. São mais de 1.500 projetos
               executados em todo o Brasil, com mais de 200 clientes ativos.
             </p>
+            <p className="mt-4 text-ink-2 text-[17px] leading-relaxed">
+              A empresa desenvolve o projeto geotécnico e executa a fundação ou a
+              contenção com equipe e equipamentos próprios: a mesma engenharia que
+              define a solução acompanha a obra até a entrega.
+            </p>
 
-            <figure className="mt-10">
-              <div className="rule-driven max-w-40" aria-hidden />
-              <blockquote className="mt-5 font-display text-[19px] leading-[1.5] text-ink text-balance">
-                {companyInfo.mission}
-              </blockquote>
-              <figcaption className="mt-3 text-[11px] font-display font-bold uppercase tracking-[0.16em] text-ink-3">
-                Missão Geoforte
-              </figcaption>
-            </figure>
-
-            <h3 className="mt-14 font-display font-bold text-xl leading-snug text-ink">
-              Princípios fundamentais
-            </h3>
-            <ul className="mt-4">
-              {companyInfo.principles.map((p) => (
-                <li
-                  key={p}
-                  className="flex items-start gap-3.5 py-3.5 border-t border-rule text-[15px] leading-relaxed text-ink-2"
-                >
-                  <Check
-                    size={17}
-                    strokeWidth={2.25}
-                    aria-hidden
-                    className="text-brand-ink shrink-0 mt-[3px]"
-                  />
-                  {p}
+            <ul className="mt-10 border-t-2 border-ink">
+              {empresaLinks.map((l) => (
+                <li key={l.href} className="border-b border-rule">
+                  <Link
+                    href={l.href}
+                    className="group flex items-center justify-between gap-4 py-4 font-display font-bold text-[15.5px] leading-snug text-ink transition-colors hover:text-brand-ink sm:px-3 sm:-mx-3 hover:bg-card"
+                  >
+                    {l.title}
+                    <ArrowRight
+                      size={16}
+                      aria-hidden
+                      className="shrink-0 text-ink-3 transition-[color,transform] group-hover:translate-x-1 group-hover:text-brand-ink"
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>

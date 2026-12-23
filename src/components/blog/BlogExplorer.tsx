@@ -167,6 +167,11 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
   const start = (current - 1) * PAGE_SIZE;
   const visible = list.slice(start, start + PAGE_SIZE);
   const showFeatured = hasFeatured && current === 1;
+  // Contagem única: o destaque conta como o artigo 1 da visão padrão, então a
+  // paginação usa o mesmo total do topo da página e do cartão "Todos".
+  const offset = hasFeatured ? 1 : 0;
+  const firstShown = showFeatured ? 1 : start + 1 + offset;
+  const lastShown = Math.min(start + PAGE_SIZE, list.length) + offset;
 
   const goTo = (n: number) => {
     setView((v) => ({ ...v, page: n }));
@@ -230,7 +235,7 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                     key={s}
                     type="button"
                     onClick={() => update({ query: s, category: ALL })}
-                    className="border border-rule px-2.5 py-1 font-display font-medium text-[12.5px] text-ink-2 hover:border-ink hover:text-ink transition-colors"
+                    className="border border-rule px-2.5 py-1 font-display font-medium text-[13px] text-ink-2 hover:border-ink hover:text-ink transition-colors"
                   >
                     {s}
                   </button>
@@ -249,7 +254,7 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                     type="button"
                     onClick={() => update({ order: o.value })}
                     aria-pressed={order === o.value}
-                    className={`flex-1 lg:flex-none h-14 px-4 border text-[13.5px] font-display font-medium transition-colors ${
+                    className={`flex-1 lg:flex-none h-14 px-4 border text-[13px] font-display font-medium transition-colors ${
                       i > 0 ? "-ml-px" : ""
                     } ${
                       order === o.value
@@ -303,12 +308,12 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                         active ? "text-ink" : "text-ink-3 group-hover:text-ink transition-colors"
                       }`}
                     >
-                      {String(count).padStart(2, "0")}
+                      {count}
                     </span>
                   </span>
                   <span className="block">
                     <span className="block font-display font-bold text-[15px] text-ink">{name}</span>
-                    <span className="mt-1 block text-[12.5px] leading-snug text-ink-3 line-clamp-2">
+                    <span className="mt-1 block text-[13px] leading-snug text-ink-3 line-clamp-2">
                       {name === ALL ? "Todos os artigos do blog." : THEME_NOTES[name]}
                     </span>
                   </span>
@@ -318,14 +323,14 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
           </div>
 
           <div className="mt-7 pt-4 border-t-2 border-ink flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-            <p role="status" aria-live="polite" className="text-ink-2 text-[13.5px]">
+            <p role="status" aria-live="polite" className="text-ink-2 text-[13px]">
               {status}
             </p>
             {filtering && (
               <button
                 type="button"
                 onClick={() => update({ query: "", category: ALL })}
-                className="inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
+                className="inline-flex items-center gap-1.5 font-display font-semibold text-[13px] text-brand-ink hover:underline underline-offset-4"
               >
                 <X size={14} aria-hidden />
                 Limpar busca e tema
@@ -375,7 +380,7 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                     <ArrowRight
                       size={16}
                       aria-hidden
-                      className="text-brand-ink transition-transform group-hover:translate-x-1"
+                      className="text-ink-3 transition-[color,transform] group-hover:translate-x-1 group-hover:text-brand-ink"
                     />
                   </span>
                 </p>
@@ -410,7 +415,7 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
                   href="/contato#formulario"
                   className="px-5 py-3 border border-rule-strong text-ink text-[14px] font-display font-medium hover:border-ink transition-colors"
                 >
-                  Falar com a engenharia
+                  Solicitar diagnóstico técnico
                 </Link>
               </div>
             </div>
@@ -461,8 +466,7 @@ export default function BlogExplorer({ posts }: { posts: PostMeta[] }) {
               </div>
 
               <p className="text-ink-3 text-sm tabular-nums">
-                Mostrando {start + 1}–{Math.min(start + PAGE_SIZE, list.length)} de{" "}
-                {list.length}
+                Mostrando {firstShown}–{lastShown} de {filtered.length}
               </p>
             </nav>
           )}

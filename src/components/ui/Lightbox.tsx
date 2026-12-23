@@ -124,7 +124,7 @@ export function useLightbox(photos: LightboxPhoto[]): {
                 <p className="font-display font-bold text-[15px] text-ink">{current.caption}</p>
               )}
               {current.note && (
-                <p className="mt-0.5 font-display font-semibold text-[12.5px] text-brand">{current.note}</p>
+                <p className="mt-0.5 font-display font-semibold text-[13px] text-brand">{current.note}</p>
               )}
               <p className="mt-1.5">{current.alt}</p>
             </div>

@@ -123,12 +123,12 @@ export default function ServicosPage() {
                   ))}
                 </dl>
                 <div className="mt-auto pt-4">
-                  <p className="flex items-center justify-between border-t-2 border-ink pt-3.5 font-display font-semibold text-[13.5px] text-ink">
+                  <p className="flex items-center justify-between border-t-2 border-ink pt-3.5 font-display font-semibold text-[13px] text-ink">
                     Como executamos
                     <ArrowRight
                       size={16}
                       aria-hidden
-                      className="text-brand-ink transition-transform group-hover:translate-x-1"
+                      className="text-ink-3 transition-[color,transform] group-hover:translate-x-1 group-hover:text-brand-ink"
                     />
                   </p>
                 </div>
@@ -189,15 +189,18 @@ export default function ServicosPage() {
           </div>
         </section>
 
-        {/* Selo de capacitação */}
+        {/* Selo de capacitação: aqui a versão curta; as modalidades ficam em /empresa */}
         <section aria-labelledby="selo" className="max-w-6xl mx-auto px-5 py-20 sm:py-24">
-          <SectionTitle
-            id="selo"
-            title="Capacitação técnica reconhecida"
-            lead="O selo GeoSelos reconhece a capacitação técnica da Geoforte em sete modalidades de fundações e contenções."
-          />
+          <SectionTitle id="selo" title="Capacitação técnica reconhecida" />
           <div className="mt-12">
-            <SealPanel />
+            <SealPanel compact />
+            <Link
+              href="/empresa#selo"
+              className="tap mt-6 inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4 sm:ml-34"
+            >
+              Ver as modalidades certificadas
+              <ArrowRight size={15} aria-hidden className="shrink-0" />
+            </Link>
           </div>
         </section>
 
@@ -232,7 +235,7 @@ export default function ServicosPage() {
                       {href && (
                         <Link
                           href={href}
-                          className="mt-3 inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
+                          className="mt-3 inline-flex items-center gap-1.5 font-display font-semibold text-[13px] text-ink transition-colors hover:text-brand-ink hover:underline underline-offset-4"
                         >
                           {s.page ? "Como executamos" : "Entenda a técnica"}
                           <ArrowRight size={14} aria-hidden />

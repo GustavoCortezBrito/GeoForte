@@ -217,7 +217,7 @@ export default function SatisfactionForm({ photo }: { photo: { src: string; alt:
             </ol>
           </div>
 
-          <div className="mt-auto hidden space-y-3 pt-10 text-[13.5px] text-ink-3 lg:block">
+          <div className="mt-auto hidden space-y-3 pt-10 text-[13px] text-ink-3 lg:block">
             <p className="flex items-center gap-2.5">
               <Clock size={16} strokeWidth={1.75} aria-hidden className="text-brand" />
               Cerca de 2 minutos
@@ -317,7 +317,7 @@ export default function SatisfactionForm({ photo }: { photo: { src: string; alt:
                           );
                         })}
                       </div>
-                      <div className="mt-3 flex justify-between font-display font-semibold text-[12.5px] text-ink-3" aria-hidden>
+                      <div className="mt-3 flex justify-between font-display font-semibold text-[13px] text-ink-3" aria-hidden>
                         <span>Não recomendaria</span>
                         <span>Recomendaria com certeza</span>
                       </div>
@@ -469,7 +469,7 @@ export default function SatisfactionForm({ photo }: { photo: { src: string; alt:
                     <ArrowRight size={17} aria-hidden className="transition-transform group-hover:translate-x-1" />
                   </button>
                 </div>
-                <p className="mt-3 hidden text-right text-[12px] text-ink-3 sm:block">ou pressione Enter</p>
+                <p className="mt-3 hidden text-right text-[13px] text-ink-3 sm:block">ou pressione Enter</p>
               </>
             )}
           </div>

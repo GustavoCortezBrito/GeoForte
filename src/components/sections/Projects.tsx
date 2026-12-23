@@ -53,7 +53,7 @@ export default function Projects() {
             <ArrowRight size={15} aria-hidden />
           </Link>
         </div>
-        <p className="mt-8 text-[13.5px] text-ink-3">Toque em uma obra para ver a foto inteira.</p>
+        <p className="mt-8 text-[13px] text-ink-3">Toque em uma obra para ver a foto inteira.</p>
         <div className="mt-5">
           <ProjectShowcase
             items={items}

@@ -41,7 +41,7 @@ export default function PostCard({
         </p>
         {/* mt-auto + pt: a base fica alinhada entre cartões de textos diferentes */}
         <div className="mt-auto pt-5">
-          <p className="flex items-center justify-between gap-4 border-t border-rule pt-3.5 font-display font-semibold text-[12.5px] text-ink-3 tabular-nums">
+          <p className="flex items-center justify-between gap-4 border-t border-rule pt-3.5 font-display font-semibold text-[13px] text-ink-3 tabular-nums">
             <span>
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span aria-hidden> · </span>
@@ -50,7 +50,7 @@ export default function PostCard({
             <ArrowRight
               size={16}
               aria-hidden
-              className="shrink-0 text-brand-ink transition-transform group-hover:translate-x-1"
+              className="shrink-0 text-ink-3 transition-[color,transform] group-hover:translate-x-1 group-hover:text-brand-ink"
             />
           </p>
         </div>

@@ -10,7 +10,7 @@ import GeoforteLogo from "@/components/ui/GeoforteLogo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navItem =
-  "relative text-ink-2 hover:text-ink font-display font-medium text-[13.5px] transition-colors py-1 group";
+  "relative text-ink-2 hover:text-ink font-display font-medium text-[13px] transition-colors py-1 group";
 
 /**
  * "Serviços" com as páginas próprias de cada serviço. Padrão de divulgação
@@ -125,7 +125,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
             <ArrowRight
               size={15}
               aria-hidden
-              className="shrink-0 text-brand-ink transition-transform group-hover/item:translate-x-0.5"
+              className="shrink-0 text-ink-3 transition-[color,transform] group-hover/item:translate-x-0.5 group-hover/item:text-brand-ink"
             />
           </Link>
           <ul className="px-2 py-2">
@@ -224,9 +224,9 @@ export default function Navbar() {
             )}
             <Link
               href={isHome ? "/#contato" : "/contato"}
-              className="ml-1 px-5 py-2.5 text-[13.5px] font-display font-bold bg-brand hover:bg-brand-deep text-graphite transition-colors"
+              className="ml-1 px-5 py-2.5 text-[13px] font-display font-bold bg-brand hover:bg-brand-deep text-graphite transition-colors"
             >
-              Diagnóstico técnico
+              Solicitar diagnóstico técnico
             </Link>
             <span className="w-px h-5 bg-rule-strong" aria-hidden />
             <ThemeToggle className="-mx-1.5" />
@@ -285,7 +285,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="block mt-4 mb-2 py-3.5 text-center text-sm font-display font-bold bg-brand text-graphite"
                 >
-                  Pedir diagnóstico
+                  Solicitar diagnóstico técnico
                 </Link>
                 <div className="flex items-center justify-between pt-2">
                   <span className="text-ink-3 text-xs font-display font-medium">Tema do site</span>

@@ -3,10 +3,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
-import IntegratedSolution from "@/components/sections/IntegratedSolution";
 import Projects from "@/components/sections/Projects";
 import About from "@/components/sections/About";
-import Timeline from "@/components/sections/Timeline";
 import Contact from "@/components/sections/Contact";
 import LoadingScreen from "@/components/ui/LoadingScreen";
 import { companyInfo } from "@/lib/data";
@@ -41,13 +39,13 @@ export default function Home() {
       />
       <LoadingScreen />
       <Navbar />
+      {/* A home resume e leva às páginas: cada bloco completo vive numa página só
+          (soluções em /servicos; Solução Integrada, trajetória e selo em /empresa). */}
       <main>
         <Hero />
         <Services />
-        <IntegratedSolution />
         <Projects />
         <About />
-        <Timeline />
         <Contact />
       </main>
       <Footer />

@@ -240,7 +240,7 @@
       "ink-3": {
         "role": "neutral",
         "displayName": "Steel",
-        "canonical": "#696F7A",
+        "canonical": "#656B76",
         "tonalRamp": [
           "#090b0f",
           "#20242b",
@@ -454,7 +454,7 @@
       "refersTo": "input-field",
       "description": "Sunk field with a strong hairline; border turns orange on focus.",
       "html": "<label class=\"ds-field\"><span class=\"ds-label\">E-mail</span><input class=\"ds-input\" placeholder=\"voce@empresa.com.br\"></label>",
-      "css": ".ds-field{display:block;max-width:360px}.ds-label{display:block;margin-bottom:8px;font-family:var(--font-display,\"Space Grotesk\",system-ui,sans-serif);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3,#696f7a)}.ds-input{width:100%;padding:14px 16px;background:var(--canvas-sunk,#f1f0ec);color:var(--ink,#22252a);border:1px solid var(--rule-strong,rgba(34,37,42,.26));border-radius:0;font-family:var(--font-body,Manrope,system-ui,sans-serif);font-size:15px;caret-color:#ef6c1a;outline:none;transition:border-color .15s,background-color .15s}.ds-input::placeholder{color:var(--ink-3,#696f7a)}.ds-input:focus{border-color:var(--color-brand,#ef6c1a);background:var(--canvas,#fafaf8)}"
+      "css": ".ds-field{display:block;max-width:360px}.ds-label{display:block;margin-bottom:8px;font-family:var(--font-display,\"Space Grotesk\",system-ui,sans-serif);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3,#656b76)}.ds-input{width:100%;padding:14px 16px;background:var(--canvas-sunk,#f1f0ec);color:var(--ink,#22252a);border:1px solid var(--rule-strong,rgba(34,37,42,.26));border-radius:0;font-family:var(--font-body,Manrope,system-ui,sans-serif);font-size:15px;caret-color:#ef6c1a;outline:none;transition:border-color .15s,background-color .15s}.ds-input::placeholder{color:var(--ink-3,#656b76)}.ds-input:focus{border-color:var(--color-brand,#ef6c1a);background:var(--canvas,#fafaf8)}"
     },
     {
       "name": "Top Bar",
@@ -478,7 +478,7 @@
       "refersTo": null,
       "description": "Hairline rows: clause number in a 3rem column, clause text beside it.",
       "html": "<ol class=\"ds-clauses\"><li><span class=\"ds-cn\">2.1</span><span>Elaboração do projeto executivo geotécnico das contenções.</span></li><li><span class=\"ds-cn\">2.2</span><span>Mobilização de equipe própria e perfuratrizes.</span></li><li><span class=\"ds-cn\">2.3</span><span>Fornecimento de concreto e aço conforme o memorial.</span></li></ol>",
-      "css": ".ds-clauses{list-style:none;margin:0;padding:0;max-width:640px}.ds-clauses li{display:grid;grid-template-columns:3rem minmax(0,1fr);column-gap:8px;padding:12px 0;border-top:1px solid var(--rule,rgba(34,37,42,.12));font-family:var(--font-body,Manrope,system-ui,sans-serif);font-size:15px;line-height:1.625;color:var(--ink,#22252a)}.ds-cn{padding-top:1px;font-family:var(--font-display,\"Space Grotesk\",system-ui,sans-serif);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3,#696f7a)}"
+      "css": ".ds-clauses{list-style:none;margin:0;padding:0;max-width:640px}.ds-clauses li{display:grid;grid-template-columns:3rem minmax(0,1fr);column-gap:8px;padding:12px 0;border-top:1px solid var(--rule,rgba(34,37,42,.12));font-family:var(--font-body,Manrope,system-ui,sans-serif);font-size:15px;line-height:1.625;color:var(--ink,#22252a)}.ds-cn{padding-top:1px;font-family:var(--font-display,\"Space Grotesk\",system-ui,sans-serif);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3,#656b76)}"
     },
     {
       "name": "Data Bars",
@@ -486,7 +486,7 @@
       "refersTo": "data-bar",
       "description": "One series in Data Orange, 4px cap, value at the tip; driven from the baseline once.",
       "html": "<ul class=\"ds-bars\"><li><span class=\"ds-bl\"><span class=\"ds-cn\">1.3.1</span>Módulo A</span><span class=\"ds-track\"><span class=\"ds-bar-f\" style=\"width:90%\"></span><b>000,0 m²</b></span></li><li><span class=\"ds-bl\"><span class=\"ds-cn\">1.3.2</span>Módulo B</span><span class=\"ds-track\"><span class=\"ds-bar-f\" style=\"width:62%\"></span><b>000,0 m²</b></span></li><li><span class=\"ds-bl\"><span class=\"ds-cn\">1.3.3</span>Módulo C</span><span class=\"ds-track\"><span class=\"ds-bar-f\" style=\"width:30%\"></span><b>000,0 m²</b></span></li></ul>",
-      "css": ".ds-bars{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:640px}.ds-bars li{display:grid;grid-template-columns:12rem minmax(0,1fr);align-items:center;column-gap:16px}.ds-bl{font-family:var(--font-body,Manrope,system-ui,sans-serif);font-size:15px;color:var(--ink,#22252a)}.ds-cn{margin-right:8px;font-family:var(--font-display,\"Space Grotesk\",system-ui,sans-serif);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3,#696f7a)}.ds-track{display:flex;align-items:center}.ds-bar-f{display:block;height:18px;max-width:calc(100% - 7rem);background:var(--serie,#d25a0e);border-radius:0 4px 4px 0;transform-origin:left;animation:ds-drive .75s cubic-bezier(.65,0,.35,1) both;transition:opacity .15s}.ds-bars:hover .ds-bar-f{opacity:.35}.ds-bars li:hover .ds-bar-f{opacity:1}.ds-track b{margin-left:12px;font-family:var(--font-display,\"Space Grotesk\",system-ui,sans-serif);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink,#22252a)}@keyframes ds-drive{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media (prefers-reduced-motion:reduce){.ds-bar-f{animation:none}}"
+      "css": ".ds-bars{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:640px}.ds-bars li{display:grid;grid-template-columns:12rem minmax(0,1fr);align-items:center;column-gap:16px}.ds-bl{font-family:var(--font-body,Manrope,system-ui,sans-serif);font-size:15px;color:var(--ink,#22252a)}.ds-cn{margin-right:8px;font-family:var(--font-display,\"Space Grotesk\",system-ui,sans-serif);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3,#656b76)}.ds-track{display:flex;align-items:center}.ds-bar-f{display:block;height:18px;max-width:calc(100% - 7rem);background:var(--serie,#d25a0e);border-radius:0 4px 4px 0;transform-origin:left;animation:ds-drive .75s cubic-bezier(.65,0,.35,1) both;transition:opacity .15s}.ds-bars:hover .ds-bar-f{opacity:.35}.ds-bars li:hover .ds-bar-f{opacity:1}.ds-track b{margin-left:12px;font-family:var(--font-display,\"Space Grotesk\",system-ui,sans-serif);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink,#22252a)}@keyframes ds-drive{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media (prefers-reduced-motion:reduce){.ds-bar-f{animation:none}}"
     },
     {
       "name": "Missing Figure",

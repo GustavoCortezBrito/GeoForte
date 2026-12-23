@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const articleBody =
-  "[&>p:first-child]:mt-0 [&_h2]:scroll-mt-28 [&_h3]:scroll-mt-28 [&_h2]:mt-14 [&_h2]:pt-6 [&_h2]:border-t [&_h2]:border-rule [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-[1.65rem] [&_h2]:leading-tight [&_h2]:tracking-[-0.025em] [&_h2]:text-ink [&_h2]:text-balance [&_h3]:mt-9 [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-[1.15rem] [&_h3]:text-ink [&_p]:mt-5 [&_p]:text-ink-2 [&_p]:text-[17px] [&_p]:leading-[1.75] [&_ul]:mt-5 [&_ul]:space-y-3 [&_ol]:mt-5 [&_ol]:space-y-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:marker:text-brand-ink [&_ol]:marker:font-bold [&_li]:text-ink-2 [&_li]:text-[17px] [&_li]:leading-[1.7] [&_ul>li]:relative [&_ul>li]:pl-6 [&_ul>li]:before:content-[''] [&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:top-[0.7em] [&_ul>li]:before:w-2 [&_ul>li]:before:h-2 [&_ul>li]:before:bg-brand [&_a]:text-brand-ink [&_a]:underline [&_a]:underline-offset-[3px] [&_a:hover]:text-ink [&_strong]:text-ink [&_strong]:font-semibold [&_blockquote]:mt-8 [&_blockquote]:border-t-2 [&_blockquote]:border-ink [&_blockquote]:pt-5 [&_blockquote]:font-display [&_blockquote]:text-xl [&_blockquote]:text-ink";
+  "[&>p:first-child]:mt-0 [&_h2]:scroll-mt-28 [&_h3]:scroll-mt-28 [&_h2]:mt-14 [&_h2]:pt-6 [&_h2]:border-t [&_h2]:border-rule [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-[1.65rem] [&_h2]:leading-tight [&_h2]:tracking-[-0.025em] [&_h2]:text-ink [&_h2]:text-balance [&_h3]:mt-9 [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-[1.15rem] [&_h3]:text-ink [&_p]:mt-5 [&_p]:text-ink-2 [&_p]:text-[17px] [&_p]:leading-[1.75] [&_ul]:mt-5 [&_ul]:space-y-3 [&_ol]:mt-5 [&_ol]:space-y-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:marker:text-ink-3 [&_ol]:marker:font-bold [&_li]:text-ink-2 [&_li]:text-[17px] [&_li]:leading-[1.7] [&_ul>li]:relative [&_ul>li]:pl-6 [&_ul>li]:before:content-[''] [&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:top-[0.7em] [&_ul>li]:before:w-2 [&_ul>li]:before:h-2 [&_ul>li]:before:bg-ink-3 [&_a]:text-brand-ink [&_a]:underline [&_a]:underline-offset-[3px] [&_a:hover]:text-ink [&_strong]:text-ink [&_strong]:font-semibold [&_blockquote]:mt-8 [&_blockquote]:border-t-2 [&_blockquote]:border-ink [&_blockquote]:pt-5 [&_blockquote]:font-display [&_blockquote]:text-xl [&_blockquote]:text-ink";
 
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
@@ -150,7 +150,7 @@ export default async function PostPage({ params }: Props) {
               className="aspect-16/9 lg:aspect-[2/1]"
             />
             {post.cover?.illustrative && (
-              <figcaption className="mt-3 text-[12.5px] leading-snug text-ink-3">
+              <figcaption className="mt-3 text-[13px] leading-snug text-ink-3">
                 Imagem ilustrativa, gerada por inteligência artificial: não retrata uma obra da
                 Geoforte.
               </figcaption>

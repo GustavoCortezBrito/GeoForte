@@ -1,23 +1,21 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight, Phone } from "lucide-react";
-import { companyInfo, services } from "@/lib/data";
+import { companyInfo } from "@/lib/data";
 import SectionHead from "@/components/ui/SectionHead";
+import ServiceIndex from "@/components/ui/ServiceIndex";
 
 /**
- * Índice técnico: oito soluções em linhas separadas por fios, ao lado do
- * título da seção (que fica fixo enquanto a lista rola), no lugar de uma
- * grade de cartões iguais. O título da linha carrega o peso — o ícone só
- * ancora a linha.
+ * Soluções na home, em versão curta: o índice das oito técnicas (ícone, nome e
+ * link para a página ou o artigo de cada uma) ao lado do painel de decisão.
+ * As descrições completas ficam em /servicos ("Todas as soluções"): a home
+ * resume e leva até lá, sem repetir o texto.
  */
 export default function Services() {
   return (
     <section id="servicos" className="py-24 sm:py-32">
       <div className="max-w-6xl mx-auto px-5">
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-16 gap-y-12">
-          <div className="lg:sticky lg:top-28 lg:self-start">
+          <div>
             <SectionHead
               title="Serviços & tecnologias"
               lead="Oito soluções em fundações profundas, executadas com 26 equipamentos próprios de última geração em todo o território nacional."
@@ -36,7 +34,7 @@ export default function Services() {
                 href="#contato"
                 className="group mt-6 inline-flex items-center gap-2.5 px-6 py-3.5 bg-brand hover:bg-brand-deep text-graphite text-[15px] font-display font-bold transition-colors"
               >
-                Falar com a engenharia
+                Solicitar diagnóstico técnico
                 <ArrowRight
                   size={17}
                   aria-hidden
@@ -53,54 +51,16 @@ export default function Services() {
             </div>
           </div>
 
-          <ul className="border-t-2 border-ink">
-            {services.map((s, i) => {
-              const Icon = s.icon;
-              return (
-                <motion.li
-                  key={s.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{
-                    duration: 0.5,
-                    delay: Math.min(i, 3) * 0.05,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="group relative grid grid-cols-[auto_1fr] gap-x-5 sm:gap-x-6 py-6 border-b border-rule transition-colors hover:bg-card"
-                >
-                  {/* Fio laranja que cresce na base da linha ao passar o mouse */}
-                  <span
-                    aria-hidden
-                    className="absolute left-0 -bottom-px h-[2px] w-full bg-brand origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  />
-
-                  <span className="mt-0.5 w-12 h-12 flex items-center justify-center border border-rule-strong bg-card text-ink group-hover:border-brand transition-colors duration-300">
-                    <Icon size={28} strokeWidth={1.5} aria-hidden />
-                  </span>
-
-                  <div className="pr-2">
-                    <h3 className="font-display font-bold text-[17px] leading-snug text-ink">
-                      {s.title}
-                    </h3>
-                    <p className="mt-2 text-ink-2 text-[15px] leading-relaxed max-w-[62ch]">
-                      {s.description}
-                    </p>
-                    {/* Página própria quando existe; senão, o artigo que explica a técnica. */}
-                    {(s.page ?? s.article) && (
-                      <Link
-                        href={(s.page ?? s.article) as string}
-                        className="mt-3 inline-flex items-center gap-1.5 font-display font-semibold text-[13.5px] text-brand-ink hover:underline underline-offset-4"
-                      >
-                        {s.page ? "Como executamos" : "Entenda a técnica"}
-                        <ArrowRight size={14} aria-hidden />
-                      </Link>
-                    )}
-                  </div>
-                </motion.li>
-              );
-            })}
-          </ul>
+          <div>
+            <ServiceIndex />
+            <Link
+              href="/servicos"
+              className="tap mt-8 inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
+            >
+              Ver todos os serviços em detalhe
+              <ArrowRight size={15} aria-hidden className="shrink-0" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

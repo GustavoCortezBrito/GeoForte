@@ -12,7 +12,7 @@ colors:
   canvas-sunk: "#F1F0EC"
   card: "#FFFFFF"
   ink-2: "#555B66"
-  ink-3: "#696F7A"
+  ink-3: "#656B76"
   rule: "rgba(34, 37, 42, 0.12)"
   rule-strong: "rgba(34, 37, 42, 0.26)"
   data-series: "#D25A0E"

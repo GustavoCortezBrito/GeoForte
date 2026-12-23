@@ -51,14 +51,14 @@ export default function FilterableGallery({
               type="button"
               onClick={() => setTema(o.id)}
               aria-pressed={active}
-              className={`shrink-0 inline-flex items-center gap-2 border px-4 py-2.5 font-display text-[13.5px] font-medium transition-colors ${
+              className={`shrink-0 inline-flex items-center gap-2 border px-4 py-2.5 font-display text-[13px] font-medium transition-colors ${
                 active
                   ? "border-graphite bg-graphite text-paper"
                   : "border-rule-strong bg-card text-ink-2 hover:border-ink hover:text-ink"
               }`}
             >
               {o.label}
-              <span className={`tabular-nums text-[12px] ${active ? "text-paper/70" : "text-ink-3"}`}>
+              <span className={`tabular-nums text-[13px] ${active ? "text-paper/70" : "text-ink-3"}`}>
                 {o.count}
               </span>
             </button>
@@ -66,7 +66,7 @@ export default function FilterableGallery({
         })}
       </div>
 
-      <p role="status" aria-live="polite" className="mt-5 text-[13.5px] text-ink-3">
+      <p role="status" aria-live="polite" className="mt-5 text-[13px] text-ink-3">
         {shown.length} {shown.length === 1 ? "foto" : "fotos"}
         {tema !== "todas" && `: ${options.find((o) => o.id === tema)?.label}`}. Toque em uma para ampliar.
       </p>
@@ -89,9 +89,9 @@ export default function FilterableGallery({
               </div>
               <Link
                 href="/contato"
-                className="inline-flex w-full items-center justify-center bg-brand px-3 py-3 font-display text-[13px] font-bold text-graphite transition-colors hover:bg-brand-deep sm:text-[14px]"
+                className="inline-flex w-full items-center justify-center text-center bg-brand px-3 py-3 font-display text-[13px] font-bold text-graphite transition-colors hover:bg-brand-deep sm:text-[14px]"
               >
-                Pedir diagnóstico
+                Solicitar diagnóstico técnico
               </Link>
             </div>
           }

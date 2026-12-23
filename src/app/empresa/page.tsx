@@ -10,7 +10,6 @@ import FeatureGrid from "@/components/ui/FeatureGrid";
 import SealPanel from "@/components/ui/SealPanel";
 import CtaBand from "@/components/ui/CtaBand";
 import Gallery from "@/components/ui/Gallery";
-import ServiceIndex from "@/components/ui/ServiceIndex";
 import IntegratedSolution from "@/components/sections/IntegratedSolution";
 import Timeline from "@/components/sections/Timeline";
 import { campoPhotos, companyInfo, googleMapsUrl, officePhotos, workPhotos } from "@/lib/data";
@@ -224,27 +223,12 @@ export default function EmpresaPage() {
           <Timeline />
         </div>
 
-        {/* O que fazemos */}
-        <section aria-labelledby="o-que-fazemos" className="bg-canvas-sunk border-t border-rule py-20 sm:py-24">
-          <div className="max-w-6xl mx-auto px-5">
-            <div className="rule-driven max-w-64" aria-hidden />
-            <h2 id="o-que-fazemos" className={`mt-7 ${h2}`}>
-              O que fazemos
-            </h2>
-            <p className="mt-4 max-w-[60ch] text-ink-2 text-[16px] leading-relaxed">
-              Oito soluções em fundações profundas, do projeto à execução.
-            </p>
-            <div className="mt-10">
-              <ServiceIndex />
-            </div>
-          </div>
-        </section>
-
-        {/* Onde estamos */}
+        {/* Onde estamos. As oito soluções ficam em /servicos (o menu e a faixa
+            final levam até lá), para a lista não se repetir aqui. */}
         <section
           id="escritorio"
           aria-labelledby="onde-estamos"
-          className="border-t border-rule py-20 sm:py-24 scroll-mt-20"
+          className="bg-canvas-sunk border-t border-rule py-20 sm:py-24 scroll-mt-20"
         >
           <div className="max-w-6xl mx-auto px-5 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
             <div>

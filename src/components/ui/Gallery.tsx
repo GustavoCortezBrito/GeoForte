@@ -85,7 +85,7 @@ export default function Gallery({
                     </span>
                   )}
                   {p.note && (
-                    <span className="mt-0.5 block font-display font-semibold text-[12.5px] leading-snug text-ink-3">
+                    <span className="mt-0.5 block font-display font-semibold text-[13px] leading-snug text-ink-3">
                       {p.note}
                     </span>
                   )}

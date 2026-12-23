@@ -28,21 +28,19 @@ export default function CtaBand({
           maskImage: "radial-gradient(80% 140% at 0% 100%, #000 10%, transparent 70%)",
         }}
       />
-      <div
-        aria-hidden
-        className="absolute -right-24 top-0 h-[44rem] w-[44rem] rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(239,108,26,0.13) 0%, transparent 62%)" }}
-      />
+      {/* Símbolo em grafite, só em contorno (o desenho técnico da marca): presença
+          sem disputar com o botão, o único laranja da faixa, e sem repetir a marca
+          d'água cheia do rodapé logo abaixo. */}
       <svg
         viewBox={mark.viewBox}
         aria-hidden
-        className="pointer-events-none absolute right-[4%] -top-10 -bottom-24 hidden h-[calc(100%+8.5rem)] w-auto sm:block"
+        className="pointer-events-none absolute right-[4%] -top-10 -bottom-24 hidden h-[calc(100%+8.5rem)] w-auto text-ink sm:block"
         fill="none"
       >
-        <g fill="#ef6c1a" opacity="0.2">
-          <path d={mark.ring} />
-          <rect {...mark.bar} />
-          <path d={mark.pile} />
+        <g stroke="currentColor" strokeWidth="1.25" opacity="0.2">
+          <path d={mark.ring} vectorEffect="non-scaling-stroke" />
+          <rect {...mark.bar} vectorEffect="non-scaling-stroke" />
+          <path d={mark.pile} vectorEffect="non-scaling-stroke" />
         </g>
       </svg>
       <div className="relative max-w-6xl mx-auto px-5">

@@ -74,13 +74,6 @@ export default function LoadingScreen() {
               maskImage: "radial-gradient(85% 65% at 50% 46%, #000 30%, transparent 75%)",
             }}
           />
-          <div
-            aria-hidden
-            className="absolute w-[34rem] h-[34rem] rounded-full blur-3xl opacity-25"
-            style={{
-              background: "radial-gradient(circle, rgba(239,108,26,0.65) 0%, transparent 65%)",
-            }}
-          />
 
           <div className="relative flex flex-col items-center">
             <motion.div

@@ -47,7 +47,7 @@ export default function AllPosts({ posts }: { posts: PostMeta[] }) {
                     className="-ml-[2px] flex items-baseline justify-between gap-4 border-l-2 border-transparent py-2 pl-4 pr-1 font-display font-medium text-[14px] text-ink-2 transition-colors hover:border-brand hover:text-ink"
                   >
                     {theme}
-                    <span className="font-semibold text-[12.5px] text-ink-3 tabular-nums">
+                    <span className="font-semibold text-[13px] text-ink-3 tabular-nums">
                       {groups.get(theme)?.length}
                     </span>
                   </a>
@@ -69,7 +69,7 @@ export default function AllPosts({ posts }: { posts: PostMeta[] }) {
                   </h3>
                   <ThemeFilterLink
                     theme={theme}
-                    className="tap font-display font-semibold text-[13px] text-brand-ink hover:underline underline-offset-4"
+                    className="tap font-display font-semibold text-[13px] text-ink transition-colors hover:text-brand-ink hover:underline underline-offset-4"
                   >
                     Ver com capas
                   </ThemeFilterLink>
@@ -91,7 +91,7 @@ export default function AllPosts({ posts }: { posts: PostMeta[] }) {
                         <span className="flex-1 font-display font-medium text-[16px] leading-snug text-ink transition-colors group-hover:text-brand-ink">
                           {p.title}
                         </span>
-                        <span className="shrink-0 font-display font-semibold text-[12.5px] text-ink-3 tabular-nums">
+                        <span className="shrink-0 font-display font-semibold text-[13px] text-ink-3 tabular-nums">
                           {p.readingMinutes} min
                         </span>
                         <ArrowRight

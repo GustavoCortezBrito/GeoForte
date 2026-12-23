@@ -64,7 +64,7 @@ export default function NotFound() {
                       <ArrowRight
                         size={17}
                         aria-hidden
-                        className="shrink-0 text-brand transition-transform group-hover:translate-x-1"
+                        className="shrink-0 text-ink-3 transition-[color,transform] group-hover:translate-x-1 group-hover:text-brand-ink"
                       />
                     </Link>
                   </li>

@@ -156,15 +156,6 @@ export default function Hero() {
           maskImage: "radial-gradient(110% 90% at 70% 45%, #000 20%, transparent 78%)",
         }}
       />
-      {/* Calor atrás do corte: um halo fixo, sem blur nem animação */}
-      <div
-        aria-hidden
-        className="absolute -right-40 top-1/4 w-[46rem] h-[46rem] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(239,108,26,0.16) 0%, transparent 62%)",
-        }}
-      />
       <div className="absolute inset-0 bg-gradient-to-b from-graphite/80 via-graphite/68 to-graphite/88" />
 
       <div className="relative z-10 flex-1 flex items-center w-full max-w-6xl mx-auto px-5 pt-32 pb-12 lg:pt-28">
@@ -177,7 +168,8 @@ export default function Hero() {
               animate="show"
               className="font-display font-bold text-[clamp(2.6rem,6vw,4.9rem)] leading-[1.02] tracking-[-0.035em] text-balance"
             >
-              Qualidade do projeto <span className="text-brand">à execução.</span>
+              Fundações profundas, do projeto{" "}
+              <span className="text-brand">à execução.</span>
             </motion.h1>
 
             <motion.p
@@ -187,9 +179,9 @@ export default function Hero() {
               animate="show"
               className="mt-7 text-ink-2 text-lg leading-relaxed max-w-[44ch]"
             >
-              Solução ponta a ponta em fundações profundas, com sede em Salvador.
-              Mais de 1.500 obras executadas e 30 anos de excelência técnica em
-              todo o Brasil.
+              Solução ponta a ponta, com sede em Salvador e atuação na Bahia, em
+              Alagoas, Pernambuco e Santa Catarina. Mais de 1.500 obras executadas
+              e 30 anos de excelência técnica.
             </motion.p>
 
             <motion.div
@@ -217,6 +209,19 @@ export default function Hero() {
                 Ver soluções técnicas
               </a>
             </motion.div>
+
+            {/* O que é o diagnóstico, junto do botão: textos que o site já publica
+                (passos e prazo da página de contato). */}
+            <motion.p
+              variants={rise}
+              custom={3}
+              initial="hidden"
+              animate="show"
+              className="mt-5 max-w-[44ch] text-ink-2 text-[15px] leading-relaxed"
+            >
+              Você envia os dados da obra e a engenharia indica a solução. Resposta
+              em até 1 dia útil.
+            </motion.p>
           </div>
 
           <motion.div
@@ -254,7 +259,7 @@ export default function Hero() {
                   plain={s.plain}
                 />
               </dt>
-              <dd className="mt-2.5 text-[12px] text-ink-3 font-display font-medium leading-snug">
+              <dd className="mt-2.5 text-[13px] text-ink-3 font-display font-medium leading-snug">
                 {s.label}
               </dd>
             </motion.div>

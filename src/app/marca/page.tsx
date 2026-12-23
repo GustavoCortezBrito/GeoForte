@@ -255,7 +255,7 @@ export default function MarcaPage() {
                 </div>
                 <div className="p-4 bg-card">
                   <h3 className="font-display font-bold text-[15px] text-ink">{c.name}</h3>
-                  <p className="mt-2 text-ink-2 text-[13.5px] leading-relaxed">{c.use}</p>
+                  <p className="mt-2 text-ink-2 text-[13px] leading-relaxed">{c.use}</p>
                   <p className="mt-3 text-[11px] font-display font-bold uppercase tracking-[0.12em] text-ink-3">
                     {c.note}
                   </p>

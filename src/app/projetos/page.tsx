@@ -7,7 +7,6 @@ import PageHero from "@/components/ui/PageHero";
 import HeroActions from "@/components/ui/HeroActions";
 import CtaBand from "@/components/ui/CtaBand";
 import Gallery from "@/components/ui/Gallery";
-import ServiceIndex from "@/components/ui/ServiceIndex";
 import FilterableGallery from "@/components/ui/FilterableGallery";
 import { companyInfo, projects, registroPhotos, registroTemas, type Project } from "@/lib/data";
 import { servicePages } from "@/lib/servicos";
@@ -249,22 +248,7 @@ export default function ProjetosPage() {
           </div>
         </section>
 
-        <section className="bg-canvas-sunk border-t border-rule py-20 sm:py-24">
-          <div className="max-w-6xl mx-auto px-5">
-            <div className="rule-driven max-w-64" aria-hidden />
-            <h2 className="mt-7 font-display font-bold text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.1] tracking-[-0.025em] text-ink">
-              As técnicas por trás das obras
-            </h2>
-            <p className="mt-4 max-w-[60ch] text-ink-2 text-[16px] leading-relaxed">
-              Cada solução tem uma página com as etapas de execução ou um artigo que explica a
-              técnica.
-            </p>
-            <div className="mt-10">
-              <ServiceIndex />
-            </div>
-          </div>
-        </section>
-
+        {/* As oito soluções ficam em /servicos; aqui a página fecha nas obras. */}
         <CtaBand
           title="Quer uma solução como estas na sua obra?"
           whatsappText="Olá! Vi os projetos da Geoforte e gostaria de falar sobre a minha obra."
