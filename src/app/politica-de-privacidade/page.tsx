@@ -35,7 +35,7 @@ export default function PoliticaDePrivacidadePage() {
   return (
     <LegalPage
       title="Política de Privacidade"
-      updatedAt="10 de dezembro de 2026"
+      updatedAt="23 de dezembro de 2026"
       intro={`Esta Política explica quais dados pessoais a ${companyInfo.fullName}, que atua com a marca Geoforte, coleta por meio deste site, para quê, com quem os compartilha e quais direitos você tem sobre eles, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).`}
     >
       <section>
@@ -59,7 +59,7 @@ export default function PoliticaDePrivacidadePage() {
             responder.
           </li>
           <li>
-            <strong>Pesquisa de satisfação (link enviado a clientes):</strong> nome, empresa,
+            <strong>Pesquisa de satisfação e depoimento (links enviados a clientes):</strong> nome, empresa,
             e-mail (opcional), obra, as notas dadas e os comentários. O comentário só é publicado
             se você marcar a autorização, e então com nome, cargo e empresa.
           </li>
@@ -131,7 +131,7 @@ export default function PoliticaDePrivacidadePage() {
             obrigação legal (inciso II) e exercício regular de direitos (inciso VI).
           </li>
           <li>
-            <strong>Pesquisa de satisfação:</strong> legítimo interesse da Geoforte em avaliar e
+            <strong>Pesquisa de satisfação e depoimento:</strong> legítimo interesse da Geoforte em avaliar e
             melhorar o serviço prestado (inciso IX). A publicação do comentário como depoimento
             depende do seu consentimento (inciso I), que pode ser retirado a qualquer momento.
           </li>
@@ -149,7 +149,7 @@ export default function PoliticaDePrivacidadePage() {
       <section>
         <h2>5. Como o formulário funciona</h2>
         <p>
-          Quando você envia um formulário (o de diagnóstico ou a pesquisa de satisfação), os dados vão ao servidor do site e seguem por e-mail,
+          Quando você envia um formulário (o de diagnóstico, a pesquisa de satisfação ou o depoimento), os dados vão ao servidor do site e seguem por e-mail,
           pelo serviço de envio Resend, para a equipe da Geoforte. O site não tem banco de dados
           próprio: o pedido fica na caixa de e-mail que o recebe, numa cópia técnica no serviço
           de envio pelo prazo desse serviço e, se a conversa continuar, nos registros de
@@ -217,7 +217,7 @@ export default function PoliticaDePrivacidadePage() {
             documentos fiscais e contratuais e para a defesa em eventual processo.
           </li>
           <li>
-            <strong>Respostas da pesquisa de satisfação:</strong> enquanto forem úteis para
+            <strong>Respostas da pesquisa de satisfação e depoimentos:</strong> enquanto forem úteis para
             melhorar o serviço. Comentários publicados com autorização ficam no ar até você pedir
             a retirada.
           </li>
