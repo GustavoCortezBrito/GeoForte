@@ -160,26 +160,30 @@ export default function PageHero({
             {facts.map((f, i) => {
               const Icon = f.icon;
               return (
+                // Cada grupo do <dl> só pode ter <dt> e <dd> (Lighthouse): o quadro do
+                // ícone fica dentro do <dt>, posicionado à esquerda do texto, e o
+                // recuo de 54 px (quadro de 40 + espaço de 14) alinha termo e valor.
                 <div
                   key={f.term}
-                  className={`flex items-start gap-3.5 py-5 pr-5 lg:py-6 ${i % 2 === 1 ? "pl-5 border-l border-rule" : ""} ${
+                  className={`min-w-0 py-5 pr-5 lg:py-6 ${i % 2 === 1 ? "pl-5 border-l border-rule" : ""} ${
                     i >= 2 ? "border-t border-rule lg:border-t-0" : ""
                   } ${i >= 1 ? "lg:border-l lg:border-rule lg:pl-6" : ""}`}
                 >
-                  {Icon && (
-                    <span className="mt-0.5 hidden h-10 w-10 shrink-0 items-center justify-center border border-rule-strong text-brand sm:flex">
-                      <Icon size={18} strokeWidth={1.75} aria-hidden />
-                    </span>
-                  )}
-                  <div className="min-w-0">
-                    <dt className="flex items-center gap-1.5 font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3">
-                      {Icon && <Icon size={13} strokeWidth={2} aria-hidden className="text-brand sm:hidden" />}
-                      {f.term}
-                    </dt>
-                    <dd className="mt-1.5 font-display font-semibold text-[15px] sm:text-base leading-snug text-ink">
-                      {f.value}
-                    </dd>
-                  </div>
+                  <dt className={`relative flex items-center gap-1.5 font-display font-bold text-[11px] uppercase tracking-[0.14em] text-ink-3 ${Icon ? "sm:pl-[54px]" : ""}`}>
+                    {Icon && (
+                      <span
+                        aria-hidden
+                        className="absolute left-0 top-0.5 hidden h-10 w-10 items-center justify-center border border-rule-strong text-brand sm:flex"
+                      >
+                        <Icon size={18} strokeWidth={1.75} />
+                      </span>
+                    )}
+                    {Icon && <Icon size={13} strokeWidth={2} aria-hidden className="text-brand sm:hidden" />}
+                    {f.term}
+                  </dt>
+                  <dd className={`mt-1.5 font-display font-semibold text-[15px] sm:text-base leading-snug text-ink ${Icon ? "sm:pl-[54px]" : ""}`}>
+                    {f.value}
+                  </dd>
                 </div>
               );
             })}

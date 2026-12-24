@@ -198,12 +198,12 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-6xl mx-auto px-5 flex items-center justify-between h-18">
-          <Link
-            href="/#inicio"
-            className="py-2"
-            aria-label="Geoforte Fundações — ir para o início"
-          >
+          {/* Texto escondido em vez de aria-label, para os robôs de busca também lerem
+              o nome do link. O SVG já se chama "Geoforte Fundações", então o link
+              fica "Geoforte Fundações página inicial". */}
+          <Link href="/#inicio" className="py-2">
             <GeoforteLogo variant="lockup" size={42} />
+            <span className="sr-only">página inicial</span>
           </Link>
 
           <div className="hidden xl:flex items-center gap-7">

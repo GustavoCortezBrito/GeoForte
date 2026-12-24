@@ -64,7 +64,8 @@
   --card: var(--graphite-raised);
   --ink: #fafaf8;
   --ink-2: #a8adb6;
-  --ink-3: #8d939d;
+  /* 4,69:1 sobre os cartões grafite (graphite-raised); #8d939d dava 4,35:1. */
+  --ink-3: #9399a3;
   --rule: rgba(250, 250, 248, 0.14);
   --rule-strong: rgba(250, 250, 248, 0.3);
   --brand-ink: #ef6c1a;

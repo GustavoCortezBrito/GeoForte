@@ -6,7 +6,7 @@ date: 2026-09-08
 seoTitle: Sondagem SPT: por que vem antes da fundação
 related: sondagem-rotativa-e-mista, como-escolher-o-tipo-de-estaca, recalque-o-que-e-e-quando-preocupa
 image: /images/blog/sondagem-spt-antes-do-projeto-de-fundacao.jpg
-imageAlt: Tripé de sondagem com martelo e hastes num terreno vazio; em primeiro plano, o amostrador aberto com solo argiloso avermelhado
+imageAlt: Tripé de sondagem com martelo e hastes num terreno vazio e, à frente, o amostrador aberto com solo argiloso avermelhado
 imageKind: ilustrativa
 ---
 

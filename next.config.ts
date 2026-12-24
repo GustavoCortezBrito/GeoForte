@@ -1,5 +1,38 @@
 import type { NextConfig } from "next";
 
+// Política de conteúdo (CSP): o navegador só carrega scripts, estilos, imagens,
+// fontes e conexões do próprio site e do Google Analytics. 'unsafe-inline' fica
+// em script e style porque o Next e o framer-motion usam código inline e a
+// alternativa (nonce por requisição) tornaria todas as páginas dinâmicas. Vale
+// só no site de produção: o `next dev` usa eval e as prévias da Vercel carregam
+// a barra de comentários (vercel.live), que a política bloquearia.
+// O GA4 envia cada evento também para www.google.com/g/collect (visto no teste
+// local de 24/12/2026), por isso entram os domínios do Google além dos do Analytics.
+const GOOGLE = [
+  "https://*.google-analytics.com",
+  "https://*.analytics.google.com",
+  "https://*.googletagmanager.com",
+  "https://*.g.doubleclick.net",
+  "https://*.google.com",
+  "https://*.google.com.br",
+].join(" ");
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${GOOGLE}`,
+  "font-src 'self' data:",
+  `connect-src 'self' ${GOOGLE}`,
+  "media-src 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
+const aplicarCsp = process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview";
+
 const nextConfig: NextConfig = {
   experimental: {
     // Lembra de upgrades de segurança do Next (política "security").
@@ -54,11 +87,19 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      ...(aplicarCsp ? [{ key: "Content-Security-Policy", value: csp }] : []),
     ];
+    // PDF não tem <link rel="canonical">: o cabeçalho Link faz o mesmo papel
+    // (aviso "Canonicals: Missing" do Screaming Frog).
+    const pdfCanonico = (arquivo: string) => ({
+      source: `/docs/${arquivo}`,
+      headers: [{ key: "Link", value: `<https://www.geoforte.com.br/docs/${arquivo}>; rel="canonical"` }],
+    });
     return [
       { source: "/:path*", headers: seguranca },
       { source: "/propostas/:path*", headers: privado },
       { source: "/_img/:largura/propostas/:path*", headers: privado },
+      pdfCanonico("geoforte-identidade-visual-conceitos.pdf"),
     ];
   },
 };

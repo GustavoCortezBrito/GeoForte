@@ -158,7 +158,7 @@ Three brand colors and an accessibility variant, plus a small drawing palette; e
 - **Sunk Paper** (canvas-sunk): alternating section ground, input fields, scrollbar track. #1B1E22 inside bands, #0F1114 in the dark theme.
 - **White Card** (card): drawing frames and spec panels on paper.
 - **Slate** (ink-2): secondary text, leads, descriptions. #A8ADB6 on dark.
-- **Steel** (ink-3): tertiary text, clause numbers in lists, captions, placeholders. #8D939D on dark.
+- **Steel** (ink-3): tertiary text, clause numbers in lists, captions, placeholders. #9399A3 on dark (4.69:1 on graphite-raised cards).
 - **Hairline** and **Strong Hairline** (rule, rule-strong): dividers between rows, button outlines, grid ticks. Inverted to paper-based alpha on dark.
 - **Error Red** (error): form validation text and field border only.
 

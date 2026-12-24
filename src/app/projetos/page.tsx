@@ -184,7 +184,9 @@ export default function ProjetosPage() {
                         <li key={slug}>
                           <Link
                             href={`/servicos/${slug}`}
-                            className="inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
+                            // Na cor do texto e laranja no hover: metade das seções é
+                            // canvas-sunk, onde o laranja queimado dá 4,4:1.
+                            className="inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-ink hover:text-brand-ink hover:underline underline-offset-4 transition-colors"
                           >
                             {serviceName(slug)}: como executamos
                             <ArrowRight size={14} aria-hidden />

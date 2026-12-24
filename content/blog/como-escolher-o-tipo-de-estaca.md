@@ -3,6 +3,7 @@ title: Como escolher o tipo de estaca para a sua obra
 description: Sondagem, cargas, vizinhança e acesso: os critérios que definem se a melhor solução é hélice contínua, escavada, Franki, metálica ou pré-moldada.
 category: Fundações
 date: 2026-09-15
+seoTitle: Tipos de estaca: qual escolher para a sua obra
 featured: true
 updated: 2026-12-01
 related: fundacao-rasa-ou-profunda, estaca-helice-continua-monitorada, quanto-custa-uma-fundacao

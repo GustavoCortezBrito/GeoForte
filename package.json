@@ -8,7 +8,8 @@
     "prebuild": "node scripts/gen-images.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@radix-ui/react-radio-group": "^1.5.1",

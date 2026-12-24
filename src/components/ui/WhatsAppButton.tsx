@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { FloatingWhatsApp } from "react-floating-whatsapp";
 import { companyInfo } from "@/lib/data";
@@ -19,7 +19,28 @@ export default function WhatsAppButton() {
   );
 
   // Propostas comerciais e a pesquisa de satisfação são links privados, com foco próprio.
-  if (!mounted || pathname.startsWith("/propostas") || pathname.startsWith("/satisfacao")) return null;
+  const hidden = pathname.startsWith("/propostas") || pathname.startsWith("/satisfacao");
+
+  // A biblioteca deixa a caixa de conversa sempre com aria-hidden, e fechada ela
+  // continua com o campo e os botões no Tab (Lighthouse: aria-hidden-focus).
+  // Enquanto fechada (classe "close" da própria biblioteca), a caixa fica
+  // `inert`: sai do Tab e da leitura; ao abrir, volta ao normal.
+  useEffect(() => {
+    if (!mounted || hidden) return;
+    const root = document.querySelector('[class*="floatingWhatsapp"]');
+    if (!root) return;
+    const sync = () => {
+      root.querySelectorAll<HTMLElement>('[class*="whatsappChatBox"]').forEach((box) => {
+        box.inert = /_close__/.test(box.className);
+      });
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, [mounted, hidden]);
+
+  if (!mounted || hidden) return null;
 
   return (
     <FloatingWhatsApp

@@ -19,7 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const newest = posts.map(lastChange).sort().at(-1);
 
   return [
-    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
+    // Com a barra, como nos links do site: sem ela o Semrush tratava a home do
+    // sitemap como outra página, sem links ("orphaned page"). Na canônica o Next
+    // tira a barra da raiz, e as ferramentas leem as duas formas como a mesma URL.
+    { url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1 },
     {
       url: `${SITE_URL}/blog`,
       lastModified: newest,

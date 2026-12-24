@@ -248,7 +248,8 @@ export default function EmpresaPage() {
                     {a.street}, {a.complement}
                     <br />
                     {a.neighborhood}, {a.city} – {a.state}, {a.cep}
-                    <span className="mt-1 block font-display font-semibold text-[13px] text-brand-ink">
+                    {/* Na cor do texto, sublinhado: o laranja queimado sobre canvas-sunk dá 4,4:1. */}
+                    <span className="mt-1 block font-display font-semibold text-[13px] text-ink underline underline-offset-4">
                       Abrir no mapa
                     </span>
                   </span>

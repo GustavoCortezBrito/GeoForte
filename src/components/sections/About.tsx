@@ -7,10 +7,11 @@ import { ArrowRight } from "lucide-react";
 import { campoPhotos } from "@/lib/data";
 import SectionHead from "@/components/ui/SectionHead";
 
-// A empresa por inteiro está em /empresa; aqui vai o resumo e o caminho até cada parte.
+// A empresa por inteiro está em /empresa; aqui vai o resumo e o caminho até cada
+// parte. A Solução Integrada não entra na lista porque já aparece na home.
 const empresaLinks = [
   { href: "/empresa#empresa", title: "Quem somos, missão e princípios" },
-  { href: "/empresa#solucao", title: "Solução Integrada Geoforte" },
+  { href: "/empresa#seguranca", title: "Segurança e responsabilidade técnica" },
   { href: "/empresa#historia", title: "Nossa trajetória" },
   { href: "/empresa#selo", title: "Selo GeoSelos de capacitação técnica" },
 ];

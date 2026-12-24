@@ -4,9 +4,12 @@ import type { ReactNode } from "react";
 import { THEME_EVENT } from "@/components/blog/BlogExplorer";
 
 /**
- * Atalho do índice para a lista com capas já filtrada por um tema. Sem
- * JavaScript é um link comum (/blog?tema=…#artigos); com ele, filtra a lista
- * desta mesma página e rola até ela, sem recarregar.
+ * Atalho do índice para a lista com capas já filtrada por um tema: filtra a
+ * lista desta mesma página e rola até ela, sem recarregar. O href é só a
+ * âncora da lista (sem JavaScript, rola até ela sem filtro): um link com
+ * ?tema= aparecia para os robôs como uma página a mais, com parâmetro, que o
+ * canonical mandava de volta para /blog (Screaming Frog, Seobility e Search
+ * Console). O endereço com ?tema= continua valendo para compartilhar um filtro.
  */
 export default function ThemeFilterLink({
   theme,
@@ -17,10 +20,9 @@ export default function ThemeFilterLink({
   className?: string;
   children: ReactNode;
 }) {
-  const href = `/blog?tema=${encodeURIComponent(theme)}#artigos`;
   return (
     <a
-      href={href}
+      href="#artigos"
       className={className}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;

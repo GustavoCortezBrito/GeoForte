@@ -12,7 +12,7 @@ import ArticleToc from "@/components/blog/ArticleToc";
 import ShareBar from "@/components/blog/ShareBar";
 import { companyInfo } from "@/lib/data";
 import { formatDate, getAllPosts, getPost, getRelated } from "@/lib/blog";
-import { outline } from "@/lib/blog-shared";
+import { outline, themeAnchor } from "@/lib/blog-shared";
 import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -115,8 +115,10 @@ export default async function PostPage({ params }: Props) {
                 {post.description}
               </p>
               <p className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1 font-display font-medium text-[13px] text-ink-3 tabular-nums">
+                {/* Vai para a lista do tema no índice do /blog: link sem ?tema=, que os
+                    robôs liam como uma página com parâmetro. */}
                 <Link
-                  href={`/blog?tema=${encodeURIComponent(post.category)}#artigos`}
+                  href={`/blog#${themeAnchor(post.category)}`}
                   className="font-semibold text-brand-ink hover:underline underline-offset-4"
                 >
                   {post.category}
@@ -215,9 +217,11 @@ export default async function PostPage({ params }: Props) {
                     Continue lendo
                   </h2>
                 </div>
+                {/* Sobre o fundo canvas-sunk o laranja queimado dá 4,4:1 (abaixo de 4,5):
+                    o link vai na cor do texto e fica laranja no hover. */}
                 <Link
                   href="/blog"
-                  className="tap inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-brand-ink hover:underline underline-offset-4"
+                  className="tap inline-flex items-center gap-1.5 font-display font-semibold text-[14px] text-ink hover:text-brand-ink hover:underline underline-offset-4 transition-colors"
                 >
                   Todos os artigos
                   <ArrowRight size={15} aria-hidden />

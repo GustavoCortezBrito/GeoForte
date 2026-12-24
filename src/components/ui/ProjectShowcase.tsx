@@ -69,15 +69,21 @@ export default function ProjectShowcase({
         {items.map((p, i) => {
           const feature = i === 0;
           return (
-            <li key={p.src} className={cells[i] ?? fallbackCell}>
+            <li key={p.src} className={`relative ${cells[i] ?? fallbackCell}`}>
+              {/* O nome do botão sai do texto visível ("Ampliar foto:" escondido +
+                  obra, técnica e local), para o leitor de tela dizer o mesmo que a
+                  tela mostra (Lighthouse, "label in name"). A foto fica fora da
+                  leitura, mas o alt continua no HTML para o Google Imagens; o
+                  contador fica fora do botão, por cima. */}
               <button
                 ref={trigger(i)}
                 type="button"
                 onClick={() => open(i)}
-                aria-label={`Ampliar foto: ${p.title}, ${p.technique}`}
                 className="group on-graphite relative block h-full w-full overflow-hidden bg-graphite text-left"
               >
+                <span className="sr-only">Ampliar foto: </span>
                 <Image
+                  aria-hidden
                   src={p.src}
                   alt={p.alt}
                   fill
@@ -94,13 +100,6 @@ export default function ProjectShowcase({
                   aria-hidden
                   className="absolute inset-0 bg-gradient-to-t from-graphite/90 via-graphite/25 to-transparent"
                 />
-                <span
-                  aria-hidden
-                  className="absolute left-0 top-0 bg-graphite/75 px-2.5 py-1.5 font-display font-bold text-[11px] tabular-nums tracking-[0.08em] text-paper"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                  <span className="text-paper/55"> / {total}</span>
-                </span>
                 <span
                   aria-hidden
                   className="absolute right-0 top-0 flex h-9 w-9 items-center justify-center bg-graphite text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -131,6 +130,13 @@ export default function ProjectShowcase({
                   className="absolute inset-x-0 bottom-0 h-[3px] bg-brand origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
                 />
               </button>
+              <span
+                aria-hidden
+                className="pointer-events-none absolute left-0 top-0 bg-graphite/75 px-2.5 py-1.5 font-display font-bold text-[11px] tabular-nums tracking-[0.08em] text-paper"
+              >
+                {String(i + 1).padStart(2, "0")}
+                <span className="text-paper/55"> / {total}</span>
+              </span>
             </li>
           );
         })}

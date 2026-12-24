@@ -62,5 +62,7 @@ export const businessJsonLd = {
     postalCode: a.cep,
     addressCountry: "BR",
   },
-  // sameAs (perfis nas redes) entra quando os perfis existirem de fato.
+  // Perfis oficiais da empresa (os mesmos do rodapé), para o Google e as IAs
+  // ligarem o site às redes. Conferidos em 24/12/2026.
+  sameAs: Object.values(companyInfo.social),
 };

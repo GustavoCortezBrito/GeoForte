@@ -329,7 +329,7 @@ export const campoPhotos: Record<string, CampoPhoto> = {
     src: "/images/obras/campo/campo-premoldada-1.jpg",
     caption: "Estacas pré-moldadas cravadas em fileiras",
     note: "Registro de obra",
-    alt: "Vista de cima de um canteiro com muitas estacas de concreto cravadas em fileiras, outras deitadas no solo, um caminhão com guindaste e um bate-estacas ao fundo",
+    alt: "Canteiro visto de cima, com estacas de concreto cravadas em fileiras e outras no solo, caminhão com guindaste e bate-estacas",
     temas: ["pre-moldadas"],
     focus: "50% 55%",
   },
@@ -337,7 +337,7 @@ export const campoPhotos: Record<string, CampoPhoto> = {
     src: "/images/obras/campo/campo-premoldada-2.jpg",
     caption: "Canteiro de estacas pré-moldadas",
     note: "Registro de obra",
-    alt: "Vista ampla de um canteiro de terra vermelha com silos de concreto, caminhão betoneira, estacas cravadas e estacas deitadas no solo",
+    alt: "Canteiro de terra vermelha com silos de concreto, caminhão betoneira, estacas cravadas e outras deitadas no solo",
     temas: ["pre-moldadas"],
     focus: "50% 55%",
     wide: true,
@@ -346,7 +346,7 @@ export const campoPhotos: Record<string, CampoPhoto> = {
     src: "/images/obras/campo/campo-premoldada-3.jpg",
     caption: "Estacas cravadas e cortadas, vistas de cima",
     note: "Registro de obra",
-    alt: "Vista de cima de um canteiro com estacas de concreto cravadas e cortadas, outras deitadas no solo, equipamentos de cravação e equipe de uniforme verde",
+    alt: "Canteiro visto de cima: estacas de concreto cravadas e cortadas, outras no solo, equipamentos de cravação e equipe de verde",
     temas: ["pre-moldadas"],
     focus: "50% 50%",
   },
@@ -488,10 +488,13 @@ export const companyInfo = {
     state: "BA",
     cep: "41500-300",
   },
+  // Perfis da empresa, conferidos em 24/12/2026 (página da empresa no LinkedIn,
+  // Instagram e Página do Facebook). Alimentam o rodapé e o `sameAs` dos dados
+  // estruturados: se a equipe trocar de perfil, basta mudar aqui.
   social: {
-    linkedin: "https://www.linkedin.com/company/geoforte-fundacoes/home/",
+    linkedin: "https://www.linkedin.com/company/geoforte-fundacoes/",
     instagram: "https://www.instagram.com/geoforte.fundacoes/",
-    facebook: "https://www.facebook.com/geofortefundacoes/?locale=pt_BR",
+    facebook: "https://www.facebook.com/geofortefundacoes/",
   },
   mission:
     "Por meio da melhoria contínua de pessoas, processos e tecnologias, fornecer uma solução completa em fundações, do projeto à execução, colaborando para a eficiência e produtividade de nossos clientes.",

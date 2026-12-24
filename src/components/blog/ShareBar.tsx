@@ -61,7 +61,14 @@ export default function ShareBar({
           <LinkedinIcon />
           {!compact && "LinkedIn"}
         </a>
-        <button type="button" onClick={copy} className={button} aria-label="Copiar o link do artigo">
+        {/* O nome contém o texto visível ("Copiar link" / "Link copiado"), para o
+            leitor de tela dizer o mesmo que a tela. */}
+        <button
+          type="button"
+          onClick={copy}
+          className={button}
+          aria-label={copied ? "Link copiado" : "Copiar link do artigo"}
+        >
           {copied ? <Check size={16} aria-hidden className="text-brand-ink" /> : <Link2 size={16} aria-hidden />}
           {!compact && (copied ? "Link copiado" : "Copiar link")}
         </button>

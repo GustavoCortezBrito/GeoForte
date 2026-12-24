@@ -175,13 +175,12 @@ export default function MarcaPage() {
             </div>
             <dl>
               {markSpecs.map(([label, value, note]) => (
+                // Grupo com só <dt> e <dd>: o valor vai dentro do termo, à direita.
                 <div key={label} className="py-4 border-t border-rule last:border-b">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <dt className="font-display font-bold text-[15px] text-ink">{label}</dt>
-                    <span className="font-display font-bold text-[15px] text-brand-ink tabular-nums shrink-0">
-                      {value}
-                    </span>
-                  </div>
+                  <dt className="flex items-baseline justify-between gap-4 font-display font-bold text-[15px] text-ink">
+                    {label}
+                    <span className="text-brand-ink tabular-nums shrink-0">{value}</span>
+                  </dt>
                   <dd className="mt-1 text-ink-2 text-sm leading-relaxed">{note}</dd>
                 </div>
               ))}

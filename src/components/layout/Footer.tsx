@@ -212,13 +212,12 @@ export default function Footer() {
               Política de privacidade
             </Link>
             <CookiePreferencesButton className="tap inline-block text-ink-3 hover:text-brand text-xs font-display font-medium transition-colors" />
-            <Link
-              href="/#inicio"
-              className="tap-icon text-ink-3 hover:text-brand transition-colors"
-              aria-label="Voltar ao topo"
-            >
+            {/* "#top" sobe ao topo da página atual (comportamento do navegador);
+                antes o link ia para a home a partir de qualquer página. */}
+            <a href="#top" className="tap-icon text-ink-3 hover:text-brand transition-colors">
               <ArrowUp size={17} aria-hidden />
-            </Link>
+              <span className="sr-only">Voltar ao topo</span>
+            </a>
           </div>
         </div>
       </div>

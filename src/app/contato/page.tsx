@@ -523,7 +523,8 @@ export default function ContatoPage() {
               </h2>
               <p className="mt-4 text-ink-2 text-[15.5px] leading-relaxed">
                 Não achou a resposta?{" "}
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-ink underline underline-offset-4">
+                {/* Na cor do texto, sublinhado: o laranja queimado sobre canvas-sunk dá 4,4:1. */}
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-4 hover:text-brand-ink transition-colors">
                   Pergunte no WhatsApp
                 </a>
                 .

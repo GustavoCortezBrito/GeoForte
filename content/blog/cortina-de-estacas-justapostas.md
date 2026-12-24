@@ -1,6 +1,6 @@
 ---
 title: Cortina de estacas justapostas: como funciona e quando usar
-description: Como uma parede de estacas contém a escavação de subsolos urbanos: etapas de execução, viga de coroamento, tirantes, água e os cuidados com a vizinhança.
+description: Como uma parede de estacas contém a escavação de subsolos urbanos: execução, viga de coroamento, tirantes, água e cuidados com a vizinhança.
 category: Técnicas
 date: 2026-12-01
 seoTitle: Cortina de estacas justapostas: como funciona
